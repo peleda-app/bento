@@ -1,0 +1,488 @@
+# The bento taxonomy, docs/TAXONOMY.md "Classes (version 1 proposal)".
+#
+# Ids and codes are append-only and never reused. A retired class keeps its row with
+# `deprecated = "<version>"` and, when one exists, `successor = "<id>"`.
+# `kind` and `topics` are the insight mapping (TAXONOMY "Mapping to the insight layer").
+
+version = "1.0"
+
+[[class]]
+id = "unknown"
+code = 0
+family = "unknown"
+sensitive = false
+definition = "Nothing qualified for any class."
+kind = "notification"
+topics = []
+
+# Person
+
+[[class]]
+id = "person.direct"
+code = 10
+family = "person"
+sensitive = false
+definition = "Written by a person to the recipient or to a few people."
+kind = "personal"
+topics = []
+
+[[class]]
+id = "person.group"
+code = 11
+family = "person"
+sensitive = false
+definition = "A person writing to a group or in a mailing list thread."
+kind = "list"
+topics = []
+
+[[class]]
+id = "person.auto_reply"
+code = 12
+family = "person"
+sensitive = false
+definition = "An out-of-office or vacation reply."
+kind = "personal"
+topics = []
+
+# Account and security
+
+[[class]]
+id = "account.otp"
+code = 20
+family = "account"
+sensitive = true
+definition = "A one-time code for sign-in, verification or a transaction."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "account.verify_email"
+code = 21
+family = "account"
+sensitive = true
+definition = "A request to confirm an email address or a new account."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "account.magic_link"
+code = 22
+family = "account"
+sensitive = true
+definition = "A link that signs the person in."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "account.password_reset"
+code = 23
+family = "account"
+sensitive = true
+definition = "A password or passkey reset was requested."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "account.signin_alert"
+code = 24
+family = "account"
+sensitive = true
+definition = "A new sign-in, device or location was seen on the account."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "account.security_change"
+code = 25
+family = "account"
+sensitive = true
+definition = "Password, email, phone, two-factor or recovery settings of the account changed."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "account.welcome"
+code = 26
+family = "account"
+sensitive = false
+definition = "An account was created, with onboarding information."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "account.notice"
+code = 27
+family = "account"
+sensitive = false
+definition = "A notice about terms, the privacy policy or the status of the account."
+kind = "notification"
+topics = []
+
+# Commerce
+
+[[class]]
+id = "commerce.order"
+code = 30
+family = "commerce"
+sensitive = false
+definition = "An order was placed or changed."
+kind = "notification"
+topics = ["purchases"]
+
+[[class]]
+id = "commerce.receipt"
+code = 31
+family = "commerce"
+sensitive = false
+definition = "A payment was taken, with a receipt or invoice for something bought."
+kind = "notification"
+topics = ["purchases"]
+
+[[class]]
+id = "commerce.refund"
+code = 32
+family = "commerce"
+sensitive = false
+definition = "A refund, return or cancellation of a purchase."
+kind = "notification"
+topics = ["purchases"]
+
+[[class]]
+id = "commerce.subscription"
+code = 33
+family = "commerce"
+sensitive = false
+definition = "A subscription started or renews, a trial ends or a price changes."
+kind = "notification"
+topics = ["purchases"]
+
+[[class]]
+id = "commerce.cart"
+code = 34
+family = "commerce"
+sensitive = false
+definition = "An abandoned cart or back-in-stock notice."
+kind = "notification"
+topics = ["purchases"]
+
+# Delivery
+
+[[class]]
+id = "delivery.shipment"
+code = 40
+family = "delivery"
+sensitive = false
+definition = "A parcel was shipped, is in transit, is out for delivery or was delivered."
+kind = "notification"
+topics = ["purchases"]
+
+[[class]]
+id = "delivery.issue"
+code = 41
+family = "delivery"
+sensitive = false
+definition = "A delivery failed or is held, or customs or duties are due."
+kind = "notification"
+topics = ["purchases"]
+
+[[class]]
+id = "delivery.pickup"
+code = 42
+family = "delivery"
+sensitive = false
+definition = "A parcel is ready for pickup at a locker or pickup point."
+kind = "notification"
+topics = ["purchases"]
+
+# Travel
+
+[[class]]
+id = "travel.flight"
+code = 50
+family = "travel"
+sensitive = false
+definition = "A flight booking, change, check-in or boarding pass."
+kind = "notification"
+topics = ["travel"]
+
+[[class]]
+id = "travel.lodging"
+code = 51
+family = "travel"
+sensitive = false
+definition = "A hotel or rental booking."
+kind = "notification"
+topics = ["travel"]
+
+[[class]]
+id = "travel.rail"
+code = 52
+family = "travel"
+sensitive = false
+definition = "A train booking or ticket."
+kind = "notification"
+topics = ["travel"]
+
+[[class]]
+id = "travel.bus"
+code = 53
+family = "travel"
+sensitive = false
+definition = "A coach booking or ticket."
+kind = "notification"
+topics = ["travel"]
+
+[[class]]
+id = "travel.car"
+code = 54
+family = "travel"
+sensitive = false
+definition = "A car rental."
+kind = "notification"
+topics = ["travel"]
+
+[[class]]
+id = "travel.ride"
+code = 55
+family = "travel"
+sensitive = false
+definition = "A ride hailing or taxi receipt."
+kind = "notification"
+topics = ["travel"]
+
+[[class]]
+id = "travel.itinerary"
+code = 56
+family = "travel"
+sensitive = false
+definition = "A multi-part trip from an agency."
+kind = "notification"
+topics = ["travel"]
+
+# Events
+
+[[class]]
+id = "events.ticket"
+code = 60
+family = "events"
+sensitive = false
+definition = "A ticket for a concert, sports match, cinema or exhibition."
+kind = "notification"
+topics = ["events"]
+
+[[class]]
+id = "events.reservation"
+code = 61
+family = "events"
+sensitive = false
+definition = "A restaurant or activity reservation."
+kind = "notification"
+topics = ["events"]
+
+[[class]]
+id = "events.invitation"
+code = 62
+family = "events"
+sensitive = false
+definition = "A calendar invitation or a reply to one."
+kind = "notification"
+topics = ["events"]
+
+# Finance
+
+[[class]]
+id = "finance.statement"
+code = 70
+family = "finance"
+sensitive = true
+definition = "An account or card statement is available."
+kind = "notification"
+topics = ["finance"]
+
+[[class]]
+id = "finance.transaction"
+code = 71
+family = "finance"
+sensitive = true
+definition = "An alert about a charge, transfer or payment."
+kind = "notification"
+topics = ["finance"]
+
+[[class]]
+id = "finance.bill"
+code = 72
+family = "finance"
+sensitive = true
+definition = "A bill or payment due for utilities, telecom, rent or insurance."
+kind = "notification"
+topics = ["finance"]
+
+[[class]]
+id = "finance.investment"
+code = 73
+family = "finance"
+sensitive = true
+definition = "A brokerage, pension or crypto account notice."
+kind = "notification"
+topics = ["finance"]
+
+[[class]]
+id = "finance.tax"
+code = 74
+family = "finance"
+sensitive = true
+definition = "A tax document or notice from a sender that is not a public authority."
+kind = "notification"
+topics = ["finance"]
+
+# Government, health, education, jobs
+
+[[class]]
+id = "government.notice"
+code = 80
+family = "government"
+sensitive = true
+definition = "A message from a public authority."
+kind = "notification"
+topics = ["government"]
+
+[[class]]
+id = "health.appointment"
+code = 81
+family = "health"
+sensitive = true
+definition = "An appointment, available results or a prescription."
+kind = "notification"
+topics = ["health"]
+
+[[class]]
+id = "education.notice"
+code = 82
+family = "education"
+sensitive = false
+definition = "A school, university or course notice."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "jobs.application"
+code = 83
+family = "jobs"
+sensitive = false
+definition = "A job application, interview or offer."
+kind = "notification"
+topics = ["jobs"]
+
+[[class]]
+id = "jobs.alert"
+code = 84
+family = "jobs"
+sensitive = false
+definition = "A job alert or recruiter outreach."
+kind = "notification"
+topics = ["jobs"]
+
+# Social and community
+
+[[class]]
+id = "social.notification"
+code = 90
+family = "social"
+sensitive = false
+definition = "Activity on a social network such as mentions, likes or waiting messages."
+kind = "notification"
+topics = ["social"]
+
+[[class]]
+id = "social.digest"
+code = 91
+family = "social"
+sensitive = false
+definition = "A periodic summary from a social network."
+kind = "bulk"
+topics = ["social"]
+
+[[class]]
+id = "community.forum"
+code = 92
+family = "community"
+sensitive = false
+definition = "A forum, issue tracker or question and answer notification."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "community.list"
+code = 93
+family = "community"
+sensitive = false
+definition = "A discussion mailing list message that is not a person writing to a group."
+kind = "list"
+topics = []
+
+# Marketing and content
+
+[[class]]
+id = "marketing.promotion"
+code = 100
+family = "marketing"
+sensitive = false
+definition = "An offer, sale or coupon."
+kind = "bulk"
+topics = []
+
+[[class]]
+id = "marketing.newsletter"
+code = 101
+family = "marketing"
+sensitive = false
+definition = "An editorial newsletter or product news."
+kind = "bulk"
+topics = []
+
+[[class]]
+id = "marketing.survey"
+code = 102
+family = "marketing"
+sensitive = false
+definition = "A feedback request or review request."
+kind = "bulk"
+topics = []
+
+# Services and system
+
+[[class]]
+id = "service.notification"
+code = 110
+family = "service"
+sensitive = false
+definition = "Another automated notice from a service the person uses."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "service.support"
+code = 111
+family = "service"
+sensitive = false
+definition = "A support ticket or a reply from a help desk."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "system.bounce"
+code = 112
+family = "system"
+sensitive = false
+definition = "A delivery status notification or bounce."
+kind = "notification"
+topics = []
+
+[[class]]
+id = "system.report"
+code = 113
+family = "system"
+sensitive = false
+definition = "A DMARC report, cron output or monitoring alert."
+kind = "notification"
+topics = []

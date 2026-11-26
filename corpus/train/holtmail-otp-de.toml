@@ -1,0 +1,102 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-de-html-h1"
+lang = "de"
+family = "holtmail"
+template = "holtmail.otp/otp-de-html-h1.eml"
+subject = "Ihr Anmeldecode"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "hier ist Ihr Anmeldecode:" },
+  { text = "551203", role = "heading", emphasis = true, alone = true },
+  { text = "Wenn Sie das nicht waren, ignorieren Sie diese E-Mail." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "551203", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-de-html-inline"
+lang = "de"
+family = "holtmail"
+template = "holtmail.otp/otp-de-html-inline.eml"
+subject = "Sicherheitscode"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ihr Sicherheitscode lautet 702915." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "702915", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-de-plain"
+lang = "de"
+family = "holtmail"
+template = "holtmail.otp/otp-de-plain.eml"
+subject = "Ihr Bestätigungscode"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "Ihr Bestätigungscode lautet:" },
+  { text = "381920", alone = true },
+  { text = "Der Code ist 15 Minuten gültig." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "381920", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-de-subject-only"
+lang = "de"
+family = "holtmail"
+template = "holtmail.otp/otp-de-subject-only.eml"
+subject = "381204 ist Ihr Bestätigungscode"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Geben Sie den Code aus dem Betreff in der App ein." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "381204", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-de-tan"
+lang = "de"
+family = "holtmail"
+template = "holtmail.otp/otp-de-tan.eml"
+subject = "Ihre TAN"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Guten Tag," },
+  { text = "Ihre TAN für die Überweisung lautet:" },
+  { text = "482019", alone = true },
+  { text = "Ihre Example Bank" },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "482019", grade = "plausible" }

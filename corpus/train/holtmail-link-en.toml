@@ -1,0 +1,356 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-checkin-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-checkin-en.eml"
+subject = "Check-in is open for your flight"
+fresh = true
+sender = { address = "checkin@fly.example.net", name = "Example Air", domain = "fly.example.net", registrable = "example.net" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Online check-in for your flight to Example City is now open." },
+  { text = "Check in now", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Air, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://fly.example.net/checkin?token=3751b1e34fd2c6cc", host = "fly.example.net", text = "Check in now", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "travel.flight"
+links = [
+  { link = 0, action = "check_in" },
+]
+
+[[case]]
+id = "holtmail-link-confirm-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-confirm-en.eml"
+subject = "Was this you?"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Someone is trying to add a new device to your Example account from Example City." },
+  { text = "Yes, confirm", role = "table_cell", emphasis = true },
+  { text = "This link works once." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/confirm?token=094e70abcb080871", host = "accounts.example.com", text = "Yes, confirm", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.signin_alert"
+links = [
+  { link = 0, action = "confirm", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-magic-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-magic-en.eml"
+subject = "Your magic link for Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Here is the magic link you asked for. It signs you in without a password." },
+  { text = "Open magic link", role = "table_cell", emphasis = true },
+  { text = "The link works once and expires in 15 minutes." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/magic?t=6d0e836dfafb68f7", host = "app.example.com", text = "Open magic link", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "magic_sign_in", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-order-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-order-en.eml"
+subject = "Thanks for your order"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "We have received your order and are getting it ready." },
+  { text = "View order", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/account/orders/view?token=6f28d0f5b531d770", host = "shop.example.com", text = "View order", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "commerce.order"
+links = [
+  { link = 0, action = "view_order" },
+]
+
+[[case]]
+id = "holtmail-link-reset-aria-icon"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-reset-aria-icon.eml"
+subject = "Password reset requested"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Someone asked to reset the password of your Example account." },
+  { text = "If this was not you, ignore this email." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=f6d3f8ae0b122b8f", host = "accounts.example.com", text = "", alt = true, aria = "Reset password", block = 0, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-reset-en.eml"
+subject = "Reset your password"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "We received a request to reset the password for your Example account." },
+  { text = "Reset password", role = "table_cell", emphasis = true },
+  { text = "If you did not ask for this, you can ignore this email." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=cd4c3c94180b5d02", host = "accounts.example.com", text = "Reset password", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-lookalike-wrapper"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-reset-lookalike-wrapper.eml"
+subject = "Reset your password"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "We received a request to reset the password for your Example account." },
+  { text = "Reset password", role = "table_cell", emphasis = true },
+  { text = "If you did not ask for this, you can ignore this email." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://safelinks.protection.outlook.com.evil.example/?url=https%3A%2F%2Faccounts.example.com%2Freset%3Ftoken%3D634dbb3e24a5456f&reserved=0", host = "safelinks.protection.outlook.com.evil.example", text = "Reset password", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-plain-anchor"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-reset-plain-anchor.eml"
+subject = "Reset your password"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Follow the link below to choose a new password for your Example account." },
+  { text = "Reset password" },
+  { text = "The link expires in one hour." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=eed22ce52595c55d", host = "accounts.example.com", text = "Reset password", block = 1 },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-signin-en.eml"
+subject = "Sign in to Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Use the button below to finish signing in on your new browser." },
+  { text = "Sign in", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=d10d25299e848e18", host = "app.example.com", text = "Sign in", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-track-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-track-en.eml"
+subject = "Your order is on its way"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your order has shipped." },
+  { text = "Tracking number: 1ZV77Y21K219503089" },
+  { text = "Track package", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/track?token=3433bd4dc50a8f0d", host = "shop.example.com", text = "Track package", block = 3, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 4, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+links = [
+  { link = 0, action = "track" },
+]
+tracking = [
+  { carrier = "ups", number = "1ZV77Y21K219503089" },
+]
+
+[[case]]
+id = "holtmail-link-two-track-order"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-two-track-order.eml"
+subject = "Your order has shipped"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your order has shipped." },
+  { text = "Tracking number: 405512933706" },
+  { text = "Track package", role = "table_cell", emphasis = true },
+  { text = "View order", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/track?token=22f057db02704fb9", host = "shop.example.com", text = "Track package", block = 3, button = true },
+  { href = "https://shop.example.com/account/orders/view?token=0f19c36479bddc66", host = "shop.example.com", text = "View order", block = 4, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+links = [
+  { link = 0, action = "track" },
+  { link = 1, action = "view_order" },
+]
+tracking = [
+  { carrier = "fedex", number = "405512933706" },
+]
+
+[[case]]
+id = "holtmail-link-verify-aria-icon"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-verify-aria-icon.eml"
+subject = "Verify your new device"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "A new device wants to use your Example account." },
+  { text = "If this was not you, change your password." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/verify?token=df9afc9eb84c978d", host = "accounts.example.com", text = "", alt = true, aria = "Verify email", block = 0, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.signin_alert"
+links = [
+  { link = 0, action = "verify_email", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-verify-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.link/link-verify-en.eml"
+subject = "Verify your email address"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Thanks for signing up for Example. Please confirm that this address belongs to you." },
+  { text = "Verify email address", role = "table_cell", emphasis = true },
+  { text = "If you did not create an account, ignore this email." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/verify?token=a0eca43ed131c5d1", host = "accounts.example.com", text = "Verify email address", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "verify_email", grade = "plausible" },
+]

@@ -1,0 +1,89 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-neg-date-zh"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.neg/neg-date-zh.eml"
+negative = "date"
+subject = "验证码服务调整"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "自2026年11月6日起，验证码服务将升级。", alone = true },
+]
+
+[case.labels]
+primary = "account.notice"
+
+[[case]]
+id = "holtmail-neg-link-newsletter-zh"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.neg/neg-link-newsletter-zh.eml"
+negative = "newsletter_link"
+subject = "Example 本周精选"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "在浏览器中查看", alone = true },
+  { text = "Example 本周精选", role = "heading", emphasis = true, alone = true },
+  { text = "秋季新品已上架。", alone = true },
+  { text = "立即购买", role = "table_cell", emphasis = true, alone = true },
+  { text = "了解更多", alone = true },
+  { text = "© 2026 Example News Ltd. Preferences | Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/view/w45", host = "news.example.com", text = "在浏览器中查看", block = 0 },
+  { href = "https://shop.example.com/autumn?utm_source=news", host = "shop.example.com", text = "立即购买", block = 3, button = true },
+  { href = "https://news.example.com/blog/autumn-looks", host = "news.example.com", text = "了解更多", block = 4 },
+  { href = "https://news.example.com/preferences/u-7", host = "news.example.com", text = "Preferences", block = 5, footer = true },
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-neg-order-zh"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.neg/neg-order-zh.eml"
+negative = "order_number"
+subject = "订单确认"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "订单号 55201938 已确认。取件验证码将另行发送。" },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-promo-zh"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.neg/neg-promo-zh.eml"
+negative = "promo_code"
+subject = "优惠码"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "您的优惠码 889900，下单立减。" },
+]
+
+[case.labels]
+primary = "marketing.promotion"

@@ -1,0 +1,700 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-auto-submitted-list"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-auto-submitted-list.eml"
+subject = "Your verification code"
+fresh = true
+header = ["list_id", "auto_submitted", "noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your verification code:" },
+  { text = "175302", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "175302", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-backup-codes"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-backup-codes.eml"
+negative = "backup_codes"
+subject = "Your backup codes"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Here are your backup codes. Keep them somewhere safe:" },
+  { text = "48291736\n59302847\n60413958\n71524069\n82635170" },
+]
+
+[case.labels]
+primary = "account.security_change"
+
+[[case]]
+id = "holtmail-otp-barcode-word"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-barcode-word.eml"
+negative = "barcode"
+subject = "Your parcel is ready for pickup"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your parcel is ready. You can verify the contents at the counter." },
+  { text = "Barcode: 50192837" },
+  { text = "Barcode type: Code128" },
+]
+
+[case.labels]
+primary = "delivery.pickup"
+
+[[case]]
+id = "holtmail-otp-css-in-style-block"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-css-in-style-block.eml"
+subject = "Your login code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your login code:" },
+  { text = "739120", alone = true },
+  { text = "It expires in 5 minutes." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "739120", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-2fa"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-2fa.eml"
+subject = "Two-factor authentication"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your two-factor authentication code:" },
+  { text = "204718", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "204718", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-8-digit"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-8-digit.eml"
+subject = "Device verification"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "A new device is trying to sign in." },
+  { text = "Device verification code:" },
+  { text = "58301947", alone = true },
+  { text = "If this was not you, change your password." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "58301947", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-access-alnum-plain"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-access-alnum-plain.eml"
+subject = "Your access code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your access code:" },
+  { text = "H4K9W2", alone = true },
+  { text = "Type it exactly as shown." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "H4K9W2", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-alnum"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-alnum.eml"
+subject = "Your sign-in code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your sign-in code is" },
+  { text = "K7P2QX", emphasis = true, alone = true },
+  { text = "Enter it in the app to continue." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "K7P2QX", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-base64"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-base64.eml"
+subject = "Login code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your login code: 662019" },
+  { text = "This code expires in 15 minutes." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "662019", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-confirm-alone"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-confirm-alone.eml"
+subject = "Confirm your Example account"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Thanks for signing up." },
+  { text = "Confirmation code:" },
+  { text = "530194", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "530194", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-inline"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-inline.eml"
+subject = "Verify your email"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Welcome to Example! Your verification code is 304857. Enter it on the sign-up page." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "304857", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-link-and-code"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-link-and-code.eml"
+subject = "Sign in to Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Click the link below to sign in:" },
+  { text = "https://accounts.example.com/magic?t=Zx81Qp55Tk", alone = true },
+  { text = "Or enter this code:" },
+  { text = "920481", alone = true },
+]
+links = [
+  { href = "https://accounts.example.com/magic?t=Zx81Qp55Tk", host = "accounts.example.com", text = "https://accounts.example.com/magic?t=Zx81Qp55Tk", block = 1, plain = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "920481", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-multipart"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-multipart.eml"
+subject = "Your Example verification code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your verification code:" },
+  { text = "306182", emphasis = true, alone = true },
+  { text = "It expires in 10 minutes." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "306182", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-pin-4"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-pin-4.eml"
+subject = "Your Example PIN"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your one-time PIN:" },
+  { text = "7391", alone = true },
+  { text = "It is valid for 5 minutes." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "7391", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-qp"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-qp.eml"
+subject = "Your one-time passcode"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your one-time passcode is", role = "table_cell" },
+  { text = "381047", role = "table_cell", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "381047", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-en-split-space"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-en-split-space.eml"
+subject = "Your code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Here is your code:" },
+  { text = "381 902" },
+  { text = "It expires soon." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "381902", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-esp-template"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-esp-template.eml"
+subject = "Your verification code"
+fresh = true
+header = ["feedback_id", "noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Use this code to verify your account:", role = "table_cell" },
+  { text = "846102", role = "table_cell", alone = true },
+  { text = "© 2026 Example Inc. 100 Example Street, Springfield 62704", role = "table_cell", footer = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "846102", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-expiry-date"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-expiry-date.eml"
+subject = "Your access code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your access code:" },
+  { text = "593017", alone = true },
+  { text = "It expires at 14:30 UTC on 6 November 2026." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "593017", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-hex-color"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-hex-color.eml"
+subject = "Your Example Design login code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example Design", role = "heading", emphasis = true, alone = true },
+  { text = "Your workspace accent colour is now #1a2b3c." },
+  { text = "Your login code:" },
+  { text = "902817", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "902817", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-in-footer"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-in-footer.eml"
+negative = "footer"
+subject = "Please verify your account"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Please verify your account from the Example app." },
+  { text = "--\n© 2026 Example Inc. Customer service code 5521", footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+
+[[case]]
+id = "holtmail-otp-in-href-only"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-in-href-only.eml"
+negative = "in_url"
+subject = "Verify your email"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Click the button to verify your email address." },
+  { text = "Verify email" },
+]
+links = [
+  { href = "https://accounts.example.com/verify?code=482913", host = "accounts.example.com", text = "Verify email", block = 1, button = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "verify_email", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-otp-near-order-number"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-near-order-number.eml"
+subject = "Confirm your payment"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Order #12345678 is waiting for your confirmation." },
+  { text = "Your verification code:" },
+  { text = "604281", alone = true },
+  { text = "Enter it on the payment page." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "604281", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-newsletter-year"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-newsletter-year.eml"
+negative = "date"
+subject = "Changes to our code of conduct"
+fresh = true
+header = ["unsubscribe", "noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/q81" }] }
+blocks = [
+  { text = "Hello from Example News!" },
+  { text = "Our community code of conduct changes in January 2027.\nRead the new version on our site." },
+]
+
+[case.labels]
+primary = "account.notice"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-otp-order-in-subject"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-order-in-subject.eml"
+subject = "Order #5520193: confirm with your code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "To confirm order #5520193, enter this verification code:" },
+  { text = "718203", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "718203", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-phone-in-footer"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-phone-in-footer.eml"
+subject = "Your security code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your security code:" },
+  { text = "401928", alone = true },
+  { text = "Questions? Call +1 555 010 0199." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "401928", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-plain-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-plain-en.eml"
+subject = "Your Example sign-in code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your verification code is:" },
+  { text = "482913", alone = true },
+  { text = "It expires in 10 minutes. If you did not request it, you can ignore this message." },
+  { text = "The Example team" },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "482913", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-price-date-phone"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-price-date-phone.eml"
+subject = "Verify your purchase"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "You are paying $1250.00 to Example Store on 6 November 2026." },
+  { text = "Verification code:" },
+  { text = "715309", alone = true },
+  { text = "Not you? Call us at +1 555 010 4477." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "715309", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-promo-code-newsletter"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-promo-code-newsletter.eml"
+negative = "promo_code"
+subject = "20% off this weekend"
+fresh = true
+header = ["unsubscribe", "noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "Weekend sale", role = "heading", emphasis = true, alone = true },
+  { text = "Use promo code SAVE2026 at checkout." },
+  { text = "© 2026 Example News Ltd., 1 Example Street, Springfield. Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "marketing.promotion"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-otp-split-dash"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-split-dash.eml"
+subject = "Your security code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hello,", alone = true },
+  { text = "Use this security code to finish signing in:" },
+  { text = "482-913", alone = true },
+  { text = "The code works once." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "482913", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-subject-and-body-same"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-subject-and-body-same.eml"
+subject = "482913 is your Example verification code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Use 482913 to verify your email address." },
+  { text = "Thanks,\nExample" },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "482913", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-text-html-disagree"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-text-html-disagree.eml"
+subject = "Your verification code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your verification code is" },
+  { text = "638291", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "638291", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-tie-two-codes"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-tie-two-codes.eml"
+negative = "two_codes"
+subject = "Your codes"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your code is:" },
+  { text = "381920", alone = true },
+  { text = "or use this code:" },
+  { text = "502817", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+
+[[case]]
+id = "holtmail-otp-wicg-origin-bound"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-wicg-origin-bound.eml"
+subject = "Your Example code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your Example code is 482913." },
+  { text = "Don't share it with anyone." },
+  { text = "@example.com #482913" },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "482913", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-with-promo-banner"
+lang = "en"
+family = "holtmail"
+template = "holtmail.otp/otp-with-promo-banner.eml"
+subject = "Your login code"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Your login code:" },
+  { text = "284019", alone = true },
+  { text = "P.S. New here? Use promo code SAVE2026 for 20% off your first order." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "284019", grade = "plausible" }

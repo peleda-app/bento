@@ -1,0 +1,127 @@
+# Weights, URL tokens, wallet prefixes, social hosts, skip tokens, redirect wrappers and ESP
+# click-tracking hosts for bento-extract-links. Link labels are not here: they come from
+# the lexicon's Links concepts (crates/lexicon/data/links.toml).
+#
+# URL tokens are matched against the ASCII-lowercased href and against its percent-decoded form
+# (at most two rounds), so a wrapped link is read by the path it carries. A token that starts
+# with "/" must start a path segment (not right after "/" or ":") and must not be followed by a
+# letter or digit; a token that ends with "=" must follow "?", "&", ";" or "#". Skip tokens match
+# anywhere in either form. A host list entry matches itself and every subdomain.
+#
+# Ported from Holtmail crates/insight-links/data/link-actions.toml ([weights], [paths], [wallet],
+# [social], [skip]) and crates/links (the unwrap allow-list); context_label, standalone, the
+# approve, deny, pay and manage_booking tokens and the tracker list are new.
+#
+# The hash of this file is part of the extractor's version.
+#
+# CC0 1.0: dedicated to the public domain.
+
+[weights]
+label = 400
+context_label = 300
+aria_label = 300
+button_like = 150
+standalone = 150
+path_token = 150
+first = 50
+# Added to the chosen security link, after the choice, when the message's own subject (no forward,
+# no reply; the lexicon's `subject_prefix` markers) names the class its action belongs to: the map
+# of the security tie rule. Never added when that subject already broke a tie. It never makes a
+# link reach `likely` and never changes which link is chosen.
+subject_agrees = 50
+in_footer = -400
+social = -300
+wallet = 600
+likely = 600
+label_chars = 512
+context_chars = 256
+
+# Keys are LinkAction names; "any" tokens add the path_token weight without naming an action.
+[paths]
+verify_email = ["/verify", "/verification", "/validate", "/verify-email", "/email-verification"]
+confirm = ["/confirm", "/confirmation", "/approve"]
+activate = ["/activate", "/activation"]
+password_reset = ["/reset", "/reset-password", "/password", "/password-reset", "/forgot", "/recover"]
+sign_in = ["/login", "/signin", "/sign-in", "/log-in", "/auth"]
+magic_sign_in = ["/magic", "/magic-link", "/magiclink"]
+approve_sign_in = ["/approve-sign-in", "/approve-signin", "/approve-login", "/it-was-me", "/was-me"]
+deny_sign_in = ["/deny", "/not-me", "/wasnt-me", "/secure-account", "/lock-account"]
+pay = ["/pay", "/payment", "/payments"]
+view_order = ["/order", "/orders", "/purchase"]
+track = ["/track", "/tracking", "/shipment"]
+check_in = ["/checkin", "/check-in", "/online-check-in"]
+manage_booking = ["/booking", "/bookings", "/manage-booking", "/reservation", "/reservations"]
+any = ["token=", "otp="]
+
+# A direct link that starts with one of these is wallet_save whatever its text says, and scores at
+# least the wallet weight. The pass token that follows is never decoded.
+[wallet]
+prefixes = ["https://pay.google.com/gp/v/save/"]
+
+# Profiles and shares, never actions.
+[social]
+domains = [
+  "facebook.com", "fb.com", "x.com", "twitter.com", "instagram.com", "linkedin.com",
+  "youtube.com", "youtu.be", "tiktok.com", "vk.com", "ok.ru", "t.me", "telegram.me",
+  "pinterest.com", "reddit.com", "threads.net", "whatsapp.com", "wa.me", "snapchat.com",
+  "discord.gg", "discord.com", "mastodon.social", "bsky.app",
+]
+
+# Unsubscribe, preference and privacy links are never actions.
+[skip]
+tokens = [
+  "unsubscribe", "unsub", "opt-out", "optout", "opt_out", "preferences", "preference-center",
+  "preference_center", "subscription-center", "manage-subscription", "email-settings",
+  "privacy", "abmelden", "desinscription", "désinscription", "darse-de-baja", "cancelar-inscricao",
+]
+
+# Opaque click trackers of mail service providers: the real target is unknowable offline.
+# A starting list from public knowledge of the providers' click hosts; providers that track on the
+# sender's own domain (Mailgun, Braze, branded click.<domain> hosts) cannot be listed.
+[trackers]
+domains = [
+  "ct.sendgrid.net", "list-manage.com", "mandrillapp.com", "rs6.net", "hubspotlinks.com",
+  "sparkpostmail.com", "mjt.lu", "sendibt3.com", "awstrack.me", "klclick.com",
+  "customeriomail.com", "pstmrk.it", "click.convertkit-mail.com", "click.exacttarget.com",
+  "exct.net", "createsend1.com",
+]
+
+# Redirect wrappers whose target is inside the URL. A closed list: the host is exact, or "*." and
+# a suffix that needs at least one more label in front; the path is exact ("path") or a prefix
+# ("path_prefix"), or any path when neither is given. Decoders are code: "query" (the first
+# parameter of "params" present, form-decoded, percent-decoded once more when it is still an
+# encoded http(s) URL), "percent" (raw parameter, strict percent-decoding), "proofpoint_v2" (raw
+# parameter with "-" read as "%" and "_" as "/", strict percent-decoding) and "proofpoint_v3"
+# ("/v3/__<url>__;<base64 markers>!..."). A wrapper that cannot be decoded gives no target.
+[[wrapper]]
+name = "google"
+host = "www.google.com"
+path = "/url"
+decoder = "query"
+params = ["q", "url"]
+
+[[wrapper]]
+name = "safelinks"
+host = "*.safelinks.protection.outlook.com"
+decoder = "query"
+params = ["url"]
+
+[[wrapper]]
+name = "proofpoint_v1"
+host = "urldefense.proofpoint.com"
+path = "/v1/url"
+decoder = "percent"
+params = ["u"]
+
+[[wrapper]]
+name = "proofpoint_v2"
+host = "urldefense.proofpoint.com"
+path = "/v2/url"
+decoder = "proofpoint_v2"
+params = ["u"]
+
+[[wrapper]]
+name = "proofpoint_v3"
+host = "urldefense.com"
+path_prefix = "/v3/__"
+decoder = "proofpoint_v3"

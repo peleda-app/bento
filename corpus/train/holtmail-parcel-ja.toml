@@ -1,0 +1,25 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-parcel-fedex-ja"
+lang = "ja"
+family = "holtmail"
+template = "holtmail.parcel/parcel-fedex-ja.eml"
+subject = "発送のお知らせ"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ada 様" },
+  { text = "ご注文の商品を発送しました。", alone = true },
+  { text = "追跡番号：612999988208210", alone = true },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "fedex", number = "612999988208210" },
+]

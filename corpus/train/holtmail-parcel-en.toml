@@ -1,0 +1,165 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-parcel-dhl-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.parcel/parcel-dhl-en.eml"
+subject = "Your parcel is on its way"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your parcel was handed to DHL Express." },
+  { text = "DHL Express tracking number (waybill): 4582019374" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "dhl_express", number = "4582019374" },
+]
+
+[[case]]
+id = "holtmail-parcel-fedex-en-spaced"
+lang = "en"
+family = "holtmail"
+template = "holtmail.parcel/parcel-fedex-en-spaced.eml"
+subject = "Your shipment is on its way"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your shipment left our warehouse." },
+  { text = "FedEx tracking number: 7732 0418 5626" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "fedex", number = "773204185626" },
+]
+
+[[case]]
+id = "holtmail-parcel-rp-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.parcel/parcel-rp-en.eml"
+subject = "Your parcel has been sent"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hello Ada," },
+  { text = "Your parcel was sent with Russian Post." },
+  { text = "Tracking number: 80088364102758" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "russian_post", number = "80088364102758" },
+]
+
+[[case]]
+id = "holtmail-parcel-s10-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.parcel/parcel-s10-en.eml"
+subject = "Your order has shipped"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Good news: your order is on its way." },
+  { text = "Tracking number: RR401283176CN" },
+  { text = "It can take a day before the first scan shows up." },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "s10", number = "RR401283176CN" },
+]
+
+[[case]]
+id = "holtmail-parcel-ups-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.parcel/parcel-ups-en.eml"
+subject = "Your package is on the way"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your package has shipped with UPS." },
+  { text = "Tracking number", role = "table_cell" },
+  { text = "1Z4E7092F038824511", role = "table_cell", emphasis = true, alone = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 4, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "ups", number = "1Z4E7092F038824511" },
+]
+
+[[case]]
+id = "holtmail-parcel-usps-en"
+lang = "en"
+family = "holtmail"
+template = "holtmail.parcel/parcel-usps-en.eml"
+subject = "Your order shipped"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your order shipped today with USPS." },
+  { text = "USPS tracking number: 9400111899223197428497" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "usps", number = "9400111899223197428497" },
+]
+
+[[case]]
+id = "holtmail-parcel-usps-en-spaced"
+lang = "en"
+family = "holtmail"
+template = "holtmail.parcel/parcel-usps-en-spaced.eml"
+subject = "Shipping confirmation"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Ada," },
+  { text = "Your package is on its way." },
+  { text = "Tracking #: 9205 5010 0830 3055 6311 21" },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "usps", number = "9205501008303055631121" },
+]

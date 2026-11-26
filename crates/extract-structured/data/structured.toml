@@ -1,0 +1,28 @@
+# Data of bento-extract-structured: scores and parcel carrier names.
+#
+# `[scores]`: `certain` is the score of an entity from an aligned sender's own structured data,
+# `likely` the score of every other entity (unaligned sender, or a link that leads elsewhere).
+#
+# `[carriers]`: each key is a carrier id of bento-extract-parcel's data/carriers.toml, so a
+# structured parcel and a parcel found in the text carry the same id. A name matches the
+# `ParcelDelivery.carrier` name after folding and collapsing every run of characters that are not
+# letters or digits to one space. A carrier found by no name gets an id made from its name
+# (ASCII letters and digits, other runs as "_"), or "unknown".
+#
+# Ported from Holtmail crates/insight-schemaorg/data/carriers.toml (the maintainer's earlier
+# project, MIT OR Apache-2.0), names only.
+#
+# CC0 1.0: dedicated to the public domain.
+
+format = "bento-structured/1"
+
+[scores]
+certain = 1000
+likely = 700
+
+[carriers]
+ups = ["ups", "united parcel service", "ups united parcel service"]
+usps = ["usps", "united states postal service", "us postal service", "u s postal service"]
+fedex = ["fedex", "fed ex", "federal express", "fedex express", "fedex ground"]
+dhl_express = ["dhl", "dhl express", "dhl international"]
+russian_post = ["russian post", "pochta rossii", "почта россии"]

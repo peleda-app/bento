@@ -1,0 +1,24 @@
+[package]
+name = "bento-category"
+description = "Contract of categorizers: one kind and a set of topics per message, gated by trust"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+testing = []
+
+[dependencies]
+rinse-mail.workspace = true
+bento-insight.workspace = true
+bento-trust.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.dojo]
+kind = "contract"

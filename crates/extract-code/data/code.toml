@@ -1,0 +1,132 @@
+# Tables of the one-time code extractor (bento-extract-code).
+#
+# Dedicated to the public domain (CC0 1.0). The weights are ported from Holtmail
+# `crates/insight-code/data/code-keywords.toml` `[weights]`; the word lists of that file now live
+# in the lexicon (`otp_keyword`, `promo`, `reference`, `month`, `money`, `address`, `footer`,
+# `backup_code`, `not_code`). Everything below `[weights]` is new for bento.
+#
+# Words are written folded: NFKC per character, lowercase, trimmed (a test checks it). Words of
+# spaced scripts match whole words; words with CJK, kana or Hangul characters match as written.
+# The BLAKE3 hash of this file is part of the extractor's version, so any edit changes it.
+
+[weights]
+# Score of every candidate before bonuses.
+base = 300
+# Bonus for a code keyword right next to the value, falling linearly to 0 at `keyword_window`.
+keyword = 300
+keyword_window = 96
+# Bonus when the value is also a candidate in the subject.
+subject = 150
+# Added to the chosen value, after the choice, when it already scores `likely` and the message's
+# own subject (no forward, no reply; the lexicon's `subject_prefix` markers) holds a code keyword
+# and no positive candidate, nor the value. At most `subject`: a keyword says the message is
+# about a code, the value itself says which one.
+subject_keyword = 50
+# Bonus when the block is shown with emphasis.
+emphasis = 150
+# Bonus when the value is alone on its line.
+alone_on_line = 100
+# Bonus within the first `early_chars` folded characters of the body.
+early = 50
+early_chars = 1024
+# Penalty for the letters-and-digits shape.
+alphanumeric = -100
+# Penalty for a 4-digit value from 1900 to 2099 without a month nearby.
+year_like = -150
+# Extra per repeated positive occurrence of the same value, capped.
+extra_occurrence = 25
+extra_cap = 75
+# The best value must beat the next one by this much.
+margin = 150
+# A heuristic code at or above this score is Likely, below it Possible.
+likely = 600
+# A code keyword must sit in the subject or within this many folded body characters.
+gate_chars = 4096
+# A promo word within this many characters, as close as the code keyword, zeroes a value.
+promo_window = 40
+# Token windows of the hard negatives.
+context_tokens = 3
+# A phone word must end within this many tokens before the number.
+phone_tokens = 2
+# This many positive values of one shape and length are a list, not a code.
+list_values = 3
+# More candidates than this in one part give nothing.
+max_occurrences = 4096
+# A purpose phrase must lie within this many characters of the code.
+purpose_window = 120
+# A validity phrase must lie within this many characters of the code.
+expiry_window = 300
+# The number of a validity phrase must come within this many tokens after it.
+expiry_tokens = 4
+# Durations above this are not an expiry.
+expiry_max_secs = 2592000
+# Score of a machine-readable code whose header field is not covered by an aligned signature.
+machine_uncovered = 650
+
+# Units of a validity duration ("valid for 10 minutes", "действителен 5 минут", "5分钟内有效").
+[units]
+second = [
+  "second", "seconds", "sec", "secs", "секунда", "секунды", "секунд", "секунду", "сек",
+  "sekunde", "sekunden", "seconde", "secondes", "segundo", "segundos", "secondo", "secondi",
+  "sekund", "sekundy", "saniye", "sn", "秒", "秒钟", "秒鐘", "초",
+]
+minute = [
+  "minute", "minutes", "min", "mins", "минута", "минуты", "минут", "минуту", "мин", "minuten",
+  "minuto", "minutos", "minuti", "minut", "minuty", "dakika", "dk", "分", "分钟", "分鐘", "分間",
+  "분",
+]
+hour = [
+  "hour", "hours", "hr", "hrs", "h", "час", "часа", "часов", "ч", "stunde", "stunden", "std",
+  "heure", "heures", "hora", "horas", "ora", "ore", "godzina", "godziny", "godzin", "saat",
+  "小时", "小時", "時間", "시간",
+]
+day = [
+  "day", "days", "день", "дня", "дней", "сутки", "суток", "tag", "tage", "tagen", "jour",
+  "jours", "día", "días", "dia", "dias", "giorno", "giorni", "dzień", "dni", "gün", "天",
+]
+
+[time]
+# A 4-digit HHMM value followed by one of these is a time, not a code (`1230 h`, `0930am`).
+suffixes = ["h", "hr", "hrs", "uhr", "am", "pm", "ч", "utc", "gmt", "cet", "mez", "msk", "z"]
+
+[percent]
+# A value followed by one of these is a percentage.
+words = [
+  "percent", "per cent", "pct", "процент", "процента", "процентов", "prozent", "pour cent",
+  "por ciento", "por cento", "per cento", "procent", "procentów",
+]
+
+[quantity]
+# A value followed by one of these is a quantity or a measure (`2000 pcs`, `500 шт`, `1920 x 1080`).
+units = [
+  "pcs", "pc", "piece", "pieces", "unit", "units", "item", "items", "qty", "шт", "штук", "штуки",
+  "штука", "stk", "stück", "pièces", "unités", "uds", "unidades", "piezas", "pz", "pezzi", "szt",
+  "adet", "个", "件", "個", "개", "g", "kg", "mg", "lb", "lbs", "oz", "ml", "l", "km", "m", "cm",
+  "mm", "mi", "ft", "kb", "mb", "gb", "tb", "mah", "w", "kw", "kwh", "mhz", "ghz", "px", "dpi",
+  "fps", "rpm", "г", "кг", "мг", "мл", "л", "км", "м", "см", "мм", "кб", "мб", "гб", "x", "×",
+]
+
+[masks]
+# Characters that mask the hidden digits of a card or account number (`•••• 4821`, `**** 4821`).
+chars = ["•", "●", "∙", "·", "*", "∗", "⁎", "x", "×", "#"]
+
+[confusable]
+# A letters-and-digits value whose letters are all among these reads as digits (`4829l3`).
+letters = ["o", "l", "i"]
+# A digit run touching one of these (or a non-ASCII digit) is a look-alike, not only a boundary
+# (`48291з` with a Cyrillic Ze).
+neighbours = ["з", "о", "ο", "і", "ӏ", "б", "ч", "օ", "丨", "│", "○", "◯", "⚪", "⭕"]
+
+[promo]
+# Words of a shopping context. One within `promo_window` characters of a value, with no sentence
+# end in between, zeroes it like the lexicon's `sale` phrases ("% off", "free shipping", "shop
+# now"): `Use code 4821 at checkout`.
+context = [
+  "checkout", "at checkout", "your next order", "your next purchase", "your first order",
+  "off your order", "off your purchase", "off everything", "sitewide",
+  "при оформлении заказа", "на следующий заказ", "на первый заказ", "на следующую покупку",
+  "an der kasse", "ihre nächste bestellung", "au moment du paiement", "votre prochaine commande",
+  "al finalizar la compra", "en tu próxima compra", "na sua próxima compra",
+  "sul tuo prossimo ordine", "przy kasie", "na następne zamówienie", "sonraki siparişinizde",
+  "结账时", "下单时", "ご購入時", "결제 시",
+]

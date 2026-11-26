@@ -1,0 +1,83 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-confirm-ja"
+lang = "ja"
+family = "holtmail"
+template = "holtmail.link/link-confirm-ja.eml"
+subject = "ご登録内容の確認"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example セミナーへのお申し込みありがとうございます。下のボタンから登録を確定してください。" },
+  { text = "登録を確認する", role = "table_cell", emphasis = true, alone = true },
+  { text = "お心当たりのない場合は、このメールを破棄してください。", alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/confirm?token=e87d755bb6a5330c", host = "accounts.example.com", text = "登録を確認する", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "confirm", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-ja"
+lang = "ja"
+family = "holtmail"
+template = "holtmail.link/link-reset-ja.eml"
+subject = "パスワードの再設定"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example アカウントのパスワード再設定のリクエストを受け付けました。" },
+  { text = "パスワードを再設定", role = "table_cell", emphasis = true, alone = true },
+  { text = "お心当たりのない場合は、このメールを無視してください。", alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=04beaac7a9c0d638", host = "accounts.example.com", text = "パスワードを再設定", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-ja"
+lang = "ja"
+family = "holtmail"
+template = "holtmail.link/link-signin-ja.eml"
+subject = "Example へのログイン"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "下のボタンからログインを完了してください。", alone = true },
+  { text = "ログイン", role = "table_cell", emphasis = true, alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=61ae86c04d03d23a", host = "app.example.com", text = "ログイン", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]

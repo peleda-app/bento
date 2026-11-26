@@ -1,0 +1,61 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-ko"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.otp/otp-ko.eml"
+subject = "[Example] 인증번호 안내"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "[Example] 인증번호" },
+  { text = "304918", alone = true },
+  { text = "위 인증번호를 입력해 주세요." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "304918", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-ko-html"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.otp/otp-ko-html.eml"
+subject = "보안 코드"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "안녕하세요,", alone = true },
+  { text = "보안 코드:" },
+  { text = "593027", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "593027", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-ko-plain-brackets"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.otp/otp-ko-plain-brackets.eml"
+subject = "[Example] 인증코드"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "[Example] 인증코드 [604182]를 입력해주세요." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "604182", grade = "plausible" }

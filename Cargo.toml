@@ -1,0 +1,79 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+rinse-mail = { path = "../rinse/crates/mail" }
+rinse-doc-model = { path = "../rinse/crates/doc-model" }
+rinse-text = { path = "../rinse/crates/text" }
+
+bento-input = { path = "crates/input" }
+bento-text = { path = "crates/text" }
+bento-lexicon = { path = "crates/lexicon" }
+bento-taxonomy = { path = "crates/taxonomy" }
+bento-extract = { path = "crates/extract" }
+bento-extract-code = { path = "crates/extract-code" }
+bento-extract-links = { path = "crates/extract-links" }
+bento-extract-parcel = { path = "crates/extract-parcel" }
+bento-extract-unsubscribe = { path = "crates/extract-unsubscribe" }
+bento-extract-structured = { path = "crates/extract-structured" }
+bento-extract-refs = { path = "crates/extract-refs" }
+bento-extract-money = { path = "crates/extract-money" }
+bento-extract-dates = { path = "crates/extract-dates" }
+bento-brands = { path = "crates/brands" }
+bento-classify = { path = "crates/classify" }
+bento-classify-rules = { path = "crates/classify-rules" }
+bento-run = { path = "crates/run" }
+bento = { path = "crates/bento" }
+bento-corpus = { path = "apps/bento-corpus" }
+
+bento-insight-view = { path = "crates/insight-view" }
+bento-trust = { path = "crates/trust" }
+bento-insight = { path = "crates/insight" }
+bento-insight-unsubscribe = { path = "crates/insight-unsubscribe" }
+bento-insight-code = { path = "crates/insight-code" }
+bento-insight-links = { path = "crates/insight-links" }
+bento-insight-parcel = { path = "crates/insight-parcel" }
+bento-insight-structured = { path = "crates/insight-structured" }
+bento-insights = { path = "crates/insights" }
+bento-category = { path = "crates/category" }
+bento-category-signals = { path = "crates/category-signals" }
+bento-people = { path = "crates/people" }
+bento-notify = { path = "crates/notify" }
+bento-summary = { path = "crates/summary" }
+bento-summary-off = { path = "crates/summary-off" }
+bento-summary-extractive = { path = "crates/summary-extractive" }
+bento-summary-llm = { path = "crates/summary-llm" }
+bento-model-remote = { path = "crates/model-remote" }
+
+aho-corasick = "1.1"
+async-trait = "0.1"
+blake3 = "1.8.7"
+futures = { version = "0.3", default-features = false, features = ["executor"] }
+postcard = { version = "1.1", default-features = false, features = ["use-std"] }
+proptest = "1.12"
+psl = "2.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.145"
+thiserror = "2"
+toml = "0.8"
+unicode-normalization = "0.1.26"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+undocumented_unsafe_blocks = "deny"
+
+[profile.dev]
+debug = "line-tables-only"

@@ -1,0 +1,47 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-parcel-s10-es"
+lang = "es"
+family = "holtmail"
+template = "holtmail.parcel/parcel-s10-es.eml"
+subject = "Tu pedido ha sido enviado"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hola Ada:" },
+  { text = "Tu pedido ya está en camino." },
+  { text = "Número de seguimiento: RY177362406ES" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "s10", number = "RY177362406ES" },
+]
+
+[[case]]
+id = "holtmail-parcel-usps-es"
+lang = "es"
+family = "holtmail"
+template = "holtmail.parcel/parcel-usps-es.eml"
+subject = "Tu paquete ha sido enviado"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hola Ada:" },
+  { text = "Tu paquete va en camino." },
+  { text = "Número de rastreo: 93612899000941827651" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "usps", number = "93612899000941827651" },
+]

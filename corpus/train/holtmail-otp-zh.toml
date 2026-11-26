@@ -1,0 +1,78 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-zh-html"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.otp/otp-zh-html.eml"
+subject = "验证码通知"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "尊敬的用户：", alone = true },
+  { text = "您的验证码为：", alone = true },
+  { text = "847201", emphasis = true, alone = true },
+  { text = "验证码10分钟内有效。", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "847201", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-zh-no-space"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.otp/otp-zh-no-space.eml"
+subject = "【Example】验证码"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "【Example】您的验证码是592817，5分钟内有效。请勿泄露给他人。", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "592817", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-zh-subject-code"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.otp/otp-zh-subject-code.eml"
+subject = "您的验证码：263815"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "您正在登录 Example 账户，验证码：263815。" },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "263815", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-zh-trad"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.otp/otp-zh-trad.eml"
+subject = "驗證碼"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "您的驗證碼為：618204\n請於10分鐘內輸入。" },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "618204", grade = "plausible" }

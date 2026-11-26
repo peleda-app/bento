@@ -1,0 +1,135 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-neg-link-forwarded-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.neg/neg-link-forwarded-fr.eml"
+negative = "link_forwarded"
+subject = "TR: Connexion à Example"
+fresh = true
+header = ["forward_marker"]
+sender = { address = "ada@example.org", name = "Ada Example", domain = "example.org", registrable = "example.org" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Pour info, je n'ai pas demandé cette connexion." },
+  { text = "-------- Message transféré --------" },
+  { text = "De : Example <no-reply@accounts.example.com>", below_forward = true },
+  { text = "Utilisez le bouton ci-dessous pour terminer la connexion.", below_forward = true },
+  { text = "Se connecter", role = "table_cell", emphasis = true, below_forward = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=28e48f9fc92469d4", host = "app.example.com", text = "Se connecter", block = 4, button = true, below_forward = true },
+]
+
+[case.labels]
+primary = "person.direct"
+secondary = ["account.magic_link"]
+
+[[case]]
+id = "holtmail-neg-link-newsletter-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.neg/neg-link-newsletter-fr.eml"
+negative = "newsletter_link"
+subject = "Les nouveautés Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "Voir dans le navigateur" },
+  { text = "Les nouveautés Example", role = "heading", emphasis = true, alone = true },
+  { text = "La collection d'automne est arrivée." },
+  { text = "Voir la collection", role = "table_cell", emphasis = true },
+  { text = "Lire la suite" },
+  { text = "© 2026 Example News Ltd. Preferences | Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/view/w45", host = "news.example.com", text = "Voir dans le navigateur", block = 0 },
+  { href = "https://shop.example.com/autumn?utm_source=news", host = "shop.example.com", text = "Voir la collection", block = 3, button = true },
+  { href = "https://news.example.com/blog/autumn-looks", host = "news.example.com", text = "Lire la suite", block = 4 },
+  { href = "https://news.example.com/preferences/u-7", host = "news.example.com", text = "Preferences", block = 5, footer = true },
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-neg-order-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.neg/neg-order-fr.eml"
+negative = "order_number"
+subject = "Votre commande"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Commande n° 5520193 confirmée.\nUn code de retrait vous sera envoyé." },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-parcel-order-15-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.neg/neg-parcel-order-15-fr.eml"
+negative = "parcel_order_number"
+subject = "Merci pour votre commande"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Bonjour Ada," },
+  { text = "Merci pour votre commande." },
+  { text = "Numéro de commande : 503182746192033" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-postcode-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.neg/neg-postcode-fr.eml"
+negative = "postcode"
+subject = "Vérification de l'adresse"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Vérification de l'adresse : 10 rue de l'Exemple, 75001 Paris CEDEX" },
+]
+
+[case.labels]
+primary = "account.notice"
+
+[[case]]
+id = "holtmail-neg-promo-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.neg/neg-promo-fr.eml"
+negative = "promo_code"
+subject = "Votre code promo"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Votre code promo : NOEL2026" },
+]
+
+[case.labels]
+primary = "marketing.promotion"

@@ -1,0 +1,775 @@
+{
+  "cases": [
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "Q7W3K9"
+            }
+          },
+          "provenance": "Text",
+          "score": 950
+        }
+      ],
+      "kinds": 1,
+      "name": "verification-code",
+      "signals": 1024,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "482913"
+            }
+          },
+          "provenance": "Text",
+          "score": 800
+        }
+      ],
+      "kinds": 1,
+      "name": "verification-code-ru",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": "example.com",
+              "value": "739204"
+            }
+          },
+          "provenance": "Text",
+          "score": 1000
+        }
+      ],
+      "kinds": 1,
+      "name": "origin-bound-code",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Unsubscribe": {
+              "https": "https://news.example.com/unsubscribe?u=1",
+              "list_id": "weekly.news.example.com",
+              "mailto": {
+                "address": "unsub@news.example.com",
+                "body": null,
+                "subject": "unsubscribe"
+              },
+              "one_click": true,
+              "one_click_signed": true,
+              "signed_by": "example.com"
+            }
+          },
+          "provenance": "Header",
+          "score": 1000
+        }
+      ],
+      "kinds": 4,
+      "name": "newsletter-with-unsubscribe",
+      "signals": 57,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Action": {
+              "action": "Verify",
+              "host": "app.example.com",
+              "label": "Verify email",
+              "link": 0,
+              "url": "https://app.example.com/verify?token=abc",
+              "warnings": {
+                "ip_host": false,
+                "malformed_removed": false,
+                "mixed_script": false,
+                "punycode": false,
+                "text_href_mismatch": false,
+                "unsupported_scheme_removed": false,
+                "userinfo": false
+              }
+            }
+          },
+          "provenance": "Link",
+          "score": 750
+        }
+      ],
+      "kinds": 2,
+      "name": "verify-email-button",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Action": {
+              "action": "ResetPassword",
+              "host": "app.example.com",
+              "label": "Reset password",
+              "link": 0,
+              "url": "https://app.example.com/reset/xyz",
+              "warnings": {
+                "ip_host": false,
+                "malformed_removed": false,
+                "mixed_script": false,
+                "punycode": false,
+                "text_href_mismatch": false,
+                "unsupported_scheme_removed": false,
+                "userinfo": false
+              }
+            }
+          },
+          "provenance": "Link",
+          "score": 750
+        }
+      ],
+      "kinds": 2,
+      "name": "password-reset",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 1,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Order": {
+              "date": {
+                "Date": {
+                  "day": 20,
+                  "month": 11,
+                  "year": 2026
+                }
+              },
+              "merchant": "Example Shop",
+              "number": "QUOKKA4417",
+              "status": null,
+              "total": {
+                "amount": "42.50",
+                "currency": "EUR"
+              },
+              "url": "https://shop.example.com/orders/QUOKKA4417"
+            }
+          },
+          "provenance": "Structured",
+          "score": 1000
+        },
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Action": {
+              "action": "View",
+              "host": "shop.example.com",
+              "label": "View order",
+              "link": null,
+              "url": "https://shop.example.com/orders/QUOKKA4417",
+              "warnings": {
+                "ip_host": false,
+                "malformed_removed": false,
+                "mixed_script": false,
+                "punycode": false,
+                "text_href_mismatch": false,
+                "unsupported_scheme_removed": false,
+                "userinfo": false
+              }
+            }
+          },
+          "provenance": "Structured",
+          "score": 1000
+        }
+      ],
+      "kinds": 18,
+      "name": "order-confirmation-structured",
+      "signals": 5632,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Parcel": {
+              "carrier": "Ups",
+              "carrier_name": null,
+              "check_digit": true,
+              "number": "1Z999AA10123456784",
+              "order_number": null,
+              "track_url": "https://www.ups.com/track?tracknum=1Z999AA10123456784"
+            }
+          },
+          "provenance": "Text",
+          "score": 850
+        },
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Action": {
+              "action": "Track",
+              "host": "shop.example.com",
+              "label": "Track package",
+              "link": 0,
+              "url": "https://shop.example.com/track/1",
+              "warnings": {
+                "ip_host": false,
+                "malformed_removed": false,
+                "mixed_script": false,
+                "punycode": false,
+                "text_href_mismatch": false,
+                "unsupported_scheme_removed": false,
+                "userinfo": false
+              }
+            }
+          },
+          "provenance": "Link",
+          "score": 750
+        }
+      ],
+      "kinds": 66,
+      "name": "parcel-ups",
+      "signals": 1536,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Parcel": {
+              "carrier": "UpuS10",
+              "carrier_name": null,
+              "check_digit": true,
+              "number": "RA123456785RU",
+              "order_number": null,
+              "track_url": "https://www.pochta.ru/tracking?barcode=RA123456785RU"
+            }
+          },
+          "provenance": "Text",
+          "score": 850
+        }
+      ],
+      "kinds": 64,
+      "name": "parcel-s10",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Reservation": {
+              "end": {
+                "Instant": 1790110000
+              },
+              "from": "AAA",
+              "kind": "Flight",
+              "name": "EX 101",
+              "number": "ABC123",
+              "provider": "Example Air",
+              "start": {
+                "Instant": 1790100000
+              },
+              "status": null,
+              "to": "BBB",
+              "url": "https://air.example.com/manage/ABC123"
+            }
+          },
+          "provenance": "Structured",
+          "score": 1000
+        },
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Pass": {
+              "description": "Boarding pass",
+              "organization": "Example Air",
+              "relevant": {
+                "Instant": 1790100000
+              },
+              "style": "BoardingPass"
+            }
+          },
+          "provenance": "Structured",
+          "score": 1000
+        }
+      ],
+      "kinds": 136,
+      "name": "flight-reservation",
+      "signals": 4096,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Invoice": {
+              "due": {
+                "Date": {
+                  "day": 1,
+                  "month": 12,
+                  "year": 2026
+                }
+              },
+              "number": "INV-2026-11",
+              "payee": "Example Power",
+              "status": null,
+              "total": {
+                "amount": "18",
+                "currency": "USD"
+              },
+              "url": null
+            }
+          },
+          "provenance": "Structured",
+          "score": 1000
+        },
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Parcel": {
+              "carrier": null,
+              "carrier_name": "Example Express",
+              "check_digit": false,
+              "number": "EXP123456",
+              "order_number": "QUOKKA4417",
+              "track_url": "https://express.example.com/t/EXP123456"
+            }
+          },
+          "provenance": "Structured",
+          "score": 1000
+        }
+      ],
+      "kinds": 96,
+      "name": "invoice-and-parcel-structured",
+      "signals": 5632,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "personal-plain",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "personal-reply-with-quote",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "personal-numbers",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "promo-code-is-not-a-code",
+      "signals": 1536,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "code-in-quote-and-footer",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "forwarded-code",
+      "signals": 2048,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "placeholder-text-in-body",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Unsubscribe": {
+              "https": "https://news.example.com/u",
+              "list_id": null,
+              "mailto": null,
+              "one_click": false,
+              "one_click_signed": false,
+              "signed_by": null
+            }
+          },
+          "provenance": "Header",
+          "score": 1000
+        }
+      ],
+      "kinds": 4,
+      "name": "two-list-unsubscribe-fields-one-click",
+      "signals": 24,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Unsubscribe": {
+              "https": "https://news.example.com/u",
+              "list_id": null,
+              "mailto": null,
+              "one_click": true,
+              "one_click_signed": false,
+              "signed_by": null
+            }
+          },
+          "provenance": "Header",
+          "score": 1000
+        }
+      ],
+      "kinds": 4,
+      "name": "one-click-signature-with-body-length",
+      "signals": 24,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Action": {
+              "action": "Verify",
+              "host": "exämple.com",
+              "label": "Verify account",
+              "link": 0,
+              "url": "https://xn--exmple-cua.com/verify",
+              "warnings": {
+                "ip_host": false,
+                "malformed_removed": false,
+                "mixed_script": true,
+                "punycode": true,
+                "text_href_mismatch": false,
+                "unsupported_scheme_removed": false,
+                "userinfo": false
+              }
+            }
+          },
+          "provenance": "Link",
+          "score": 750
+        }
+      ],
+      "kinds": 2,
+      "name": "lookalike-verify-link",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "123456"
+            }
+          },
+          "provenance": "Text",
+          "score": 875
+        }
+      ],
+      "kinds": 1,
+      "name": "keyword-flood",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "digit-run",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "spaced-digits",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "fake-tracking-numbers",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Action": {
+              "action": "Verify",
+              "host": "example.net",
+              "label": "Verify email",
+              "link": 0,
+              "url": "https://example.net/verify/0",
+              "warnings": {
+                "ip_host": false,
+                "malformed_removed": false,
+                "mixed_script": false,
+                "punycode": false,
+                "text_href_mismatch": false,
+                "unsupported_scheme_removed": false,
+                "userinfo": false
+              }
+            }
+          },
+          "provenance": "Link",
+          "score": 750
+        }
+      ],
+      "kinds": 2,
+      "name": "many-action-links",
+      "signals": 0,
+      "truncated": true
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Certain",
+          "forwarded": false,
+          "kind": {
+            "Order": {
+              "date": null,
+              "merchant": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD…",
+              "number": null,
+              "status": null,
+              "total": {
+                "amount": "999999999999999.9999",
+                "currency": "XXX"
+              },
+              "url": "https://example.net/o"
+            }
+          },
+          "provenance": "Structured",
+          "score": 1000
+        }
+      ],
+      "kinds": 16,
+      "name": "oversized-structured-fields",
+      "signals": 4096,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "code-in-url-text",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [],
+      "kinds": 0,
+      "name": "money-and-years",
+      "signals": 1536,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Likely",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "112233"
+            }
+          },
+          "provenance": "Text",
+          "score": 800
+        }
+      ],
+      "kinds": 1,
+      "name": "multiple-from-code",
+      "signals": 0,
+      "truncated": false
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Possible",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "4821"
+            }
+          },
+          "provenance": "Text",
+          "score": 575
+        }
+      ],
+      "kinds": 0,
+      "name": "text-at-doc-limit",
+      "signals": 0,
+      "truncated": true
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Possible",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "000000"
+            }
+          },
+          "provenance": "Text",
+          "score": 800
+        },
+        {
+          "confidence": "Possible",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "000001"
+            }
+          },
+          "provenance": "Text",
+          "score": 800
+        },
+        {
+          "confidence": "Possible",
+          "forwarded": false,
+          "kind": {
+            "Code": {
+              "origin_bound": null,
+              "value": "000002"
+            }
+          },
+          "provenance": "Text",
+          "score": 800
+        }
+      ],
+      "kinds": 0,
+      "name": "blocks-over-view-cap",
+      "signals": 0,
+      "truncated": true
+    },
+    {
+      "dropped": 0,
+      "items": [
+        {
+          "confidence": "Possible",
+          "forwarded": false,
+          "kind": {
+            "Action": {
+              "action": "Track",
+              "host": "example.net",
+              "label": "Track",
+              "link": 0,
+              "url": "https://example.net/t/0",
+              "warnings": {
+                "ip_host": false,
+                "malformed_removed": false,
+                "mixed_script": false,
+                "punycode": false,
+                "text_href_mismatch": false,
+                "unsupported_scheme_removed": false,
+                "userinfo": false
+              }
+            }
+          },
+          "provenance": "Link",
+          "score": 450
+        }
+      ],
+      "kinds": 0,
+      "name": "links-over-view-cap",
+      "signals": 0,
+      "truncated": true
+    }
+  ],
+  "extract_fp": "5755916bb7eabdf5"
+}

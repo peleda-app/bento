@@ -1,0 +1,23 @@
+[package]
+name = "bento-insight-unsubscribe"
+description = "Insight extractor: RFC 2369 unsubscribe options and RFC 8058 one-click eligibility from the message facts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+rinse-mail.workspace = true
+bento-insight.workspace = true
+bento-insight-view.workspace = true
+
+[dev-dependencies]
+bento-insight = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true
+
+[package.metadata.dojo]
+kind = "implementation"
+implements = "bento-insight"

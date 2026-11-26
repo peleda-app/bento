@@ -1,0 +1,79 @@
+# Carrier table of bento-extract-parcel. Its BLAKE3 hash is part of the extractor version.
+#
+# Patterns: `A` an ASCII letter, `D` an ASCII digit, `X` either; any other uppercase ASCII letter
+# or digit is literal. Numbers are matched in compact uppercase form, single spaces inside a
+# grouping removed. `check` names the check-digit scheme (see docs/README.md); every carrier must
+# have one. Tracking URLs are https templates with exactly one `{number}`; the host never comes
+# from mail. `hosts` are sender domains of the carrier: a From domain equal to or under one of them,
+# covered by the DMARC-aligned domain, is evidence for the carrier.
+#
+# The shared multilingual tracking words and the order, invoice, account, card and phone words are
+# not here: they are the lexicon concepts `tracking`, `link_track` and `parcel_negative`. This
+# table holds only what belongs to one carrier: brand words, patterns, sender domains and URLs.
+#
+# Ported from Holtmail crates/insight-parcel/data/carriers.toml. The patterns, check schemes,
+# brand words, sender domains and tracking URL templates are public facts from the carriers' own
+# sites.
+#
+# CC0 1.0: dedicated to the public domain.
+
+format = "bento-carriers/1"
+
+[scores]
+keyword = 850
+host = 900
+keyword_and_host = 950
+likely = 700
+
+[context]
+keyword_window = 64
+negative_window = 24
+max_group_words = 8
+
+[carriers.s10]
+check = "s10"
+patterns = ["AADDDDDDDDDAA"]
+keywords = ["registered mail", "einschreiben", "заказное письмо", "ems"]
+hosts = ["pochta.ru", "usps.com", "deutschepost.de", "dhl.de", "royalmail.com", "chinapost.com.cn"]
+
+[carriers.s10.track_urls]
+RU = "https://www.pochta.ru/tracking?barcode={number}"
+US = "https://tools.usps.com/go/TrackConfirmAction?tLabels={number}"
+DE = "https://www.deutschepost.de/de/s/sendungsverfolgung.html?piececode={number}"
+CN = "https://yjcx.ems.com.cn/qps/yjcx?mailNum={number}"
+GB = "https://www.royalmail.com/track-your-item#/tracking-results/{number}"
+
+[carriers.ups]
+check = "ups"
+patterns = ["1ZXXXXXXXXXXXXXXXX"]
+keywords = ["ups"]
+hosts = ["ups.com"]
+track_url = "https://www.ups.com/track?tracknum={number}"
+
+[carriers.usps]
+check = "usps"
+patterns = ["DDDDDDDDDDDDDDDDDDDD", "DDDDDDDDDDDDDDDDDDDDD", "DDDDDDDDDDDDDDDDDDDDDD"]
+keywords = ["usps"]
+hosts = ["usps.com"]
+track_url = "https://tools.usps.com/go/TrackConfirmAction?tLabels={number}"
+
+[carriers.fedex]
+check = "fedex"
+patterns = ["DDDDDDDDDDDD", "DDDDDDDDDDDDDDD"]
+keywords = ["fedex"]
+hosts = ["fedex.com"]
+track_url = "https://www.fedex.com/fedextrack/?trknbr={number}"
+
+[carriers.dhl_express]
+check = "dhl_express"
+patterns = ["DDDDDDDDDD"]
+keywords = ["dhl", "dhl express"]
+hosts = ["dhl.com"]
+track_url = "https://www.dhl.com/global-en/home/tracking/tracking-express.html?submit=1&tracking-id={number}"
+
+[carriers.russian_post]
+check = "russian_post"
+patterns = ["DDDDDDDDDDDDDD"]
+keywords = ["почта россии", "почтой россии", "почты россии", "russian post"]
+hosts = ["pochta.ru"]
+track_url = "https://www.pochta.ru/tracking?barcode={number}"

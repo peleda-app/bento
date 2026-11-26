@@ -1,0 +1,80 @@
+# Hand-written regression cases of the third corpus tuning round, 2026-11-25 (EVALUATION
+# "Regression policy"): honest, aligned, fresh account mail whose security link or code was graded
+# Plausible only because its score stopped short of 800. An agreeing own subject now lifts it
+# (extract-links `subject_agrees`, extract-code `subject_keyword`). Kept forever, never in holdout.
+# Every message, domain, code and token here is invented.
+format = "bento-corpus/1"
+
+[[case]]
+id = "reg-grade-20261125-1"
+lang = "en"
+family = "account"
+template = "regression/reset_button_subject_agrees"
+subject = "Reset your password"
+locale = "en"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@notify.quickforms.test", domain = "notify.quickforms.test", registrable = "quickforms.test", return_path = "quickforms.test" }
+auth = { trust = "aligned", domain = "quickforms.test", dkim = ["quickforms.test"], spam = "clean" }
+blocks = [
+  { text = "We received a request to reset the password for your account." },
+  { text = "Reset password" },
+  { text = "If you did not ask for this, you can ignore this email." },
+]
+links = [
+  { href = "https://accounts.quickforms.test/reset?token=5d0c71a9e2b4f863", host = "accounts.quickforms.test", text = "Reset password", block = 1, button = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "verified" },
+]
+
+[[case]]
+id = "reg-grade-20261125-2"
+lang = "ru"
+family = "account"
+template = "regression/magic_link_subject_agrees"
+subject = "Ссылка для входа"
+locale = "ru"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@notify.quickforms.test", domain = "notify.quickforms.test", registrable = "quickforms.test", return_path = "quickforms.test" }
+auth = { trust = "aligned", domain = "quickforms.test", dkim = ["quickforms.test"], spam = "clean" }
+blocks = [
+  { text = "Здравствуйте! Нажмите на кнопку, чтобы войти. Ссылка одноразовая и действует 15 минут." },
+  { text = "Войти по ссылке" },
+  { text = "Если вы не пытались войти, просто проигнорируйте это письмо." },
+]
+links = [
+  { href = "https://accounts.quickforms.test/magic/a83f02c6d9e1b475", host = "accounts.quickforms.test", text = "Войти по ссылке", block = 1, button = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "magic_sign_in", grade = "verified" },
+]
+
+[[case]]
+id = "reg-grade-20261125-3"
+lang = "en"
+family = "account"
+template = "regression/code_subject_keyword"
+subject = "Your sign-in code"
+locale = "en"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@notify.quickforms.test", domain = "notify.quickforms.test", registrable = "quickforms.test", return_path = "quickforms.test" }
+auth = { trust = "aligned", domain = "quickforms.test", dkim = ["quickforms.test"], spam = "clean" }
+blocks = [
+  { text = "Hello," },
+  { text = "Your sign-in code:" },
+  { text = "K7Q2MX", emphasis = true, alone = true },
+  { text = "It expires in 10 minutes. Never share it with anyone." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "K7Q2MX", grade = "verified", purpose = "sign_in" }

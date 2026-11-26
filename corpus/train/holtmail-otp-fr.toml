@@ -1,0 +1,64 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-fr-html-footer"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.otp/otp-fr-html-footer.eml"
+subject = "Votre code de connexion"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Votre code de connexion :" },
+  { text = "507381", role = "heading", emphasis = true, alone = true },
+  { text = "© 2026 Example SAS, 75001 Paris", footer = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "507381", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-fr-html-letter-spacing"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.otp/otp-fr-html-letter-spacing.eml"
+subject = "Code de sécurité"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Bonjour Ada," },
+  { text = "Voici votre code de sécurité :" },
+  { text = "195037", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "195037", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-fr-plain"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.otp/otp-fr-plain.eml"
+subject = "Votre code de vérification"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Bonjour,", alone = true },
+  { text = "Votre code de vérification est :" },
+  { text = "640218", alone = true },
+  { text = "Il expire dans 10 minutes." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "640218", grade = "plausible" }

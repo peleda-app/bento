@@ -1,0 +1,134 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-activate-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.link/link-activate-de.eml"
+subject = "Aktivieren Sie Ihr Konto"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Willkommen bei Example! Aktivieren Sie Ihr Konto, um loszulegen." },
+  { text = "Konto aktivieren", role = "table_cell", emphasis = true },
+  { text = "Der Link ist 48 Stunden gültig." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/activate?token=e5405295d8d40637", host = "accounts.example.com", text = "Konto aktivieren", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "activate", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-checkin-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.link/link-checkin-de.eml"
+subject = "Der Check-in für Ihren Flug ist geöffnet"
+fresh = true
+sender = { address = "checkin@fly.example.net", name = "Example Air", domain = "fly.example.net", registrable = "example.net" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Der Online-Check-in für Ihren Flug nach Example City ist jetzt geöffnet." },
+  { text = "Jetzt einchecken", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Air, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://fly.example.net/checkin?token=f1e5f5eb031ebef7", host = "fly.example.net", text = "Jetzt einchecken", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "travel.flight"
+links = [
+  { link = 0, action = "check_in" },
+]
+
+[[case]]
+id = "holtmail-link-magic-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.link/link-magic-de.eml"
+subject = "Ihr Magic Link für Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hier ist Ihr Anmeldelink (Magic Link). Damit melden Sie sich ohne Passwort an." },
+  { text = "Anmeldelink öffnen", role = "table_cell", emphasis = true },
+  { text = "Der Link funktioniert einmal und ist 15 Minuten gültig." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/magic?t=d80a49086bdecd03", host = "app.example.com", text = "Anmeldelink öffnen", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "magic_sign_in", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-order-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.link/link-order-de.eml"
+subject = "Danke für Ihre Bestellung"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Wir haben Ihre Bestellung erhalten und bereiten sie vor." },
+  { text = "Bestellung ansehen", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/account/orders/view?token=f010b39ecdb7f0f9", host = "shop.example.com", text = "Bestellung ansehen", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "commerce.order"
+links = [
+  { link = 0, action = "view_order" },
+]
+
+[[case]]
+id = "holtmail-link-reset-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.link/link-reset-de.eml"
+subject = "Passwort zurücksetzen"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Wir haben eine Anfrage erhalten, das Passwort Ihres Example-Kontos zurückzusetzen." },
+  { text = "Passwort zurücksetzen", role = "table_cell", emphasis = true },
+  { text = "Wenn Sie das nicht waren, ignorieren Sie diese E-Mail." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=6b48c32b5ad6a481", host = "accounts.example.com", text = "Passwort zurücksetzen", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]

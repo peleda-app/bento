@@ -1,0 +1,108 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-checkin-tr"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.link/link-checkin-tr.eml"
+subject = "Uçuşunuz için check-in açıldı"
+fresh = true
+sender = { address = "checkin@fly.example.net", name = "Example Air", domain = "fly.example.net", registrable = "example.net" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example City uçuşunuz için online check-in açıldı." },
+  { text = "Check-in yap", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Air, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://fly.example.net/checkin?token=c50bc6343fa4d165", host = "fly.example.net", text = "Check-in yap", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "travel.flight"
+links = [
+  { link = 0, action = "check_in" },
+]
+
+[[case]]
+id = "holtmail-link-reset-tr"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.link/link-reset-tr.eml"
+subject = "Şifrenizi sıfırlayın"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example hesabınızın şifresini sıfırlama talebi aldık." },
+  { text = "Şifreyi sıfırla", role = "table_cell", emphasis = true },
+  { text = "Bu talebi siz yapmadıysanız bu e-postayı yok sayın." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=b9d5242b5466b315", host = "accounts.example.com", text = "Şifreyi sıfırla", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-tr"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.link/link-signin-tr.eml"
+subject = "Example'a giriş"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Girişi tamamlamak için aşağıdaki düğmeyi kullanın." },
+  { text = "Giriş yap", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=7864c0cb57b9d64c", host = "app.example.com", text = "Giriş yap", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-verify-tr"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.link/link-verify-tr.eml"
+subject = "E-posta adresinizi doğrulayın"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example hesabınızı oluşturduğunuz için teşekkürler. Lütfen adresinizi doğrulayın." },
+  { text = "E-posta adresimi doğrula", role = "table_cell", emphasis = true },
+  { text = "Bu isteği siz yapmadıysanız bu e-postayı yok sayın." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/verify?token=13d455bc6cf764f5", host = "accounts.example.com", text = "E-posta adresimi doğrula", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "verify_email", grade = "plausible" },
+]

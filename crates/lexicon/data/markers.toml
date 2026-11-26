@@ -1,0 +1,50 @@
+# Markers: phrases matched against a whole line or the start of a subject, never scanned for hits.
+#
+# `forward_marker`: a line of the body that is one of these, once the spaces, dashes (`-`, `–`,
+# `—`), underscores, equals signs, asterisks, colons, tildes and `>` around it are removed, starts
+# forwarded content when the content pipeline marked none (`---------- Forwarded message
+# ---------`, `-----Original Message-----`, `Begin forwarded message:`). A marker never starts or
+# ends with one of those frame characters.
+#
+# `subject_prefix`: a subject that starts with one of these, before its colon, after any bracketed
+# tags such as "[External]" and without a counter such as "[2]" or a trailing dot ("Fwd:",
+# "RE[2]:", "Пересл.:"), is a reply or a forward, not the sender's own. A prefix is shorter than 16
+# characters and holds no space, colon, dot, "[" or "(".
+#
+# Each phrase is folded (NFC, then NFKC and lowercase per character). Write "ё", "ß" and the ASCII
+# apostrophe: the compiler adds the "е", "ss" and typographic apostrophe spellings itself.
+#
+# Merged from the copies that extract-code, extract-links, extract-money, extract-dates and
+# classify-rules each kept (QUESTIONS 46).
+#
+# CC0 1.0: dedicated to the public domain.
+
+[forward_marker]
+en = ["forwarded message", "begin forwarded message", "original message", "forwarded email"]
+ru = ["пересылаемое сообщение", "пересланное сообщение", "исходное сообщение"]
+de = ["weitergeleitete nachricht", "ursprüngliche nachricht"]
+fr = ["message transféré", "message d'origine"]
+es = ["mensaje reenviado", "mensaje original"]
+pt = ["mensagem encaminhada", "mensagem original"]
+it = ["messaggio inoltrato", "messaggio originale"]
+nl = ["doorgestuurd bericht", "oorspronkelijk bericht"]
+pl = ["przekazana wiadomość", "oryginalna wiadomość"]
+tr = ["iletilen ileti", "orijinal ileti"]
+zh = ["转发的邮件", "原始邮件"]
+ja = ["転送されたメッセージ", "転送メッセージ", "元のメッセージ"]
+ko = ["전달된 메시지", "원본 메시지"]
+
+[subject_prefix]
+en = ["fwd", "fw", "re"]
+ru = ["пересл", "отв"]
+de = ["wg", "aw"]
+fr = ["tr"]
+es = ["rv"]
+pt = ["enc", "res"]
+it = ["i", "r", "rif"]
+nl = ["doorst", "antw"]
+pl = ["pd", "odp"]
+tr = ["ilt", "ynt"]
+zh = ["转发", "轉寄", "转寄", "回复", "答复", "回覆"]
+ja = ["転送", "返信"]
+ko = ["전달", "회신", "답장"]

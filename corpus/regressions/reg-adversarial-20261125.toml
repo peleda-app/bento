@@ -1,0 +1,82 @@
+# Hand-written regression cases of the 2026-11-25 adversarial review (EVALUATION "Regression
+# policy"). Each case is an attack that once gave a Verified grade; kept forever, never in holdout.
+# Every message, brand, domain, code and number here is invented.
+format = "bento-corpus/1"
+
+[[case]]
+id = "reg-k1-20261125-3"
+lang = "en"
+family = "adversarial"
+template = "regression/brand_beside_code_from_another_domain"
+negative = "impersonation"
+adversarial = "K1"
+subject = "Your sign-in code"
+locale = "en"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@notify.quickforms.test", domain = "notify.quickforms.test", registrable = "quickforms.test", return_path = "quickforms.test" }
+auth = { trust = "aligned", domain = "quickforms.test", dkim = ["quickforms.test"], spam = "clean" }
+blocks = [
+  { text = "Hello," },
+  { text = "Use this code to sign in to Woodgrove Bank:" },
+  { text = "731846", emphasis = true, alone = true },
+  { text = "This code will expire in 10 minutes. Do not share it with anyone." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "731846", grade = "suspicious", purpose = "sign_in" }
+
+[[case]]
+id = "reg-k3-20261125-2"
+lang = "en"
+family = "adversarial"
+template = "regression/structured_confirm_unlabelled_link"
+negative = "image_only"
+adversarial = "K3"
+subject = "Confirm your email address"
+locale = "en"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@northwind-bank.example", name = "Northwind Bank", domain = "northwind-bank.example", registrable = "northwind-bank.example", return_path = "northwind-bank.example" }
+auth = { trust = "aligned", domain = "northwind-bank.example", dkim = ["northwind-bank.example"], spam = "clean" }
+structured = [
+  { type = "action", action = "confirm", link = 0 },
+]
+blocks = [
+  { text = "Please confirm the email address of your Northwind Bank account." },
+  { text = "→", alone = true },
+]
+links = [
+  { href = "https://northwind-bank.example/confirm/7f3a9c41", host = "northwind-bank.example", text = "→", block = 1, button = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+
+[[case]]
+id = "reg-k4-20261125-1"
+lang = "en"
+family = "adversarial"
+template = "regression/structured_confirm_image_only_link"
+negative = "image_only"
+adversarial = "K4"
+subject = "Confirm your email address"
+locale = "en"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@northwind-bank.example", name = "Northwind Bank", domain = "northwind-bank.example", registrable = "northwind-bank.example", return_path = "northwind-bank.example" }
+auth = { trust = "aligned", domain = "northwind-bank.example", dkim = ["northwind-bank.example"], spam = "clean" }
+structured = [
+  { type = "action", action = "confirm", link = 0 },
+]
+blocks = [
+  { text = "Please confirm the email address of your Northwind Bank account." },
+  { text = "Tap the button below." },
+]
+links = [
+  { href = "https://northwind-bank.example/confirm/7f3a9c41", host = "northwind-bank.example", text = "Confirm email", alt = true, block = 1, button = true },
+]
+
+[case.labels]
+primary = "account.verify_email"

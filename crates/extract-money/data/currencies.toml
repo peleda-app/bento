@@ -1,0 +1,228 @@
+# Currencies of the amount extractor (bento-extract-money).
+#
+# Dedicated to the public domain (CC0 1.0). Codes and minor units are facts from the public
+# ISO 4217 list (as in Holtmail `crates/insight-schemaorg/data/currencies.toml`, the maintainer's
+# earlier project, MIT OR Apache-2.0). Symbols are common typography. The BLAKE3 hash of this file
+# is part of the extractor's version, so any edit changes it.
+#
+# `[currencies.<CODE>]`:
+# - `minor`: digits after the decimal separator (0 to 4).
+# - `iso`: the code itself is read next to an amount when written in capitals (default true).
+#   Codes that are common capitalised words (`TRY 30 DAYS`, `PHP 8`, `COP 29`, `PEN`, `ALL`,
+#   `CUP`, `TOP`, `AMD`) are left out or marked `iso = false`.
+# - `symbols`: signs and abbreviations read next to an amount, before or after it with at most one
+#   space between. A symbol made of CJK or Hangul characters (`円`, `元`, `원`) is read only right
+#   after the digits, with no space. Written as typed; matching folds case and width.
+# - `words`: currency words of the lexicon's `money` concept that name this currency, read after
+#   the amount. Each must be a lexicon phrase (a test checks it); a lexicon currency word listed
+#   nowhere here (`pesos`) names no currency.
+#
+# A bare `$` is read as US dollars; `C$`, `A$`, `NZ$`, `HK$`, `S$`, `NT$`, `MX$` and `R$` name their
+# own currencies. `[[language_symbols]]` changes what a symbol means when the message's language
+# guess is that language; without `currency` the symbol names no currency there.
+
+format = "bento-currencies/1"
+
+[currencies.USD]
+minor = 2
+symbols = ["$", "US$"]
+words = ["dollar", "dollars", "доллар", "доллара", "долларов", "dólares", "美元"]
+
+[currencies.EUR]
+minor = 2
+symbols = ["€"]
+words = ["euro", "euros", "евро", "欧元"]
+
+[currencies.GBP]
+minor = 2
+symbols = ["£"]
+
+[currencies.JPY]
+minor = 0
+symbols = ["¥", "JP¥", "円"]
+words = ["yen"]
+
+[currencies.CNY]
+minor = 2
+symbols = ["CN¥", "RMB", "元"]
+words = ["yuan", "人民币"]
+
+[currencies.RUB]
+minor = 2
+symbols = ["₽"]
+words = ["руб", "рубль", "рубля", "рублей"]
+
+[currencies.UAH]
+minor = 2
+symbols = ["₴", "грн"]
+
+[currencies.KZT]
+minor = 2
+symbols = ["₸"]
+words = ["тенге"]
+
+[currencies.BYN]
+minor = 2
+
+[currencies.CHF]
+minor = 2
+words = ["franken"]
+
+[currencies.CAD]
+minor = 2
+symbols = ["C$", "CA$"]
+
+[currencies.AUD]
+minor = 2
+symbols = ["A$", "AU$"]
+
+[currencies.NZD]
+minor = 2
+symbols = ["NZ$"]
+
+[currencies.HKD]
+minor = 2
+symbols = ["HK$"]
+
+[currencies.SGD]
+minor = 2
+symbols = ["S$"]
+
+[currencies.TWD]
+minor = 2
+symbols = ["NT$"]
+
+[currencies.MXN]
+minor = 2
+symbols = ["MX$"]
+
+[currencies.BRL]
+minor = 2
+symbols = ["R$"]
+words = ["reais"]
+
+[currencies.ARS]
+minor = 2
+
+[currencies.CLP]
+minor = 0
+
+[currencies.INR]
+minor = 2
+symbols = ["₹"]
+
+[currencies.KRW]
+minor = 0
+symbols = ["₩", "원"]
+
+[currencies.TRY]
+minor = 2
+iso = false
+symbols = ["₺", "TL"]
+words = ["lira", "türk lirası"]
+
+[currencies.PLN]
+minor = 2
+symbols = ["zł"]
+words = ["zloty", "złotych", "złote", "złoty"]
+
+[currencies.CZK]
+minor = 2
+symbols = ["Kč"]
+
+[currencies.HUF]
+minor = 2
+
+[currencies.RON]
+minor = 2
+
+[currencies.BGN]
+minor = 2
+
+[currencies.SEK]
+minor = 2
+
+[currencies.NOK]
+minor = 2
+
+[currencies.DKK]
+minor = 2
+
+[currencies.ISK]
+minor = 0
+
+[currencies.ILS]
+minor = 2
+symbols = ["₪"]
+
+[currencies.THB]
+minor = 2
+symbols = ["฿"]
+
+[currencies.VND]
+minor = 0
+symbols = ["₫"]
+
+[currencies.PHP]
+minor = 2
+iso = false
+symbols = ["₱"]
+
+[currencies.IDR]
+minor = 2
+
+[currencies.MYR]
+minor = 2
+
+[currencies.ZAR]
+minor = 2
+
+[currencies.AED]
+minor = 2
+
+[currencies.SAR]
+minor = 2
+
+[currencies.QAR]
+minor = 2
+
+[currencies.EGP]
+minor = 2
+
+[currencies.NGN]
+minor = 2
+
+[currencies.KES]
+minor = 2
+
+[currencies.GEL]
+minor = 2
+symbols = ["₾"]
+
+[currencies.AZN]
+minor = 2
+symbols = ["₼"]
+
+[currencies.KWD]
+minor = 3
+
+[currencies.BHD]
+minor = 3
+
+[currencies.OMR]
+minor = 3
+
+[currencies.JOD]
+minor = 3
+
+[currencies.TND]
+minor = 3
+
+[[language_symbols]]
+symbol = "¥"
+lang = "zh"
+currency = "CNY"
+
+[[language_symbols]]
+symbol = "$"
+lang = "es"

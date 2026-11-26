@@ -1,0 +1,60 @@
+[package]
+name = "bento-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[package.metadata.dojo]
+kind = "fuzz"
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+libfuzzer-sys = "0.4"
+postcard = { version = "1.1", default-features = false, features = ["use-std"] }
+rinse-mail = { path = "../../rinse/crates/mail" }
+bento-insight = { path = "../crates/insight", features = ["testing"] }
+bento-insight-view = { path = "../crates/insight-view", features = ["testing"] }
+bento-insight-code = { path = "../crates/insight-code" }
+bento-insight-links = { path = "../crates/insight-links" }
+bento-insight-parcel = { path = "../crates/insight-parcel" }
+bento-insight-structured = { path = "../crates/insight-structured" }
+bento-insight-unsubscribe = { path = "../crates/insight-unsubscribe" }
+bento-insights = { path = "../crates/insights" }
+bento-notify = { path = "../crates/notify" }
+bento-summary = { path = "../crates/summary" }
+
+[[bin]]
+name = "view_and_extract"
+path = "fuzz_targets/view_and_extract.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "text_scanners"
+path = "fuzz_targets/text_scanners.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "verify_summary"
+path = "fuzz_targets/verify_summary.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "notify_decide"
+path = "fuzz_targets/notify_decide.rs"
+test = false
+doc = false
+bench = false

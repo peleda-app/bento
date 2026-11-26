@@ -1,0 +1,63 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-ja-ascii"
+lang = "ja"
+family = "holtmail"
+template = "holtmail.otp/otp-ja-ascii.eml"
+subject = "確認コード"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "確認コードは次のとおりです。", alone = true },
+  { text = "304918", alone = true },
+  { text = "このメールに心当たりがない場合は破棄してください。", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "304918", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-ja-fullwidth"
+lang = "ja"
+family = "holtmail"
+template = "holtmail.otp/otp-ja-fullwidth.eml"
+subject = "認証コードのお知らせ"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example をご利用いただきありがとうございます。" },
+  { text = "認証コード：８７６５４３", alone = true },
+  { text = "このコードの有効期限は10分です。", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "876543", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-ja-html"
+lang = "ja"
+family = "holtmail"
+template = "holtmail.otp/otp-ja-html.eml"
+subject = "ワンタイムパスワード"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "ワンタイムパスワード", alone = true },
+  { text = "481027", emphasis = true, alone = true },
+  { text = "有効期限は5分です。", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "481027", grade = "plausible" }

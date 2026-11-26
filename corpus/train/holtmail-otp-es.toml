@@ -1,0 +1,85 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-es-html"
+lang = "es"
+family = "holtmail"
+template = "holtmail.otp/otp-es-html.eml"
+subject = "Código de seguridad"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hola,", alone = true },
+  { text = "Usa este código de seguridad para iniciar sesión:" },
+  { text = "860412", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "860412", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-es-html-strong-footer"
+lang = "es"
+family = "holtmail"
+template = "holtmail.otp/otp-es-html-strong-footer.eml"
+subject = "Código de verificación"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Tu código de verificación:" },
+  { text = "930176", emphasis = true, alone = true },
+  { text = "© 2026 Example News Ltd., 1 Example Street, Springfield. Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "930176", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-es-inline"
+lang = "es"
+family = "holtmail"
+template = "holtmail.otp/otp-es-inline.eml"
+subject = "Clave de acceso"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Tu clave de acceso es 418036. No la compartas." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "418036", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-es-plain"
+lang = "es"
+family = "holtmail"
+template = "holtmail.otp/otp-es-plain.eml"
+subject = "Tu código de verificación"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hola Ada:" },
+  { text = "Tu código de verificación es:" },
+  { text = "257391", alone = true },
+  { text = "Caduca en 10 minutos." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "257391", grade = "plausible" }

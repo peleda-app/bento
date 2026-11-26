@@ -1,0 +1,83 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-activate-ko"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.link/link-activate-ko.eml"
+subject = "계정을 활성화하세요"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example에 가입해 주셔서 감사합니다. 아래 버튼을 눌러 계정을 활성화하세요." },
+  { text = "계정 활성화", role = "table_cell", emphasis = true },
+  { text = "본인이 요청하지 않았다면 이 메일을 무시하세요." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/activate?token=3bfd662f1c2bbae3", host = "accounts.example.com", text = "계정 활성화", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "activate", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-ko"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.link/link-reset-ko.eml"
+subject = "비밀번호 재설정"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Example 계정의 비밀번호 재설정 요청을 받았습니다." },
+  { text = "비밀번호 재설정", role = "table_cell", emphasis = true },
+  { text = "본인이 요청하지 않았다면 이 메일을 무시하세요." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=e896c5e531be9ae1", host = "accounts.example.com", text = "비밀번호 재설정", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-ko"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.link/link-signin-ko.eml"
+subject = "Example 로그인"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "아래 버튼을 눌러 로그인을 완료하세요." },
+  { text = "로그인", role = "table_cell", emphasis = true, alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=330602f5506270bc", host = "app.example.com", text = "로그인", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]

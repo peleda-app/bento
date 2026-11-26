@@ -1,0 +1,36 @@
+[package]
+name = "bento-summary"
+description = "Contract of summarizers and text models, the redaction that feeds them and the check every summary passes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+testing = ["bento-insight-view/testing", "bento-insight/testing", "dep:futures"]
+
+[dependencies]
+async-trait.workspace = true
+futures = { workspace = true, optional = true }
+rinse-mail.workspace = true
+rinse-doc-model.workspace = true
+bento-insight.workspace = true
+bento-insight-view.workspace = true
+rinse-text.workspace = true
+bento-trust.workspace = true
+unicode-normalization.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+futures.workspace = true
+bento-insight = { workspace = true, features = ["testing"] }
+bento-insight-view = { workspace = true, features = ["testing"] }
+proptest.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.dojo]
+kind = "contract"

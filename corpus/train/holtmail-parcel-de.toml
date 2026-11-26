@@ -1,0 +1,72 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-parcel-dhl-de-spaced"
+lang = "de"
+family = "holtmail"
+template = "holtmail.parcel/parcel-dhl-de-spaced.eml"
+subject = "Ihre Sendung ist unterwegs"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "Ihre Sendung wurde an DHL Express übergeben." },
+  { text = "Sendungsnummer: 12 0847 5660" },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "dhl_express", number = "1208475660" },
+]
+
+[[case]]
+id = "holtmail-parcel-s10-de-spaced"
+lang = "de"
+family = "holtmail"
+template = "holtmail.parcel/parcel-s10-de-spaced.eml"
+subject = "Ihre Bestellung ist unterwegs"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "Ihre Bestellung wurde verschickt." },
+  { text = "Sendungsnummer: CP 207 305 183 DE" },
+  { text = "Viele Grüße\nExample Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "s10", number = "CP207305183DE" },
+]
+
+[[case]]
+id = "holtmail-parcel-ups-de-spaced"
+lang = "de"
+family = "holtmail"
+template = "holtmail.parcel/parcel-ups-de-spaced.eml"
+subject = "Ihr Paket wurde versandt"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "Ihr Paket ist unterwegs." },
+  { text = "Trackingnummer: 1Z A1B 2C3 03 6104 772 4" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "ups", number = "1ZA1B2C30361047724" },
+]

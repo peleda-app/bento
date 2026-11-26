@@ -1,0 +1,25 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-parcel-ups-pl"
+lang = "pl"
+family = "holtmail"
+template = "holtmail.parcel/parcel-ups-pl.eml"
+subject = "Twoja paczka jest w drodze"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Cześć Ada," },
+  { text = "Twoja paczka została nadana." },
+  { text = "Numer przesyłki: 1Z0F9127YA04209162" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "ups", number = "1Z0F9127YA04209162" },
+]

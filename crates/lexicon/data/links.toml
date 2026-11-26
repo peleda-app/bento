@@ -1,0 +1,262 @@
+# Link labels per action, matched against a link's visible text and aria-label.
+#
+# Each phrase is folded (NFC, then NFKC and lowercase per character). Spaced-script phrases match
+# whole words; phrases with CJK, kana, Hangul or Thai characters match as substrings. Write "ё",
+# "ß" and the ASCII apostrophe: the compiler adds the "е", "ss" and typographic apostrophe
+# spellings itself. Within this group a hit inside a strictly longer hit of another concept is
+# dropped, so the longest label wins ("confirm your email" is a verify label, not a confirm one).
+#
+# Ported from Holtmail crates/insight-links/data/link-actions.toml ([labels.*]) and the footer
+# unsubscribe words of crates/insight-code/data/code-keywords.toml, extended.
+#
+# CC0 1.0: dedicated to the public domain.
+
+[link_verify]
+en = [
+  "verify", "verify email", "verify your email", "verify email address", "verify my email",
+  "confirm email", "confirm your email", "confirm email address", "confirm your email address",
+  "verify account", "verify your account", "confirm my email", "verify your email address",
+]
+ru = [
+  "подтвердить почту", "подтвердить email", "подтвердить e-mail", "подтвердить адрес",
+  "подтвердите почту", "подтвердите адрес", "верифицировать", "пройти проверку",
+  "подтвердить электронную почту", "подтвердить адрес электронной почты",
+]
+de = ["verifizieren", "e-mail bestätigen", "e-mail-adresse bestätigen", "e-mail-adresse verifizieren", "konto verifizieren"]
+fr = [
+  "vérifier", "vérifier mon adresse", "vérifier mon e-mail", "vérifier l'adresse e-mail",
+  "confirmer mon adresse e-mail", "confirmer mon e-mail",
+]
+es = ["verificar", "verificar correo", "verificar mi correo", "verificar email", "confirmar correo", "confirmar mi correo"]
+pt = ["verificar", "verificar e-mail", "verificar email", "confirmar e-mail", "confirmar email"]
+it = ["verifica", "verificare", "verifica email", "verifica indirizzo email", "conferma email", "conferma indirizzo email"]
+pl = ["zweryfikuj", "weryfikuj", "potwierdź adres e-mail", "potwierdź e-mail", "zweryfikuj e-mail"]
+tr = ["doğrula", "e-postayı doğrula", "e-posta adresini doğrula", "hesabı doğrula"]
+zh = ["验证", "验证邮箱", "验证电子邮件", "确认邮箱", "驗證"]
+ja = ["認証する", "メールアドレスを確認", "メールアドレスを認証", "本人確認"]
+ko = ["인증하기", "이메일 인증", "이메일 확인", "본인 인증"]
+
+[link_confirm]
+en = ["confirm", "confirm now", "confirm subscription", "confirm my subscription", "yes, confirm", "approve"]
+ru = ["подтвердить", "подтвердите", "подтвердить подписку", "подтверждаю"]
+de = ["bestätigen", "jetzt bestätigen", "anmeldung bestätigen", "abonnement bestätigen"]
+fr = ["confirmer", "je confirme", "confirmer l'inscription", "confirmer mon abonnement"]
+es = ["confirmar", "confirmar suscripción", "sí, confirmar"]
+pt = ["confirmar", "confirmar inscrição", "sim, confirmar"]
+it = ["conferma", "confermare", "conferma iscrizione"]
+pl = ["potwierdź", "potwierdzam", "potwierdź subskrypcję"]
+tr = ["onayla", "aboneliği onayla", "onaylıyorum"]
+zh = ["确认", "確認", "确认订阅"]
+ja = ["確認する", "承認する", "登録を確認"]
+ko = ["확인하기", "승인", "구독 확인"]
+
+[link_activate]
+en = ["activate", "activate account", "activate your account", "activate my account"]
+ru = ["активировать", "активировать аккаунт", "активировать учётную запись", "активируйте"]
+de = ["aktivieren", "konto aktivieren", "jetzt aktivieren"]
+fr = ["activer", "activer mon compte", "activer le compte"]
+es = ["activar", "activar cuenta", "activar mi cuenta"]
+pt = ["ativar", "ativar conta", "ativar minha conta"]
+it = ["attiva", "attivare", "attiva account", "attiva il tuo account"]
+pl = ["aktywuj", "aktywuj konto"]
+tr = ["etkinleştir", "aktifleştir", "hesabı etkinleştir", "hesabımı etkinleştir"]
+zh = ["激活", "激活账户", "激活帳戶", "启用账户"]
+ja = ["有効化", "アカウントを有効にする", "アカウントを有効化"]
+ko = ["활성화", "계정 활성화"]
+
+[link_reset_password]
+en = [
+  "reset password", "reset your password", "reset my password", "change password",
+  "change your password", "set new password", "set a new password", "choose a new password",
+  "create new password", "create a new password", "reset the password",
+]
+ru = [
+  "сбросить пароль", "восстановить пароль", "изменить пароль", "сменить пароль",
+  "задать новый пароль", "создать новый пароль", "придумать новый пароль", "сброс пароля",
+]
+de = ["passwort zurücksetzen", "kennwort zurücksetzen", "passwort ändern", "neues passwort festlegen"]
+fr = [
+  "réinitialiser le mot de passe", "réinitialiser mon mot de passe", "changer le mot de passe",
+  "changer mon mot de passe",
+]
+es = [
+  "restablecer contraseña", "restablecer la contraseña", "restablecer mi contraseña",
+  "cambiar contraseña", "cambiar la contraseña",
+]
+pt = ["redefinir senha", "redefinir a senha", "redefinir minha senha", "alterar senha", "alterar a senha"]
+it = ["reimposta password", "reimposta la password", "reimpostare la password", "cambia password", "cambia la password"]
+pl = ["zresetuj hasło", "resetuj hasło", "ustaw nowe hasło", "zmień hasło"]
+tr = ["şifreyi sıfırla", "şifremi sıfırla", "parolayı sıfırla", "şifreyi değiştir"]
+zh = ["重置密码", "重设密码", "重設密碼", "修改密码"]
+ja = ["パスワードをリセット", "パスワードを再設定", "パスワードの再設定", "パスワードを変更"]
+ko = ["비밀번호 재설정", "비밀번호 변경"]
+
+[link_sign_in]
+en = ["sign in", "sign-in", "log in", "log-in", "login", "sign in now", "log in now"]
+ru = ["войти", "вход", "войти в аккаунт", "авторизоваться"]
+de = ["anmelden", "einloggen", "jetzt anmelden", "login"]
+fr = ["se connecter", "me connecter", "connexion"]
+es = ["iniciar sesión", "acceder", "entrar"]
+pt = ["entrar", "fazer login", "iniciar sessão", "acessar"]
+it = ["accedi", "accedere", "login"]
+pl = ["zaloguj", "zaloguj się"]
+tr = ["giriş yap", "oturum aç"]
+zh = ["登录", "登入", "登錄"]
+ja = ["ログイン", "サインイン"]
+ko = ["로그인"]
+
+[link_magic_link]
+en = [
+  "magic link", "sign in with link", "log in with link", "one-click sign in", "one-click login",
+  "one-tap sign-in", "sign in with this link", "log in with this link",
+]
+ru = ["волшебная ссылка", "ссылка для входа", "войти по ссылке", "вход по ссылке", "войти одним нажатием"]
+de = ["magischer link", "anmeldelink", "per link anmelden"]
+fr = ["lien magique", "lien de connexion", "se connecter avec le lien"]
+es = ["enlace mágico", "enlace de inicio de sesión", "acceder con el enlace"]
+pt = ["link mágico", "link de acesso", "entrar com o link"]
+it = ["link magico", "link di accesso", "accedi con il link"]
+pl = ["magiczny link", "link do logowania"]
+tr = ["sihirli bağlantı", "giriş bağlantısı"]
+zh = ["魔法链接", "登录链接", "一键登录"]
+ja = ["マジックリンク", "ログインリンク"]
+ko = ["매직 링크", "로그인 링크"]
+
+[link_approve_sign_in]
+en = [
+  "yes, it was me", "it was me", "yes, that was me", "that was me", "this was me",
+  "yes, this was me", "yes, it's me", "it's me", "confirm it was me", "approve sign-in",
+  "approve sign in", "approve login",
+]
+ru = [
+  "это был я", "да, это я", "да, это был я", "это была я", "да, это была я", "это я",
+  "подтвердить вход", "разрешить вход",
+]
+de = ["ja, das war ich", "das war ich", "ich war das"]
+fr = ["oui, c'était moi", "c'était moi"]
+es = ["sí, fui yo", "fui yo", "sí, era yo"]
+
+[link_deny_sign_in]
+en = [
+  "it wasn't me", "it was not me", "this wasn't me", "this was not me", "that wasn't me",
+  "no, it wasn't me", "not me", "no, secure my account", "secure my account",
+  "secure your account", "lock my account",
+]
+ru = [
+  "это был не я", "это не я", "это была не я", "нет, это не я", "заблокировать",
+  "заблокировать аккаунт", "защитить аккаунт",
+]
+de = ["das war ich nicht", "nein, das war ich nicht", "konto sichern", "konto schützen"]
+fr = ["ce n'était pas moi", "sécuriser mon compte", "sécuriser votre compte"]
+es = ["no fui yo", "no era yo", "proteger mi cuenta", "proteger tu cuenta"]
+
+[link_view_order]
+en = ["view order", "view your order", "view my order", "order details", "order status", "view order details", "see your order"]
+ru = ["посмотреть заказ", "детали заказа", "мой заказ", "статус заказа", "открыть заказ"]
+de = ["bestellung ansehen", "bestellung anzeigen", "bestelldetails", "bestellstatus"]
+fr = ["voir la commande", "voir ma commande", "détails de la commande", "suivre ma commande"]
+es = ["ver pedido", "ver mi pedido", "ver el pedido", "detalles del pedido", "estado del pedido"]
+pt = ["ver pedido", "ver meu pedido", "detalhes do pedido", "status do pedido"]
+it = ["visualizza ordine", "vedi ordine", "visualizza l'ordine", "dettagli ordine", "dettagli dell'ordine"]
+pl = ["zobacz zamówienie", "szczegóły zamówienia", "status zamówienia"]
+tr = ["siparişi görüntüle", "siparişimi gör", "sipariş detayları", "sipariş durumu"]
+zh = ["查看订单", "订单详情", "訂單詳情", "查看訂單"]
+ja = ["注文を確認", "注文詳細", "注文内容を見る", "注文履歴"]
+ko = ["주문 보기", "주문 상세", "주문 내역", "주문 확인"]
+
+[link_track]
+en = ["track", "track package", "track your package", "track parcel", "track your order", "track shipment", "track delivery"]
+ru = ["отследить", "отследить заказ", "отследить посылку", "отслеживать"]
+de = ["sendung verfolgen", "paket verfolgen", "verfolgen", "sendungsverfolgung"]
+fr = ["suivre", "suivre mon colis", "suivre le colis", "suivi du colis"]
+es = ["rastrear", "rastrear pedido", "seguir envío", "seguimiento del envío"]
+pt = ["rastrear", "rastrear pedido", "rastrear encomenda", "acompanhar pedido"]
+it = ["traccia", "traccia spedizione", "segui la spedizione", "traccia il pacco"]
+pl = ["śledź", "śledź przesyłkę", "śledź paczkę"]
+tr = ["takip et", "kargo takibi", "kargomu takip et"]
+zh = ["跟踪", "追踪", "查询物流", "跟踪包裹", "物流详情"]
+ja = ["追跡", "荷物を追跡", "配送状況を確認"]
+ko = ["배송 조회", "추적", "배송 추적"]
+
+[link_check_in]
+en = ["check in", "check-in", "check in now", "online check-in", "check in online"]
+ru = ["зарегистрироваться на рейс", "онлайн-регистрация", "регистрация на рейс", "пройти регистрацию"]
+de = ["einchecken", "online-check-in", "jetzt einchecken", "check-in"]
+fr = ["s'enregistrer", "enregistrement en ligne", "check-in"]
+es = ["hacer check-in", "facturación online", "check-in"]
+pt = ["fazer check-in", "check-in online", "check-in"]
+it = ["effettua il check-in", "check-in online", "check-in"]
+pl = ["odprawa online", "odprawa", "check-in"]
+tr = ["check-in yap", "online check-in", "check-in"]
+zh = ["值机", "在线值机", "办理登机", "辦理登機"]
+ja = ["チェックイン", "オンラインチェックイン"]
+ko = ["체크인", "온라인 체크인"]
+
+[link_manage_booking]
+en = [
+  "manage booking", "manage your booking", "manage my booking", "manage reservation",
+  "manage your reservation", "view booking", "view your booking", "view reservation",
+  "view your reservation", "change booking", "modify reservation", "my booking", "my trips",
+]
+ru = [
+  "управление бронированием", "управлять бронированием", "изменить бронирование",
+  "моё бронирование", "посмотреть бронирование", "детали бронирования", "мои поездки",
+  "отменить бронирование",
+]
+de = ["buchung verwalten", "meine buchung", "buchung ansehen", "reservierung verwalten", "buchung ändern"]
+fr = ["gérer ma réservation", "gérer la réservation", "voir ma réservation", "modifier ma réservation"]
+es = ["gestionar reserva", "gestionar mi reserva", "ver mi reserva", "administrar reserva", "modificar reserva"]
+pt = ["gerenciar reserva", "gerir reserva", "ver minha reserva"]
+it = ["gestisci prenotazione", "gestisci la prenotazione", "visualizza prenotazione"]
+
+[link_pay]
+en = [
+  "pay", "pay now", "pay invoice", "pay your invoice", "pay bill", "pay your bill",
+  "make a payment", "pay online", "complete payment", "complete your payment",
+  "proceed to payment",
+]
+ru = [
+  "оплатить", "оплатить заказ", "оплатить счёт", "перейти к оплате", "внести платёж",
+  "оплатить сейчас", "оплатить онлайн",
+]
+de = ["bezahlen", "jetzt bezahlen", "rechnung bezahlen", "zur zahlung"]
+fr = ["payer", "payer maintenant", "payer la facture", "régler"]
+es = ["pagar", "pagar ahora", "pagar factura", "realizar el pago"]
+pt = ["pagar", "pagar agora"]
+
+[link_wallet_save]
+en = ["add to google wallet", "save to google wallet", "save to google pay", "add to wallet", "save to wallet", "add to apple wallet"]
+ru = ["добавить в кошелёк", "сохранить в кошелёк", "добавить в google wallet"]
+de = ["zu google wallet hinzufügen", "zur wallet hinzufügen", "in wallet speichern", "in google wallet speichern"]
+fr = ["ajouter à google wallet", "ajouter au portefeuille", "enregistrer dans google wallet"]
+es = ["añadir a google wallet", "agregar a google wallet", "guardar en google wallet", "añadir a wallet"]
+pt = ["adicionar à carteira", "adicionar ao google wallet", "salvar no google wallet"]
+it = ["aggiungi a google wallet", "salva su google wallet", "aggiungi al wallet"]
+pl = ["dodaj do portfela", "dodaj do google wallet", "zapisz w portfelu"]
+tr = ["cüzdana ekle", "google cüzdan'a ekle", "wallet'a ekle"]
+zh = ["添加到钱包", "保存到钱包", "添加到 google 钱包", "加入錢包"]
+ja = ["ウォレットに追加", "ウォレットに保存", "google ウォレットに追加"]
+ko = ["월렛에 추가", "지갑에 추가", "google 월렛에 저장"]
+
+[link_unsubscribe]
+en = [
+  "unsubscribe", "unsubscribe here", "unsubscribe from this list", "opt out", "opt-out",
+  "manage preferences", "manage your preferences", "update preferences",
+  "update your preferences", "email preferences", "manage email preferences",
+  "stop receiving these emails",
+]
+ru = [
+  "отписаться", "отписаться от рассылки", "отписка", "отказаться от рассылки",
+  "настройки рассылки", "управление рассылками", "отписаться от писем",
+]
+de = ["abmelden", "newsletter abbestellen", "abbestellen", "vom newsletter abmelden"]
+fr = ["se désabonner", "me désabonner", "désabonnement", "désinscrire", "se désinscrire", "gérer mes préférences"]
+es = ["darse de baja", "darte de baja", "dar de baja", "cancelar suscripción", "anular suscripción"]
+pt = ["cancelar inscrição", "descadastrar", "descadastre-se", "cancelar subscrição"]
+it = ["annulla iscrizione", "disiscriviti", "cancella iscrizione", "annulla l'iscrizione"]
+nl = ["uitschrijven", "afmelden"]
+pl = ["wypisz się", "wypisz", "zrezygnuj z subskrypcji", "wypisz mnie"]
+tr = ["abonelikten çık", "abonelikten çıkın"]
+zh = ["退订", "取消订阅"]
+ja = ["配信停止", "購読解除", "メール配信停止"]
+ko = ["수신거부", "수신 거부", "구독 취소"]

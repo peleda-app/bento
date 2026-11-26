@@ -1,0 +1,113 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-confirm-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.link/link-confirm-fr.eml"
+subject = "Confirmez votre abonnement"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Vous avez demandé à recevoir la lettre d'Example. Il ne reste qu'une étape." },
+  { text = "Confirmer mon abonnement", role = "table_cell", emphasis = true },
+  { text = "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/confirm?token=9441eb3fe9c59166", host = "accounts.example.com", text = "Confirmer mon abonnement", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "confirm", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.link/link-reset-fr.eml"
+subject = "Réinitialisez votre mot de passe"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Nous avons reçu une demande de réinitialisation du mot de passe de votre compte Example." },
+  { text = "Réinitialiser le mot de passe", role = "table_cell", emphasis = true },
+  { text = "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=b666cb795d324981", host = "accounts.example.com", text = "Réinitialiser le mot de passe", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.link/link-signin-fr.eml"
+subject = "Connexion à Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Utilisez le bouton ci-dessous pour terminer la connexion." },
+  { text = "Se connecter", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=bbef6e45f2b0bd75", host = "app.example.com", text = "Se connecter", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-track-fr"
+lang = "fr"
+family = "holtmail"
+template = "holtmail.link/link-track-fr.eml"
+subject = "Votre colis est en route"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Bonjour Ada," },
+  { text = "Votre commande a été expédiée." },
+  { text = "Numéro de suivi : LB558201937BR" },
+  { text = "Suivre mon colis", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/track?token=dbc563d9420a2983", host = "shop.example.com", text = "Suivre mon colis", block = 3, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 4, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+links = [
+  { link = 0, action = "track" },
+]
+tracking = [
+  { carrier = "s10", number = "LB558201937BR" },
+]

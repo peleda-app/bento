@@ -1,0 +1,36 @@
+[tools]
+rust = "1.99"
+
+[tasks.check]
+description = "Everything CI runs on every push: workspace, fuzz workspace, release load tests, platform checks, corpus gate, dojo"
+run = [
+  "bash scripts/check-unsafe.sh",
+  "cargo fmt --check",
+  "cargo fmt --check --manifest-path fuzz/Cargo.toml",
+  "cargo check --manifest-path fuzz/Cargo.toml --bins",
+  "cargo clippy --workspace --all-targets --all-features -- -D warnings",
+  "cargo test --workspace --all-features",
+  "cargo test --release -p bento-insights --test load",
+  "cargo test --release -p bento-notify --test load",
+  "cargo check --workspace --target wasm32-unknown-unknown",
+  "cargo check --workspace --target aarch64-pc-windows-msvc",
+  "cargo run -q -p bento-corpus -- check",
+  "cargo run -q -p bento-eval -- gate",
+  "cargo run -q --manifest-path ../dojo/Cargo.toml -p dojo -- check .",
+]
+
+[tasks.load]
+description = "Load tests with their expected numbers"
+run = "cargo test --workspace --release -- --ignored load"
+
+[tasks.fuzz]
+description = "Fuzz: `mise run fuzz -- all 60` (every target 60 s), `mise run fuzz -- <target> [secs]`, `build`, `list`, `replay <target> <file>`"
+run = "bash fuzz/run.sh"
+
+[tasks.deny]
+description = "Dependency review: advisories, bans, licenses, sources"
+run = "cargo deny check"
+
+[tasks.dojo]
+description = "Workspace rules check"
+run = "cargo run -q --manifest-path ../dojo/Cargo.toml -p dojo -- check ."

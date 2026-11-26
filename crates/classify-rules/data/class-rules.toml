@@ -1,0 +1,1003 @@
+# The rules of bento's rules classifier (bento-classify-rules).
+#
+# Reviewed text, read at build time; its BLAKE3 hash is part of the classifier's version, so any
+# edit here changes every analysis fingerprint. The condition language is documented in
+# crates/classify-rules/docs/README.md. No regular expressions: every condition names a lexicon
+# concept, an entity kind, a structured item, a header signal, a computed fact or a set below.
+
+format = "bento-class-rules/2"
+
+# The lead: the first characters of the message's own body text.
+lead_chars = 1024
+
+# Most a class may score from forwarded content (below the forward marker, and the subject of a
+# forwarded message). Must stay below Likely (600).
+forward_cap = 500
+
+# From local parts that read as an automatic sender (prefix match, ASCII case ignored).
+automated_senders = [
+  "noreply",
+  "no-reply",
+  "no_reply",
+  "donotreply",
+  "do-not-reply",
+  "do_not_reply",
+  "mailer-daemon",
+  "postmaster",
+  "bounce",
+  "notification",
+]
+
+# Permille of a rule's score by the best zone its concepts were found in.
+[zones]
+subject = 1000
+heading = 900
+lead = 800
+body = 550
+footer = 400
+
+# ---------------------------------------------------------------------------------------------
+# Sets: named conditions rules reuse. A set may name only sets defined above it.
+
+[[set]]
+name = "list_announce"
+all = [{ header = "list_id" }]
+none = [{ header = "list_post" }]
+
+[[set]]
+name = "bulk"
+all = [{ header = "unsubscribe" }]
+any = [
+  { header = "precedence_bulk" },
+  { header = "feedback_id" },
+  { header = "esp" },
+  { set = "list_announce" },
+]
+
+[[set]]
+name = "automated"
+any = [
+  { header = "auto_submitted" },
+  { header = "noreply" },
+  { header = "esp" },
+  { header = "feedback_id" },
+  { fact = "automated_sender" },
+]
+
+[[set]]
+name = "listish"
+any = [{ header = "list_id" }, { header = "precedence_bulk" }, { header = "unsubscribe" }]
+
+[[set]]
+name = "machine"
+any = [{ set = "automated" }, { set = "listish" }]
+
+[[set]]
+name = "discussion"
+all = [{ header = "list_id" }, { header = "list_post" }]
+
+# An organization's footer (copyright, "all rights reserved", unsubscribe) outside a discussion
+# list, whose footer is the list's and not the writer's.
+[[set]]
+name = "organization_footer"
+all = [{ fact = "legal_footer" }]
+none = [{ set = "discussion" }]
+
+# A code word in the subject of a message that is not a reply: a reply's subject is the
+# correspondents' own ("Re: the password again").
+[[set]]
+name = "code_subject"
+all = [{ concept = "otp_keyword", in = ["subject"] }]
+none = [{ header = "reply" }]
+
+# A code keyword in the subject and a code in the message: a code message, whatever the code is
+# for ("Password reset code").
+[[set]]
+name = "code_message"
+all = [{ concept = "otp_keyword", in = ["subject"] }, { entity = "one_time_code" }]
+
+# Written by a person: reply facts, prose or a forward with own text; nothing automatic, no
+# buttons, no organization footer, no class word in the subject, no code word in the subject of
+# a message that is not a reply.
+[[set]]
+name = "conversational"
+any = [{ header = "reply" }, { fact = "prose" }, { fact = "forwarded" }]
+none = [
+  { set = "automated" },
+  { fact = "buttons" },
+  { set = "organization_footer" },
+  { group = "classes", in = ["subject"] },
+  { set = "code_subject" },
+]
+
+# A person writing to a discussion list: reply facts or prose, nothing automatic, no buttons. Class
+# words in the subject do not count against it: the list's topic is the writer's.
+[[set]]
+name = "list_conversation"
+any = [{ header = "reply" }, { fact = "prose" }]
+none = [{ set = "automated" }, { fact = "buttons" }]
+
+[[set]]
+name = "personal"
+all = [{ set = "conversational" }]
+none = [{ set = "listish" }]
+
+# ---------------------------------------------------------------------------------------------
+# Person
+
+[[rule]]
+name = "person_reply"
+class = "person.direct"
+source = "content"
+score = 750
+all = [{ set = "personal" }, { header = "reply" }]
+
+[[rule]]
+name = "person_prose"
+class = "person.direct"
+source = "content"
+score = 650
+all = [{ set = "personal" }, { fact = "prose" }]
+
+[[rule]]
+name = "person_forwarded"
+class = "person.direct"
+source = "content"
+score = 700
+all = [{ fact = "forwarded" }]
+none = [{ set = "machine" }]
+
+[[rule]]
+name = "person_group"
+class = "person.group"
+source = "content"
+score = 800
+all = [{ set = "discussion" }, { set = "list_conversation" }]
+
+[[rule]]
+name = "auto_replied"
+class = "person.auto_reply"
+source = "headers"
+score = 800
+all = [{ header = "auto_replied" }]
+
+[[rule]]
+name = "auto_reply_text"
+class = "person.auto_reply"
+source = "content"
+score = 800
+concepts = ["auto_reply"]
+zones = ["subject", "heading", "lead"]
+all = [{ header = "auto_submitted" }]
+
+[[rule]]
+name = "auto_reply_subject"
+class = "person.auto_reply"
+source = "content"
+score = 450
+concepts = ["auto_reply"]
+zones = ["subject"]
+none = [{ header = "auto_submitted" }]
+
+# ---------------------------------------------------------------------------------------------
+# Account and security
+
+[[rule]]
+name = "otp_code"
+class = "account.otp"
+source = "content"
+score = 850
+all = [{ entity = "one_time_code", min = "likely" }]
+
+[[rule]]
+name = "otp_code_possible"
+class = "account.otp"
+source = "content"
+score = 450
+all = [{ entity = "one_time_code", max = "possible" }]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "otp_machine_covered"
+class = "account.otp"
+source = "structured"
+score = 950
+all = [{ fact = "machine_code_covered" }]
+
+[[rule]]
+name = "otp_machine"
+class = "account.otp"
+source = "content"
+score = 700
+all = [{ fact = "machine_code" }]
+none = [{ fact = "machine_code_covered" }]
+
+# A code keyword with a code written in look-alike digits (SECURITY K2): the extractor refuses
+# the code, but the message is still a one-time code message.
+[[rule]]
+name = "otp_lookalike"
+class = "account.otp"
+source = "content"
+score = 850
+concepts = ["otp_keyword"]
+zones = ["subject", "heading", "lead"]
+all = [{ fact = "lookalike_digits" }]
+none = [
+  { set = "conversational" },
+  { set = "bulk" },
+  { concept = "promo", in = ["subject", "heading", "lead"] },
+  { concept = "backup_code" },
+]
+
+[[rule]]
+name = "otp_keyword_subject"
+class = "account.otp"
+source = "content"
+score = 550
+concepts = ["otp_keyword"]
+zones = ["subject", "heading"]
+none = [
+  { set = "conversational" },
+  { set = "bulk" },
+  { concept = "promo", in = ["subject", "heading", "lead"] },
+  { concept = "backup_code" },
+]
+
+[[rule]]
+name = "otp_keyword_lead"
+class = "account.otp"
+source = "content"
+score = 450
+concepts = ["otp_keyword"]
+zones = ["lead"]
+none = [
+  { set = "conversational" },
+  { set = "bulk" },
+  { concept = "promo", in = ["subject", "heading", "lead"] },
+  { concept = "backup_code" },
+]
+
+[[rule]]
+name = "transaction_code"
+class = "finance.transaction"
+source = "content"
+score = 700
+all = [{ entity = "one_time_code", min = "likely", purpose = "transaction" }]
+
+[[rule]]
+name = "reset_link"
+class = "account.password_reset"
+source = "content"
+score = 850
+all = [{ entity = "link", action = "password_reset" }]
+
+[[rule]]
+name = "reset_text"
+class = "account.password_reset"
+source = "content"
+score = 800
+concepts = ["password_reset", "purpose_reset"]
+zones = ["subject", "heading", "lead"]
+none = [
+  { set = "conversational" },
+  { set = "bulk" },
+  { set = "code_message" },
+  { fact = "lookalike_digits" },
+]
+
+[[rule]]
+name = "verify_link"
+class = "account.verify_email"
+source = "content"
+score = 800
+all = [{ entity = "link", action = "verify_email" }]
+
+[[rule]]
+name = "activate_link"
+class = "account.verify_email"
+source = "content"
+score = 750
+all = [{ entity = "link", action = "activate" }]
+
+[[rule]]
+name = "confirm_link"
+class = "account.verify_email"
+source = "content"
+score = 550
+all = [{ entity = "link", action = "confirm" }]
+
+[[rule]]
+name = "confirm_action"
+class = "account.verify_email"
+source = "structured"
+score = 600
+all = [{ structured = "action:confirm" }]
+
+[[rule]]
+name = "verify_text"
+class = "account.verify_email"
+source = "content"
+score = 800
+concepts = ["verify_email"]
+zones = ["subject", "heading", "lead"]
+none = [
+  { set = "conversational" },
+  { set = "bulk" },
+  { set = "code_message" },
+  { fact = "lookalike_digits" },
+]
+
+[[rule]]
+name = "magic_link"
+class = "account.magic_link"
+source = "content"
+score = 850
+all = [{ entity = "link", action = "magic_sign_in" }]
+
+[[rule]]
+name = "magic_text"
+class = "account.magic_link"
+source = "content"
+score = 800
+concepts = ["magic_link"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }, { set = "bulk" }]
+
+[[rule]]
+name = "signin_link"
+class = "account.signin_alert"
+source = "content"
+score = 800
+all = [{ entity = "link", action = "approve_sign_in" }]
+
+# "Secure your account" also closes mail about a changed password or phone number, so a deny link
+# alone stays below Likely and the text decides.
+[[rule]]
+name = "deny_link"
+class = "account.signin_alert"
+source = "content"
+score = 550
+all = [{ entity = "link", action = "deny_sign_in" }]
+
+[[rule]]
+name = "signin_text"
+class = "account.signin_alert"
+source = "content"
+score = 800
+concepts = ["signin_alert"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }, { set = "bulk" }]
+
+[[rule]]
+name = "security_text"
+class = "account.security_change"
+source = "content"
+score = 800
+concepts = ["security_change"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }, { set = "bulk" }]
+
+[[rule]]
+name = "backup_codes_text"
+class = "account.security_change"
+source = "content"
+score = 750
+concepts = ["backup_code"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }, { set = "bulk" }]
+
+[[rule]]
+name = "welcome_text"
+class = "account.welcome"
+source = "content"
+score = 750
+concepts = ["welcome"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "notice_text"
+class = "account.notice"
+source = "content"
+score = 650
+concepts = ["account_notice"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }]
+
+# ---------------------------------------------------------------------------------------------
+# Commerce
+
+[[rule]]
+name = "order_text"
+class = "commerce.order"
+source = "content"
+score = 750
+concepts = ["order_placed"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "order_structured"
+class = "commerce.order"
+source = "structured"
+score = 950
+all = [{ structured = "order" }]
+
+[[rule]]
+name = "order_ref_total"
+class = "commerce.order"
+source = "content"
+score = 600
+all = [{ entity = "order_ref", min = "likely" }, { entity = "amount", role = "total" }]
+
+[[rule]]
+name = "order_ref"
+class = "commerce.order"
+source = "content"
+score = 450
+all = [{ entity = "order_ref", min = "likely" }]
+
+[[rule]]
+name = "view_order_link"
+class = "commerce.order"
+source = "content"
+score = 450
+all = [{ entity = "link", action = "view_order" }]
+
+[[rule]]
+name = "receipt_text"
+class = "commerce.receipt"
+source = "content"
+score = 750
+concepts = ["receipt"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "receipt_structured"
+class = "commerce.receipt"
+source = "structured"
+score = 850
+all = [{ structured = "invoice" }]
+
+[[rule]]
+name = "invoice_ref"
+class = "commerce.receipt"
+source = "content"
+score = 450
+all = [{ entity = "invoice_ref", min = "likely" }]
+
+[[rule]]
+name = "refund_text"
+class = "commerce.refund"
+source = "content"
+score = 800
+concepts = ["refund"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "refund_amount"
+class = "commerce.refund"
+source = "content"
+score = 550
+all = [{ entity = "amount", min = "likely", role = "refund" }]
+
+[[rule]]
+name = "subscription_text"
+class = "commerce.subscription"
+source = "content"
+score = 700
+concepts = ["subscription"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "cart_text"
+class = "commerce.cart"
+source = "content"
+score = 700
+concepts = ["cart"]
+none = [{ set = "conversational" }]
+
+# ---------------------------------------------------------------------------------------------
+# Delivery
+
+[[rule]]
+name = "shipped_text"
+class = "delivery.shipment"
+source = "content"
+score = 750
+concepts = ["shipped", "delivered"]
+none = [{ set = "conversational" }, { concept = "pickup", in = ["subject", "heading", "lead"] }]
+
+[[rule]]
+name = "parcel_structured"
+class = "delivery.shipment"
+source = "structured"
+score = 950
+all = [{ structured = "parcel" }]
+
+[[rule]]
+name = "track_action"
+class = "delivery.shipment"
+source = "structured"
+score = 700
+all = [{ structured = "action:track" }]
+
+[[rule]]
+name = "tracking_number"
+class = "delivery.shipment"
+source = "content"
+score = 600
+all = [{ entity = "tracking", min = "likely" }]
+
+[[rule]]
+name = "track_link"
+class = "delivery.shipment"
+source = "content"
+score = 450
+all = [{ entity = "link", action = "track" }]
+
+[[rule]]
+name = "delivery_issue_text"
+class = "delivery.issue"
+source = "content"
+score = 800
+concepts = ["delivery_issue"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "pickup_text"
+class = "delivery.pickup"
+source = "content"
+score = 800
+concepts = ["pickup"]
+none = [{ set = "conversational" }]
+
+# ---------------------------------------------------------------------------------------------
+# Travel
+
+[[rule]]
+name = "flight_text"
+class = "travel.flight"
+source = "content"
+score = 750
+concepts = ["flight"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "flight_structured"
+class = "travel.flight"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:flight" }]
+
+[[rule]]
+name = "boarding_pass"
+class = "travel.flight"
+source = "structured"
+score = 900
+all = [{ structured = "pass:boarding" }]
+
+[[rule]]
+name = "check_in_action"
+class = "travel.flight"
+source = "structured"
+score = 650
+all = [{ structured = "action:check_in" }]
+
+[[rule]]
+name = "pnr"
+class = "travel.flight"
+source = "content"
+score = 650
+all = [{ entity = "booking_ref", min = "likely", scheme = "pnr" }]
+
+[[rule]]
+name = "airline_ticket"
+class = "travel.flight"
+source = "content"
+score = 500
+all = [{ entity = "ticket_number", min = "likely" }]
+
+[[rule]]
+name = "lodging_text"
+class = "travel.lodging"
+source = "content"
+score = 750
+concepts = ["lodging"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "lodging_structured"
+class = "travel.lodging"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:lodging" }]
+
+[[rule]]
+name = "hotel_booking"
+class = "travel.lodging"
+source = "content"
+score = 600
+all = [{ entity = "booking_ref", min = "likely", scheme = "hotel" }]
+
+[[rule]]
+name = "rail_text"
+class = "travel.rail"
+source = "content"
+score = 750
+concepts = ["rail"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "rail_structured"
+class = "travel.rail"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:train" }]
+
+[[rule]]
+name = "rail_booking"
+class = "travel.rail"
+source = "content"
+score = 600
+all = [{ entity = "booking_ref", min = "likely", scheme = "rail" }]
+
+[[rule]]
+name = "bus_text"
+class = "travel.bus"
+source = "content"
+score = 750
+concepts = ["bus"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "bus_structured"
+class = "travel.bus"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:bus" }]
+
+[[rule]]
+name = "car_text"
+class = "travel.car"
+source = "content"
+score = 750
+concepts = ["car_rental"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "car_structured"
+class = "travel.car"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:rental_car" }]
+
+[[rule]]
+name = "car_booking"
+class = "travel.car"
+source = "content"
+score = 600
+all = [{ entity = "booking_ref", min = "likely", scheme = "car" }]
+
+[[rule]]
+name = "ride_text"
+class = "travel.ride"
+source = "content"
+score = 750
+concepts = ["ride"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "ride_structured"
+class = "travel.ride"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:taxi" }]
+
+# ---------------------------------------------------------------------------------------------
+# Events
+
+[[rule]]
+name = "event_ticket_text"
+class = "events.ticket"
+source = "content"
+score = 750
+concepts = ["event_ticket"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "event_structured"
+class = "events.ticket"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:event" }]
+
+[[rule]]
+name = "event_pass"
+class = "events.ticket"
+source = "structured"
+score = 900
+all = [{ structured = "pass:event_ticket" }]
+
+[[rule]]
+name = "event_booking"
+class = "events.ticket"
+source = "content"
+score = 600
+all = [{ entity = "booking_ref", min = "likely", scheme = "event" }]
+
+[[rule]]
+name = "table_text"
+class = "events.reservation"
+source = "content"
+score = 750
+concepts = ["table_reservation"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "table_structured"
+class = "events.reservation"
+source = "structured"
+score = 950
+all = [{ structured = "reservation:food" }]
+
+[[rule]]
+name = "invitation_text"
+class = "events.invitation"
+source = "content"
+score = 650
+concepts = ["invitation"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "calendar_part"
+class = "events.invitation"
+source = "structured"
+score = 650
+all = [{ fact = "calendar" }]
+
+[[rule]]
+name = "rsvp_action"
+class = "events.invitation"
+source = "structured"
+score = 800
+all = [{ structured = "action:rsvp" }]
+
+# ---------------------------------------------------------------------------------------------
+# Finance
+
+[[rule]]
+name = "statement_text"
+class = "finance.statement"
+source = "content"
+score = 750
+concepts = ["statement"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "transaction_text"
+class = "finance.transaction"
+source = "content"
+score = 750
+concepts = ["transaction"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "bill_text"
+class = "finance.bill"
+source = "content"
+score = 750
+concepts = ["bill"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "pay_link"
+class = "finance.bill"
+source = "content"
+score = 450
+all = [{ entity = "link", action = "pay" }]
+
+[[rule]]
+name = "investment_text"
+class = "finance.investment"
+source = "content"
+score = 700
+concepts = ["investment"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "tax_text"
+class = "finance.tax"
+source = "content"
+score = 700
+concepts = ["tax"]
+none = [{ set = "conversational" }]
+
+# ---------------------------------------------------------------------------------------------
+# Government, health, education, jobs
+
+[[rule]]
+name = "government_text"
+class = "government.notice"
+source = "content"
+score = 700
+concepts = ["government"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "appointment_text"
+class = "health.appointment"
+source = "content"
+score = 750
+concepts = ["appointment"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "education_text"
+class = "education.notice"
+source = "content"
+score = 650
+concepts = ["education"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "job_application_text"
+class = "jobs.application"
+source = "content"
+score = 750
+concepts = ["job_application"]
+none = [{ set = "conversational" }, { set = "bulk" }]
+
+[[rule]]
+name = "job_alert_text"
+class = "jobs.alert"
+source = "content"
+score = 700
+concepts = ["job_alert"]
+none = [{ set = "conversational" }]
+
+# ---------------------------------------------------------------------------------------------
+# Social and community
+
+[[rule]]
+name = "social_text"
+class = "social.notification"
+source = "content"
+score = 700
+concepts = ["social_activity"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "digest_text"
+class = "social.digest"
+source = "content"
+score = 700
+concepts = ["digest"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "forum_text"
+class = "community.forum"
+source = "content"
+score = 700
+concepts = ["forum"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "list_discussion"
+class = "community.list"
+source = "headers"
+score = 600
+all = [{ set = "discussion" }]
+
+# ---------------------------------------------------------------------------------------------
+# Services and system
+
+[[rule]]
+name = "support_text"
+class = "service.support"
+source = "content"
+score = 700
+concepts = ["support"]
+none = [{ set = "conversational" }]
+
+# The fallback for automatic mail: only when nothing names a class.
+[[rule]]
+name = "automated_notice"
+class = "service.notification"
+source = "headers"
+score = 350
+all = [{ set = "automated" }]
+none = [
+  { set = "bulk" },
+  { group = "classes", in = ["subject", "heading", "lead"] },
+  { concept = "otp_keyword", in = ["subject", "heading", "lead"] },
+  { entity = "one_time_code" },
+  { entity = "link" },
+  { entity = "tracking" },
+  { entity = "order_ref" },
+  { entity = "booking_ref" },
+  { structured = "any" },
+  { fact = "machine_code" },
+  { fact = "calendar" },
+]
+
+[[rule]]
+name = "bounce_text"
+class = "system.bounce"
+source = "content"
+score = 850
+concepts = ["bounce"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }]
+
+# ---------------------------------------------------------------------------------------------
+# Marketing
+
+[[rule]]
+name = "promo_bulk"
+class = "marketing.promotion"
+source = "content"
+score = 800
+concepts = ["sale", "promo"]
+zones = ["subject", "heading", "lead"]
+all = [{ set = "bulk" }]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "promo_plain"
+class = "marketing.promotion"
+source = "content"
+score = 550
+concepts = ["sale"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "bulk" }, { set = "conversational" }]
+
+[[rule]]
+name = "promo_footer"
+class = "marketing.promotion"
+source = "content"
+score = 800
+concepts = ["sale", "promo"]
+zones = ["footer"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "coupon_pass"
+class = "marketing.promotion"
+source = "structured"
+score = 700
+all = [{ structured = "pass:coupon" }]
+
+[[rule]]
+name = "newsletter_text"
+class = "marketing.newsletter"
+source = "content"
+score = 700
+concepts = ["newsletter"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "newsletter_bulk"
+class = "marketing.newsletter"
+source = "headers"
+score = 400
+all = [{ set = "bulk" }]
+
+[[rule]]
+name = "newsletter_footer"
+class = "marketing.newsletter"
+source = "content"
+score = 800
+concepts = ["link_unsubscribe", "footer"]
+zones = ["footer"]
+none = [{ set = "conversational" }]
+
+[[rule]]
+name = "survey_text"
+class = "marketing.survey"
+source = "content"
+score = 700
+concepts = ["survey"]
+zones = ["subject", "heading", "lead"]
+none = [{ set = "conversational" }]

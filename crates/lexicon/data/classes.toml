@@ -1,0 +1,840 @@
+# Concepts read by the classifier: typical subject lines and opening sentences per class.
+#
+# Each phrase is folded (NFC, then NFKC and lowercase per character). Spaced-script phrases match
+# whole words; phrases with CJK, kana, Hangul or Thai characters match as substrings. Write "ё",
+# "ß" and the ASCII apostrophe: the compiler adds the "е", "ss" and typographic apostrophe
+# spellings itself. Within this group a hit inside a strictly longer hit of another concept is
+# dropped ("could not be delivered to" is a bounce, not a delivery issue). A phrase belongs to one
+# concept only, and words common to several classes ("order", "account") never stand alone.
+#
+# Concepts appear in the order of crates/lexicon/src/concepts.rs. en and ru are full; de, fr and
+# es are drafts.
+#
+# CC0 1.0: dedicated to the public domain.
+
+[password_reset]
+en = [
+  "reset your password", "password reset", "password reset request", "reset password",
+  "forgot your password", "forgot password", "request to reset your password",
+  "we received a request to reset", "reset your account password", "set a new password",
+  "create a new password", "choose a new password", "password recovery",
+  "recover your password", "password reset link",
+]
+ru = [
+  "сброс пароля", "сбросить пароль", "восстановление пароля", "восстановить пароль",
+  "запрос на сброс пароля", "запросили сброс пароля", "забыли пароль", "задать новый пароль",
+  "запрос на смену пароля", "восстановление доступа", "ссылка для сброса пароля",
+  "сброса пароля", "восстановления пароля",
+]
+de = [
+  "passwort zurücksetzen", "passwort vergessen", "zurücksetzen ihres passworts",
+  "zurücksetzen deines passworts", "neues passwort festlegen", "kennwort zurücksetzen",
+]
+fr = [
+  "réinitialiser votre mot de passe", "réinitialisation du mot de passe",
+  "réinitialisation de votre mot de passe", "mot de passe oublié",
+  "réinitialiser le mot de passe",
+]
+es = [
+  "restablecer tu contraseña", "restablecer la contraseña", "restablecer su contraseña",
+  "restablecimiento de contraseña", "olvidaste tu contraseña", "recuperar tu contraseña",
+]
+
+[signin_alert]
+en = [
+  "new sign-in", "new sign in", "new login", "new device", "sign-in from a new device",
+  "login from a new device", "new sign-in to your account", "unusual sign-in activity",
+  "suspicious sign-in", "suspicious login", "sign-in attempt", "login attempt",
+  "someone signed in", "was this you", "we noticed a new sign-in", "new login detected",
+  "signed in from", "unrecognized device", "new location",
+]
+ru = [
+  "новый вход", "выполнен вход", "вход с нового устройства", "новое устройство",
+  "вход в ваш аккаунт", "подозрительный вход", "попытка входа", "необычная активность",
+  "это были вы", "кто-то вошёл", "вход из нового места", "вы вошли", "вход выполнен",
+  "новый вход в аккаунт",
+]
+de = [
+  "neue anmeldung", "neues gerät", "anmeldung von einem neuen gerät", "ungewöhnliche anmeldung",
+  "anmeldeversuch", "waren sie das", "verdächtige anmeldung",
+]
+fr = [
+  "nouvelle connexion", "nouvel appareil", "connexion depuis un nouvel appareil",
+  "tentative de connexion", "connexion inhabituelle", "est-ce bien vous", "activité inhabituelle",
+]
+es = [
+  "nuevo inicio de sesión", "nuevo dispositivo", "inicio de sesión desde un nuevo dispositivo",
+  "intento de inicio de sesión", "actividad inusual", "fuiste tú",
+]
+
+[security_change]
+en = [
+  "your password was changed", "your password has been changed", "password changed",
+  "password updated", "your email address was changed", "email address changed",
+  "your phone number was changed", "two-factor authentication enabled",
+  "two-factor authentication disabled", "2-step verification turned on",
+  "security settings changed", "recovery email changed", "recovery phone number",
+  "your security info", "security info was updated", "new passkey", "passkey added",
+  "account security update", "account was changed", "email address was changed",
+  "phone number was changed", "phone number was updated",
+  "two-factor authentication was turned on",
+]
+ru = [
+  "пароль изменён", "ваш пароль был изменён", "пароль успешно изменён",
+  "изменён адрес электронной почты", "изменён номер телефона",
+  "двухфакторная аутентификация включена", "двухфакторная аутентификация отключена",
+  "изменены настройки безопасности", "настройки безопасности", "добавлен ключ доступа",
+  "резервный адрес", "изменён способ входа", "номер телефона изменён",
+  "адрес электронной почты изменён", "включена двухфакторная аутентификация",
+  "номер телефона в аккаунте",
+]
+de = [
+  "passwort geändert", "ihr passwort wurde geändert", "dein passwort wurde geändert",
+  "e-mail-adresse geändert", "zwei-faktor-authentifizierung aktiviert",
+  "sicherheitseinstellungen geändert",
+]
+fr = [
+  "mot de passe modifié", "votre mot de passe a été modifié", "adresse e-mail modifiée",
+  "authentification à deux facteurs activée", "paramètres de sécurité modifiés",
+]
+es = [
+  "contraseña cambiada", "tu contraseña ha sido cambiada", "se ha cambiado tu contraseña",
+  "correo electrónico cambiado", "verificación en dos pasos activada",
+  "configuración de seguridad",
+]
+
+[verify_email]
+en = [
+  "verify your email", "verify your email address", "confirm your email",
+  "confirm your email address", "please verify your email", "please confirm your email",
+  "email verification", "verify your account", "confirm your account", "activate your account",
+  "confirm your registration", "complete your registration", "confirm your subscription",
+  "verification email", "one more step", "verify email",
+  "finish setting up",
+]
+ru = [
+  "подтвердите адрес электронной почты", "подтвердите почту", "подтвердите email",
+  "подтвердите e-mail", "подтверждение почты", "подтверждение адреса электронной почты",
+  "подтверждение регистрации", "подтвердите регистрацию", "завершите регистрацию",
+  "активируйте аккаунт", "активация аккаунта", "подтвердите свой адрес", "подтвердите подписку",
+  "подтверждение email",
+  "завершите настройку аккаунта", "завершить настройку аккаунта",
+]
+de = [
+  "e-mail-adresse bestätigen", "bestätige deine e-mail-adresse",
+  "bestätigen sie ihre e-mail-adresse", "registrierung bestätigen", "konto aktivieren",
+  "e-mail bestätigen",
+]
+fr = [
+  "confirmez votre adresse e-mail", "vérifiez votre adresse e-mail",
+  "confirmer votre adresse e-mail", "confirmez votre inscription", "activez votre compte",
+  "vérification de l'adresse e-mail",
+]
+es = [
+  "verifica tu correo", "confirma tu correo electrónico", "verifica tu dirección de correo",
+  "confirma tu cuenta", "activa tu cuenta", "confirma tu registro",
+]
+
+[magic_link]
+en = [
+  "magic link", "sign-in link", "login link", "your sign-in link", "your login link",
+  "sign in with this link", "log in with this link", "click to sign in", "one-tap sign-in",
+  "here is your sign-in link", "use this link to sign in", "secure sign-in link",
+  "link to sign in", "log in instantly",
+]
+ru = [
+  "ссылка для входа", "войти по ссылке", "вход по ссылке", "ваша ссылка для входа",
+  "волшебная ссылка", "нажмите, чтобы войти", "войти одним нажатием", "одноразовая ссылка",
+]
+de = ["anmeldelink", "magischer link", "per link anmelden", "dein anmeldelink", "ihr anmeldelink"]
+fr = ["lien de connexion", "lien magique", "votre lien de connexion", "se connecter avec ce lien"]
+es = ["enlace de inicio de sesión", "enlace mágico", "tu enlace de acceso", "enlace para iniciar sesión"]
+
+[welcome]
+en = [
+  "welcome to", "welcome aboard", "thanks for signing up", "thank you for signing up",
+  "thanks for joining", "thank you for joining", "your account has been created",
+  "your account is ready", "getting started", "get started with", "account created",
+  "you're in", "glad to have you", "thanks for registering", "thank you for registering",
+  "welcome",
+]
+ru = [
+  "добро пожаловать", "спасибо за регистрацию", "вы зарегистрировались", "аккаунт создан",
+  "ваш аккаунт создан", "учётная запись создана", "рады приветствовать", "рады видеть вас",
+  "начало работы", "с чего начать", "приветствуем вас", "регистрация завершена",
+  "вы успешно зарегистрировались",
+]
+de = [
+  "willkommen bei", "willkommen", "danke für deine anmeldung", "vielen dank für ihre registrierung",
+  "ihr konto wurde erstellt", "erste schritte",
+]
+fr = ["bienvenue", "bienvenue chez", "merci de vous être inscrit", "votre compte a été créé", "premiers pas"]
+es = [
+  "bienvenido", "bienvenida", "te damos la bienvenida", "gracias por registrarte",
+  "tu cuenta ha sido creada", "primeros pasos",
+]
+
+[account_notice]
+en = [
+  "updates to our terms", "we're updating our terms", "changes to our terms",
+  "privacy policy update", "updated privacy policy", "we've updated our privacy policy",
+  "terms and conditions update", "important changes to your account",
+  "your account will be closed", "account suspended", "account deactivated", "inactive account",
+  "account closure", "policy update", "updated terms of service", "changes to our privacy policy",
+  "password will expire", "password expiry", "account will be closed",
+  "updating the terms of service",
+]
+ru = [
+  "изменения в пользовательском соглашении", "обновление пользовательского соглашения",
+  "обновление политики конфиденциальности", "изменения в политике конфиденциальности",
+  "изменение условий", "обновили условия", "новые условия использования",
+  "ваш аккаунт заблокирован", "аккаунт будет удалён", "неактивный аккаунт",
+  "аккаунт приостановлен", "важная информация об аккаунте", "важные изменения в вашем аккаунте",
+  "обновили политику конфиденциальности", "обновляем пользовательское соглашение",
+  "срок действия пароля", "аккаунт будет закрыт", "будет закрыт",
+]
+de = [
+  "änderungen der nutzungsbedingungen", "aktualisierte datenschutzerklärung",
+  "änderung unserer agb", "ihr konto wurde gesperrt", "aktualisierung der nutzungsbedingungen",
+]
+fr = [
+  "modification des conditions d'utilisation", "mise à jour de nos conditions",
+  "mise à jour de notre politique de confidentialité", "votre compte a été suspendu",
+]
+es = [
+  "actualización de nuestros términos", "hemos actualizado nuestra política de privacidad",
+  "cambios en nuestros términos", "tu cuenta ha sido suspendida",
+]
+
+[order_placed]
+en = [
+  "order confirmation", "order confirmed", "thank you for your order", "thanks for your order",
+  "your order has been placed", "your order has been received", "we've received your order",
+  "we received your order", "order received", "your order is confirmed", "order placed",
+  "we're getting your order ready", "your order details", "thanks for shopping with us",
+]
+ru = [
+  "заказ оформлен", "ваш заказ оформлен", "спасибо за заказ", "заказ принят",
+  "ваш заказ принят", "заказ подтверждён", "ваш заказ №", "мы получили ваш заказ",
+  "подтверждение заказа", "заказ успешно оформлен", "новый заказ", "заказ создан",
+  "состав заказа",
+]
+de = [
+  "bestellbestätigung", "vielen dank für ihre bestellung", "danke für deine bestellung",
+  "ihre bestellung ist eingegangen", "bestellung erhalten", "bestellung bestätigt",
+]
+fr = [
+  "confirmation de commande", "merci pour votre commande", "votre commande a été enregistrée",
+  "commande confirmée", "nous avons bien reçu votre commande",
+]
+es = [
+  "confirmación de pedido", "confirmación del pedido", "gracias por tu pedido",
+  "gracias por su pedido", "hemos recibido tu pedido", "pedido confirmado",
+]
+
+[receipt]
+en = [
+  "your receipt", "receipt for your", "payment receipt", "payment confirmation",
+  "payment received", "thank you for your payment", "thanks for your payment",
+  "thank you for your purchase", "receipt from", "your invoice", "invoice for your",
+  "order receipt", "e-receipt", "tax invoice", "purchase confirmation",
+  "we've received your payment", "payment successful",
+]
+ru = [
+  "ваш чек", "кассовый чек", "электронный чек", "чек об оплате", "оплата прошла успешно",
+  "оплата получена", "спасибо за оплату", "спасибо за покупку", "квитанция об оплате",
+  "подтверждение оплаты", "платёж получен", "чек по заказу", "заказ оплачен",
+]
+de = ["ihre quittung", "zahlungsbestätigung", "zahlung erhalten", "vielen dank für ihre zahlung", "ihr beleg", "kaufbeleg"]
+fr = ["votre reçu", "confirmation de paiement", "paiement reçu", "merci pour votre paiement", "merci pour votre achat", "reçu de paiement"]
+es = ["tu recibo", "recibo de pago", "confirmación de pago", "pago recibido", "gracias por tu pago", "gracias por tu compra"]
+
+[refund]
+en = [
+  "your refund", "refund issued", "refund processed", "refund has been processed",
+  "we've issued a refund", "refund confirmation", "return received", "your return",
+  "return request", "return label", "order cancelled", "order canceled",
+  "your order has been cancelled", "your order has been canceled", "cancellation confirmation",
+  "refund request",
+]
+ru = [
+  "возврат средств", "возврат денег", "оформлен возврат", "возврат оформлен",
+  "деньги вернутся", "заказ отменён", "ваш заказ отменён", "отмена заказа",
+  "заявка на возврат", "возврат товара", "средства возвращены", "вернули деньги",
+  "возврат по заказу", "оформили возврат", "деньги поступят на карту",
+]
+de = [
+  "rückerstattung", "erstattung veranlasst", "ihre rücksendung", "rücksendung erhalten",
+  "bestellung storniert", "stornierungsbestätigung",
+]
+fr = ["remboursement effectué", "votre remboursement", "votre retour", "commande annulée", "confirmation d'annulation"]
+es = ["reembolso procesado", "tu reembolso", "tu devolución", "devolución recibida", "pedido cancelado", "confirmación de cancelación"]
+
+[subscription]
+en = [
+  "your subscription", "subscription confirmed", "subscription renewal",
+  "your subscription will renew", "will renew automatically", "auto-renewal",
+  "renewal reminder", "your trial ends", "free trial", "trial ends soon",
+  "your trial has ended", "subscription cancelled", "subscription canceled",
+  "membership renewal", "price change", "upcoming renewal", "renews on",
+]
+ru = [
+  "ваша подписка", "подписка оформлена", "продление подписки", "подписка продлена",
+  "автопродление", "автоматическое продление", "пробный период",
+  "пробный период заканчивается", "бесплатный период", "подписка отменена",
+  "подписка истекает", "изменение цены", "списание за подписку", "подписка закончится",
+  "продлении подписки", "автоматически продлится",
+]
+de = [
+  "ihr abonnement", "abonnement verlängert", "verlängerung ihres abonnements",
+  "kostenlose testphase", "testzeitraum endet", "abo gekündigt",
+]
+fr = [
+  "votre abonnement", "renouvellement de votre abonnement", "essai gratuit",
+  "votre période d'essai", "abonnement résilié",
+]
+es = [
+  "tu suscripción", "renovación de tu suscripción", "prueba gratuita", "tu periodo de prueba",
+  "suscripción cancelada",
+]
+
+[cart]
+en = [
+  "left in your cart", "items in your cart", "your cart", "still in your cart",
+  "you left something behind", "forgot something", "complete your purchase", "back in stock",
+  "is back in stock", "now back in stock", "your basket", "items in your basket",
+  "still interested", "abandoned cart",
+]
+ru = [
+  "в вашей корзине", "товары в корзине", "ваша корзина", "остались в корзине",
+  "товар снова в наличии", "снова в наличии", "появился в наличии", "снова в продаже",
+  "завершите оформление заказа", "забытые товары", "ждут в корзине", "вы кое-что забыли",
+]
+de = ["in deinem warenkorb", "ihr warenkorb", "wieder verfügbar", "wieder auf lager", "noch im warenkorb", "etwas vergessen"]
+fr = ["dans votre panier", "votre panier", "de retour en stock", "à nouveau disponible", "vous avez oublié quelque chose"]
+es = ["en tu carrito", "tu carrito", "de nuevo en stock", "vuelve a estar disponible", "olvidaste algo"]
+
+[shipped]
+en = [
+  "has shipped", "your order has shipped", "has been shipped", "your package is on its way",
+  "your order is on its way", "on its way", "in transit", "out for delivery",
+  "shipping confirmation", "shipment confirmation", "has been dispatched", "dispatched",
+  "shipment notification", "estimated delivery", "track your shipment",
+]
+ru = [
+  "заказ отправлен", "ваш заказ отправлен", "посылка отправлена", "отправление в пути",
+  "посылка в пути", "заказ в пути", "передан в службу доставки", "передан курьеру",
+  "курьер в пути", "ожидаемая дата доставки", "заказ передан в доставку",
+  "ваша посылка в пути",
+]
+de = [
+  "wurde versandt", "ihre bestellung wurde versandt", "ist unterwegs", "versandbestätigung",
+  "in zustellung", "voraussichtliche lieferung",
+]
+fr = [
+  "a été expédiée", "votre commande a été expédiée", "est en route", "en cours de livraison",
+  "confirmation d'expédition",
+]
+es = ["ha sido enviado", "tu pedido ha sido enviado", "está en camino", "en reparto", "confirmación de envío"]
+
+[delivered]
+en = [
+  "has been delivered", "your order has been delivered", "your package has been delivered",
+  "delivered", "was delivered", "delivery confirmation", "successfully delivered",
+  "your parcel was delivered", "left at your door", "delivered to your mailbox",
+  "proof of delivery",
+]
+ru = [
+  "доставлен", "заказ доставлен", "ваш заказ доставлен", "посылка доставлена", "доставлено",
+  "посылка вручена", "заказ вручён", "получен адресатом", "успешно доставлен",
+  "оставлено у двери",
+]
+de = ["zugestellt", "wurde zugestellt", "ihr paket wurde zugestellt", "erfolgreich zugestellt", "zustellbestätigung"]
+fr = ["livré", "a été livré", "votre colis a été livré", "commande livrée", "livraison effectuée"]
+es = ["entregado", "ha sido entregado", "tu pedido ha sido entregado", "pedido entregado", "entrega realizada"]
+
+[delivery_issue]
+en = [
+  "delivery failed", "delivery attempt", "failed delivery", "we missed you",
+  "could not be delivered", "unable to deliver", "delivery exception", "delivery delayed",
+  "your package is delayed", "customs clearance", "customs duties", "duties and taxes",
+  "held at customs", "address issue", "action required for your delivery",
+  "returned to sender", "delivery problem",
+  "could not reach you", "tried to call you",
+]
+ru = [
+  "не удалось доставить", "неудачная попытка доставки", "попытка доставки",
+  "доставка задерживается", "задержка доставки", "таможенное оформление",
+  "таможенная пошлина", "оплатите пошлину", "задержано на таможне",
+  "возвращено отправителю", "проблема с доставкой", "уточните адрес",
+  "задержана на таможне", "задержан на таможне", "таможенного оформления",
+  "не смог до вас дозвониться", "пытался связаться с вами",
+]
+de = [
+  "zustellung fehlgeschlagen", "zustellversuch", "konnte nicht zugestellt werden",
+  "lieferverzögerung", "zollabfertigung", "zollgebühren",
+]
+fr = [
+  "échec de livraison", "tentative de livraison", "n'a pas pu être livré",
+  "retard de livraison", "frais de douane", "dédouanement",
+]
+es = ["entrega fallida", "intento de entrega", "no se pudo entregar", "retraso en la entrega", "gastos de aduana", "retenido en aduana"]
+
+[pickup]
+en = [
+  "ready for pickup", "ready for collection", "ready to collect", "available for pickup",
+  "pick up your order", "pick up your package", "pickup point", "parcel locker",
+  "collect your parcel", "awaiting collection", "pickup code", "store pickup",
+  "in-store pickup",
+]
+ru = [
+  "готов к выдаче", "заказ готов к выдаче", "ожидает в пункте выдачи", "пункт выдачи",
+  "постамат", "можно забрать", "заберите заказ", "заберите посылку",
+  "прибыл в пункт выдачи", "ожидает получения", "код получения", "срок хранения",
+  "готова к выдаче", "прибыла в пункт выдачи",
+]
+de = ["zur abholung bereit", "abholbereit", "packstation", "abholstation", "abholcode", "in der filiale abholen"]
+fr = ["prêt à être retiré", "disponible en point relais", "point relais", "à retirer", "consigne automatique"]
+es = ["listo para recoger", "disponible para recoger", "punto de recogida", "recoge tu pedido", "taquilla inteligente"]
+
+[flight]
+en = [
+  "boarding pass", "flight confirmation", "your flight", "flight itinerary",
+  "check in for your flight", "online check-in", "flight booking", "e-ticket receipt",
+  "flight details", "departure gate", "gate change", "flight delayed", "flight cancelled",
+  "flight canceled", "flight schedule change", "baggage allowance", "seat selection",
+  "boarding time",
+]
+ru = [
+  "посадочный талон", "ваш рейс", "регистрация на рейс", "онлайн-регистрация",
+  "маршрутная квитанция", "электронный билет на рейс", "авиабилет", "авиабилеты",
+  "время вылета", "рейс задерживается", "рейс отменён", "изменение расписания рейса",
+  "выход на посадку", "норма багажа", "вылет",
+]
+de = ["bordkarte", "ihr flug", "flugbestätigung", "online-check-in", "abflug", "flugänderung"]
+fr = ["carte d'embarquement", "votre vol", "confirmation de vol", "enregistrement en ligne", "porte d'embarquement"]
+es = ["tarjeta de embarque", "tu vuelo", "confirmación de vuelo", "facturación online", "puerta de embarque"]
+
+[lodging]
+en = [
+  "hotel reservation", "hotel booking", "hotel confirmation", "your stay",
+  "your upcoming stay", "check-in date", "check-out date", "check-in time", "check-out time",
+  "room type", "your booking at", "accommodation", "number of nights",
+]
+ru = [
+  "бронирование отеля", "бронь отеля", "ваше проживание", "дата заезда", "дата выезда",
+  "время заезда", "время выезда", "тип номера", "гостиница", "отель", "проживание",
+  "количество ночей", "апартаменты",
+  "заезд", "выезд",
+]
+de = ["hotelbuchung", "ihr aufenthalt", "anreise", "abreise", "zimmerkategorie", "unterkunft"]
+fr = ["réservation d'hôtel", "votre séjour", "date d'arrivée", "type de chambre", "hébergement"]
+es = ["reserva de hotel", "tu estancia", "fecha de entrada", "fecha de salida", "tipo de habitación", "alojamiento"]
+
+[rail]
+en = [
+  "train ticket", "train tickets", "rail ticket", "your train", "train booking",
+  "train journey", "rail journey", "departure station", "arrival station", "railcard",
+  "carriage", "seat reservation",
+]
+ru = [
+  "билет на поезд", "железнодорожный билет", "жд билет", "ж/д билет", "ваш поезд",
+  "номер поезда", "вагон", "номер вагона", "отправление поезда", "станция отправления",
+  "электронная регистрация на поезд", "посадка в поезд", "купе", "плацкарт",
+]
+de = ["zugticket", "fahrkarte", "ihre fahrkarte", "bahnticket", "zugbindung", "sitzplatzreservierung"]
+fr = ["billet de train", "votre train", "réservation de train", "gare de départ"]
+es = ["billete de tren", "tu tren", "reserva de tren", "estación de salida", "vagón"]
+
+[bus]
+en = [
+  "bus ticket", "bus tickets", "coach ticket", "your bus", "bus booking", "coach booking",
+  "bus departure", "bus station", "boarding point", "bus journey", "coach journey",
+]
+ru = [
+  "билет на автобус", "автобусный билет", "ваш автобус", "автовокзал", "рейс автобуса",
+  "отправление автобуса", "посадка в автобус", "междугородний автобус",
+]
+de = ["busticket", "fernbus", "ihr bus", "busbuchung", "busbahnhof"]
+fr = ["billet de bus", "votre bus", "réservation de bus", "gare routière"]
+es = ["billete de autobús", "boleto de autobús", "tu autobús", "reserva de autobús", "estación de autobuses"]
+
+[car_rental]
+en = [
+  "car rental", "rental car", "car hire", "your rental", "rental agreement",
+  "pick-up location", "drop-off location", "vehicle pick-up", "rental confirmation",
+  "car reservation", "return the car", "rental period",
+]
+ru = [
+  "аренда автомобиля", "аренда авто", "прокат автомобиля", "прокат авто",
+  "место получения автомобиля", "получение автомобиля", "возврат автомобиля",
+  "бронирование автомобиля", "каршеринг", "поездка на каршеринге",
+]
+de = ["mietwagen", "autovermietung", "ihr mietwagen", "mietvertrag", "abholung des fahrzeugs", "fahrzeugrückgabe"]
+fr = ["location de voiture", "voiture de location", "votre location", "contrat de location", "retour du véhicule"]
+es = ["alquiler de coche", "alquiler de coches", "coche de alquiler", "renta de auto", "contrato de alquiler", "devolución del vehículo"]
+
+[ride]
+en = [
+  "your ride", "your trip with", "ride receipt", "trip receipt", "thanks for riding",
+  "your driver", "driver is on the way", "your driver has arrived", "rate your ride",
+  "rate your driver", "taxi ride", "taxi receipt", "ride summary",
+]
+ru = [
+  "ваша поездка", "поездка завершена", "чек за поездку", "отчёт о поездке", "водитель в пути",
+  "водитель приехал", "оцените поездку", "заказ такси", "такси", "спасибо за поездку",
+  "стоимость поездки",
+]
+de = ["deine fahrt", "ihre fahrt", "fahrtbeleg", "dein fahrer", "taxifahrt", "bewerte deine fahrt"]
+fr = ["votre course", "reçu de course", "votre chauffeur", "course en taxi"]
+es = ["tu viaje con", "recibo del viaje", "tu conductor", "viaje en taxi", "califica tu viaje"]
+
+[event_ticket]
+en = [
+  "your tickets", "your ticket for", "event ticket", "e-ticket for", "tickets for",
+  "admission ticket", "concert tickets", "doors open", "show your ticket", "entry ticket",
+  "ticket order", "venue",
+]
+ru = [
+  "ваши билеты", "билет на концерт", "билеты на концерт", "билет на мероприятие",
+  "электронный билет на мероприятие", "билет в театр", "билеты в кино", "начало мероприятия",
+  "вход по билету", "покажите билет на входе", "место проведения",
+]
+de = ["deine tickets", "ihre tickets", "eintrittskarte", "konzertkarten", "einlass"]
+fr = ["vos billets", "billet pour", "ouverture des portes", "billet d'entrée"]
+es = ["tus entradas", "entradas para", "entrada para", "apertura de puertas"]
+
+[table_reservation]
+en = [
+  "table reservation", "your table", "table for", "restaurant reservation",
+  "dinner reservation", "your table is booked", "party of", "lunch reservation",
+  "activity booking", "tour booking",
+]
+ru = [
+  "бронирование столика", "забронировать столик", "столик забронирован", "ваш столик",
+  "бронь столика", "столик на", "бронирование ресторана", "резерв столика",
+]
+de = ["tischreservierung", "ihr tisch", "tisch für", "restaurantreservierung"]
+fr = ["réservation de table", "votre table", "table pour", "réservation au restaurant"]
+es = ["reserva de mesa", "tu mesa", "mesa para", "reserva en el restaurante"]
+
+[invitation]
+en = [
+  "you're invited", "you are invited", "invitation", "please rsvp", "rsvp",
+  "accept invitation", "join us for", "save the date", "updated invitation",
+  "event invitation", "meeting invitation", "has invited you", "invited you to",
+]
+ru = [
+  "приглашение", "вы приглашены", "приглашаем вас", "приглашает вас", "пригласил вас",
+  "пригласила вас", "подтвердите участие", "примите приглашение", "сохраните дату",
+  "приглашение на встречу", "приглашение на мероприятие",
+]
+de = ["einladung", "sie sind eingeladen", "du bist eingeladen", "hat sie eingeladen", "zusage"]
+fr = ["vous êtes invité", "vous invite", "invitation à"]
+es = ["invitación", "estás invitado", "te invita", "confirma tu asistencia"]
+
+[statement]
+en = [
+  "your statement", "statement is ready", "statement is available", "monthly statement",
+  "account statement", "card statement", "e-statement", "statement period",
+  "statement balance", "annual statement", "view your statement", "new statement",
+]
+ru = [
+  "выписка", "выписка по счёту", "выписка по карте", "ежемесячная выписка", "выписка готова",
+  "отчёт по карте", "справка о движении средств", "ваша выписка", "банковская выписка",
+]
+de = ["kontoauszug", "ihr kontoauszug", "kreditkartenabrechnung", "monatsabrechnung", "neuer kontoauszug"]
+fr = ["relevé de compte", "votre relevé", "relevé mensuel", "relevé bancaire", "relevé de carte"]
+es = ["extracto", "tu extracto", "extracto mensual", "extracto de cuenta", "estado de cuenta"]
+
+[transaction]
+en = [
+  "transaction alert", "payment sent", "money sent", "money received", "transfer completed",
+  "transfer received", "card was charged", "your card was used", "purchase alert",
+  "debit alert", "credit alert", "withdrawal", "deposit received", "new transaction",
+  "card transaction", "transaction notification", "you received a payment",
+  "you sent a payment", "you spent", "card payment", "purchase with your card",
+  "made with your card", "recognise this payment", "recognize this payment",
+  "recognise this transaction",
+]
+ru = [
+  "списание", "списание средств", "зачисление средств", "поступление средств",
+  "перевод выполнен", "перевод отправлен", "вам перевели", "вы перевели", "покупка по карте",
+  "оплата по карте", "операция по карте", "снятие наличных", "пополнение счёта",
+  "уведомление об операции", "оплата картой", "покупка на сумму", "списание по карте",
+  "не совершали эту операцию", "покупка на",
+]
+de = ["überweisung ausgeführt", "zahlungseingang", "geld erhalten", "kartenzahlung", "abbuchung", "gutschrift"]
+fr = ["virement effectué", "virement reçu", "paiement par carte", "prélèvement", "retrait"]
+es = ["transferencia realizada", "transferencia recibida", "compra con tarjeta", "cargo en tu tarjeta", "retiro de efectivo"]
+
+[bill]
+en = [
+  "your bill", "bill is ready", "new bill", "payment due", "amount due", "due date",
+  "payment reminder", "invoice due", "overdue", "past due", "pay your bill", "autopay",
+  "direct debit", "utility bill", "phone bill", "upcoming payment", "balance due",
+]
+ru = [
+  "счёт на оплату", "оплатите счёт", "срок оплаты", "напоминание об оплате", "задолженность",
+  "просроченный платёж", "квитанция на оплату", "коммунальные услуги", "ежемесячный платёж",
+  "автоплатёж",
+]
+de = ["ihre rechnung", "neue rechnung", "zahlungserinnerung", "fälligkeitsdatum", "fällig am", "lastschrift", "mahnung"]
+fr = ["votre facture", "nouvelle facture", "date d'échéance", "rappel de paiement", "facture disponible", "prélèvement automatique"]
+es = ["tu factura", "nueva factura", "fecha de vencimiento", "recordatorio de pago", "factura disponible", "domiciliación"]
+
+[investment]
+en = [
+  "your portfolio", "portfolio", "brokerage account", "trade confirmation", "trade executed",
+  "order executed", "dividend", "dividend payment", "pension statement", "retirement account",
+  "investment account", "market order", "limit order", "cryptocurrency",
+]
+ru = [
+  "портфель", "ваш портфель", "брокерский счёт", "сделка исполнена", "заявка исполнена",
+  "дивиденды", "выплата дивидендов", "купонный доход", "иис",
+  "индивидуальный инвестиционный счёт", "пенсионный счёт", "облигации", "инвестиции",
+]
+de = ["depot", "ihr depot", "dividende", "orderausführung", "wertpapierabrechnung", "altersvorsorge"]
+fr = ["portefeuille", "votre portefeuille", "dividende", "ordre exécuté", "compte-titres", "épargne retraite"]
+es = ["cartera", "tu cartera", "dividendo", "orden ejecutada", "cuenta de valores", "plan de pensiones"]
+
+[tax]
+en = [
+  "tax document", "tax documents", "tax form", "tax return", "tax statement", "tax receipt",
+  "tax year", "your tax", "tax refund", "tax certificate", "withholding",
+]
+ru = [
+  "налоговый вычет", "налоговая декларация", "декларация 3-ндфл", "3-ндфл", "ндфл",
+  "справка 2-ндфл", "налоговое уведомление", "уплата налога", "налоговый документ",
+  "справка для налоговой",
+]
+de = ["steuerbescheinigung", "steuererklärung", "steuerunterlagen", "steuerjahr", "lohnsteuerbescheinigung"]
+fr = ["avis d'imposition", "déclaration de revenus", "attestation fiscale", "document fiscal"]
+es = ["declaración de la renta", "certificado fiscal", "documento fiscal", "retenciones"]
+
+[government]
+en = [
+  "public service", "council tax", "passport application", "visa application",
+  "driving licence", "driver's license", "social security", "jury duty", "polling card",
+  "residence permit", "official notice", "benefit payment", "vehicle registration",
+]
+ru = [
+  "госуслуги", "портал госуслуг", "государственные услуги", "мфц", "налоговая служба",
+  "пенсионный фонд", "социальный фонд", "загранпаспорт", "водительское удостоверение",
+  "штраф гибдд", "штрафы гибдд", "электронное заявление", "госпошлина",
+]
+de = ["behörde", "bürgeramt", "finanzamt", "personalausweis", "reisepass", "aufenthaltstitel"]
+fr = ["service public", "préfecture", "carte d'identité", "passeport", "titre de séjour"]
+es = ["administración pública", "sede electrónica", "seguridad social", "pasaporte", "permiso de residencia"]
+
+[appointment]
+en = [
+  "your appointment", "appointment confirmation", "appointment reminder",
+  "appointment scheduled", "upcoming appointment", "your test results",
+  "results are available", "lab results", "prescription", "prescription is ready",
+  "dental appointment", "reschedule your appointment", "patient portal",
+]
+ru = [
+  "запись к врачу", "вы записаны", "ваша запись", "напоминание о записи", "приём врача",
+  "запись на приём", "результаты анализов", "результаты готовы", "электронный рецепт",
+  "медицинский центр", "отменить запись", "перенести запись",
+]
+de = ["ihr termin", "terminbestätigung", "terminerinnerung", "befund", "laborergebnisse", "e-rezept", "arzttermin"]
+fr = ["votre rendez-vous", "confirmation de rendez-vous", "rappel de rendez-vous", "résultats d'analyses", "ordonnance"]
+es = ["tu cita", "confirmación de cita", "recordatorio de cita", "resultados de laboratorio", "receta médica"]
+
+[education]
+en = [
+  "your course", "enrolled in", "enrollment confirmation", "enrolment", "class schedule",
+  "assignment due", "new assignment", "grades posted", "your grades", "semester", "tuition",
+  "student portal", "certificate of completion", "course completion", "admission decision",
+]
+ru = [
+  "ваш курс", "запись на курс", "вы записаны на курс", "расписание занятий",
+  "домашнее задание", "новое задание", "успеваемость", "семестр", "зачисление на курс",
+  "приказ о зачислении", "электронный дневник", "сертификат об окончании", "обучение",
+]
+de = ["ihr kurs", "kursanmeldung", "stundenplan", "hausaufgabe", "semester", "noten"]
+fr = ["votre cours", "inscription au cours", "emploi du temps", "semestre"]
+es = ["tu curso", "inscripción al curso", "horario de clases", "semestre", "calificaciones"]
+
+[job_application]
+en = [
+  "your application", "application received", "thank you for applying", "thanks for applying",
+  "we received your application", "interview invitation", "schedule an interview",
+  "interview with", "job offer", "offer letter", "application status",
+  "next steps in the hiring process", "we regret to inform you", "your candidacy",
+]
+ru = [
+  "ваш отклик", "отклик на вакансию", "ваше резюме", "приглашение на собеседование",
+  "собеседование", "спасибо за отклик", "оффер", "предложение о работе",
+  "рассмотрели ваше резюме", "резюме просмотрено", "статус отклика",
+]
+de = ["ihre bewerbung", "bewerbungseingang", "vorstellungsgespräch", "jobangebot", "vielen dank für ihre bewerbung"]
+fr = ["votre candidature", "candidature reçue", "entretien d'embauche", "proposition d'embauche"]
+es = ["tu candidatura", "candidatura recibida", "entrevista de trabajo", "oferta de empleo", "gracias por postularte"]
+
+[job_alert]
+en = [
+  "job alert", "new jobs", "jobs for you", "recommended jobs", "jobs matching",
+  "new job openings", "job recommendations", "is hiring", "positions you may like",
+  "similar jobs", "career opportunity",
+]
+ru = [
+  "новые вакансии", "вакансии для вас", "подходящие вакансии", "рекомендуемые вакансии",
+  "подборка вакансий", "ищет сотрудника", "вакансия", "вас могут заинтересовать вакансии",
+  "предложение от рекрутера",
+]
+de = ["neue jobs", "jobs für dich", "stellenangebote", "passende jobs", "jobempfehlungen"]
+fr = ["nouvelles offres d'emploi", "offres pour vous", "alerte emploi", "emplois recommandés"]
+es = ["nuevas ofertas de empleo", "empleos para ti", "alerta de empleo", "empleos recomendados"]
+
+[social_activity]
+en = [
+  "mentioned you", "tagged you", "commented on your", "replied to your", "liked your",
+  "new follower", "started following you", "sent you a message", "friend request",
+  "wants to connect", "accepted your invitation", "reacted to your", "shared your post",
+  "you have new notifications", "endorsed you",
+]
+ru = [
+  "упомянул вас", "упомянула вас", "отметил вас", "отметила вас", "прокомментировал",
+  "прокомментировала", "ответил на ваш", "ответила на ваш", "понравилась ваша",
+  "понравился ваш", "новый подписчик", "подписался на вас", "подписалась на вас",
+  "новое сообщение от", "заявка в друзья", "хочет добавить вас в друзья",
+  "у вас новые уведомления",
+]
+de = ["hat dich erwähnt", "hat dich markiert", "hat deinen beitrag kommentiert", "gefällt dein", "neuer follower", "folgt dir jetzt", "freundschaftsanfrage"]
+fr = ["vous a mentionné", "vous a identifié", "a commenté votre", "aime votre", "nouvel abonné", "demande d'ami"]
+es = ["te mencionó", "te etiquetó", "comentó tu", "le gusta tu", "nuevo seguidor", "solicitud de amistad"]
+
+[digest]
+en = [
+  "weekly digest", "daily digest", "your weekly summary", "your daily summary",
+  "weekly recap", "monthly recap", "this week on", "here's what you missed", "what you missed",
+  "highlights from", "your weekly update", "activity summary", "digest",
+]
+ru = [
+  "дайджест", "еженедельный дайджест", "итоги недели", "итоги месяца", "что вы пропустили",
+  "главное за неделю", "сводка за неделю", "ваша сводка", "еженедельная сводка",
+  "обзор активности", "самое интересное за неделю",
+]
+de = ["wöchentliche zusammenfassung", "tägliche zusammenfassung", "was du verpasst hast", "deine woche", "wochenrückblick"]
+fr = ["résumé hebdomadaire", "résumé quotidien", "ce que vous avez manqué", "votre semaine", "récapitulatif"]
+es = ["resumen semanal", "resumen diario", "lo que te perdiste", "tu semana en", "resumen de actividad"]
+
+[forum]
+en = [
+  "new reply", "replied to the thread", "new post in", "new topic", "opened an issue",
+  "commented on issue", "pull request", "merge request", "issue closed", "new answer",
+  "answered your question", "subscribed thread", "you are watching", "reply to topic",
+  "new message in the thread",
+]
+ru = [
+  "новый ответ", "ответ в теме", "новая тема", "новое сообщение в теме",
+  "новый комментарий к задаче", "открыта задача", "запрос на слияние", "задача закрыта",
+  "ответ на ваш вопрос", "вы подписаны на тему", "в обсуждении",
+]
+de = ["neue antwort", "neues thema", "neuer beitrag", "antwort auf deine frage", "neuer kommentar"]
+fr = ["nouvelle réponse", "nouveau sujet", "nouveau message dans", "réponse à votre question"]
+es = ["nueva respuesta", "nuevo tema", "nuevo mensaje en el hilo", "respuesta a tu pregunta"]
+
+[sale]
+en = [
+  "sale", "% off", "flash sale", "limited time offer", "exclusive offer", "special offer",
+  "save up to", "deal of the day", "black friday", "cyber monday", "clearance",
+  "end of season sale", "free shipping", "shop now", "don't miss out", "last chance",
+  "today only",
+]
+ru = [
+  "распродажа", "скидка", "скидки", "скидки до", "только сегодня", "специальное предложение",
+  "акция", "выгодное предложение", "успейте купить", "последний шанс", "чёрная пятница",
+  "бесплатная доставка", "промокод", "кешбэк", "кэшбэк", "спецпредложение",
+]
+de = ["rabatt", "angebot", "sonderangebot", "nur heute", "jetzt sparen", "gutschein", "letzte chance"]
+fr = ["soldes", "promotion", "offre spéciale", "réduction", "dernière chance", "code promo"]
+es = ["rebajas", "oferta", "ofertas", "descuento", "oferta especial", "solo hoy", "última oportunidad", "envío gratis"]
+
+[newsletter]
+en = [
+  "newsletter", "our newsletter", "in this issue", "this week's newsletter", "latest news",
+  "news from", "product updates", "what's new", "monthly newsletter", "weekly newsletter",
+  "editor's picks", "issue #", "view this email in your browser", "view in browser",
+  "the latest from",
+]
+ru = [
+  "рассылка", "наша рассылка", "в этом выпуске", "новости компании", "что нового",
+  "выпуск №", "ежемесячная рассылка", "еженедельная рассылка", "читайте в номере",
+  "открыть в браузере", "посмотреть в браузере", "свежие новости", "обновления продукта",
+]
+de = ["in dieser ausgabe", "neuigkeiten", "was gibt es neues", "im browser ansehen", "online ansehen"]
+fr = ["lettre d'information", "dans ce numéro", "actualités", "quoi de neuf", "voir la version en ligne"]
+es = ["boletín", "en este número", "novedades", "ver en el navegador", "ver versión web"]
+
+[survey]
+en = [
+  "survey", "take our survey", "short survey", "share your feedback",
+  "we'd love your feedback", "how did we do", "rate your experience", "rate your purchase",
+  "leave a review", "write a review", "review your purchase", "how was your",
+  "tell us what you think", "customer satisfaction", "would you recommend",
+  "rate your recent purchase", "tell us about your experience",
+]
+ru = [
+  "опрос", "пройдите опрос", "пройти опрос", "оцените качество", "оставьте отзыв",
+  "напишите отзыв", "поделитесь мнением", "ваше мнение важно", "оцените покупку",
+  "оцените заказ", "анкета", "удовлетворённость",
+]
+de = ["umfrage", "ihre meinung", "feedback geben", "bewerten sie", "bewertung abgeben", "wie war"]
+fr = ["enquête", "sondage", "votre avis", "donnez votre avis", "laissez un avis", "évaluez"]
+es = ["encuesta", "tu opinión", "danos tu opinión", "deja una reseña", "valora tu", "califica tu experiencia"]
+
+[support]
+en = [
+  "support ticket", "ticket created", "your request has been received",
+  "we received your request", "your support request", "support request",
+  "ticket has been updated", "ticket closed", "ticket resolved", "help desk",
+  "customer support", "our support team", "request #", "a support agent", "has been resolved",
+  "reply above this line",
+]
+ru = [
+  "ваше обращение", "обращение №", "номер обращения", "заявка №", "ваша заявка",
+  "служба поддержки", "техническая поддержка", "запрос в поддержку",
+  "ответ службы поддержки", "обращение закрыто", "обращение зарегистрировано",
+  "заявка зарегистрирована", "ответьте выше этой строки",
+]
+de = ["support-ticket", "ihre anfrage", "anfrage erhalten", "kundenservice", "ticket geschlossen", "supportanfrage"]
+fr = ["ticket de support", "votre demande", "demande reçue", "service client", "ticket fermé"]
+es = ["ticket de soporte", "tu solicitud", "solicitud recibida", "atención al cliente", "ticket cerrado"]
+
+[bounce]
+en = [
+  "delivery status notification", "undeliverable", "mail delivery failed",
+  "delivery has failed", "message not delivered", "could not be delivered to",
+  "returned mail", "address not found", "mailbox unavailable", "user unknown",
+  "recipient address rejected", "mail delivery subsystem", "message blocked",
+  "delivery failure", "your message wasn't delivered", "permanent failure",
+]
+ru = [
+  "сообщение не доставлено", "письмо не доставлено", "не удалось доставить письмо",
+  "недоставленное сообщение", "адрес не найден", "ошибка доставки почты",
+  "почтовый ящик недоступен", "отчёт о доставке", "уведомление о недоставке",
+  "возврат письма",
+]
+de = ["unzustellbar", "nachricht konnte nicht zugestellt werden", "adresse nicht gefunden", "postfach nicht verfügbar"]
+fr = ["non distribuable", "échec de remise", "message non remis", "adresse introuvable"]
+es = ["no se puede entregar", "mensaje no entregado", "error de entrega del correo", "dirección no encontrada"]
+
+[auto_reply]
+en = [
+  "out of office", "out of the office", "automatic reply", "auto-reply", "autoreply",
+  "auto reply", "i am currently out", "i'm currently out", "on vacation", "on holiday",
+  "on leave", "i will be back", "i'll be back", "limited access to email",
+  "away from the office", "i will respond when i return", "currently away",
+]
+ru = [
+  "автоответ", "автоматический ответ", "я в отпуске", "нахожусь в отпуске", "в отпуске до",
+  "вне офиса", "отсутствую", "буду отсутствовать", "я вернусь",
+  "ограниченный доступ к почте", "отвечу после возвращения", "в командировке",
+]
+de = ["abwesenheitsnotiz", "automatische antwort", "nicht im büro", "im urlaub", "außer haus"]
+fr = ["absent du bureau", "réponse automatique", "en congés", "je suis absent", "je serai de retour"]
+es = ["fuera de la oficina", "respuesta automática", "de vacaciones", "estaré fuera", "volveré el"]

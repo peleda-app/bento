@@ -1,0 +1,578 @@
+# Concepts read by the value extractors (codes, references, amounts, dates).
+#
+# Each phrase is folded (NFC, then NFKC and lowercase per character). Spaced-script phrases match
+# whole words; phrases with CJK, kana, Hangul or Thai characters match as substrings; a leading "-"
+# also matches at the end of a longer word. Write "ё", "ß" and the ASCII apostrophe: the compiler
+# adds the "е", "ss" and typographic apostrophe spellings itself.
+#
+# Within this group a hit inside a strictly longer hit of another concept is dropped, so a phrase
+# that contains a phrase of another concept hides it ("promo code" hides "code"). The tests allow
+# that only for the pairs they list with a reason; everywhere else the longer phrase is repeated in
+# the concept it would hide. `reference` repeats every phrase of order_ref, invoice_ref,
+# booking_ref, ticket_ref and tracking, so reading `reference` alone finds every reference prefix.
+#
+# Ported from Holtmail crates/insight-code/data/code-keywords.toml and
+# crates/insight-parcel/data/carriers.toml, extended.
+#
+# CC0 1.0: dedicated to the public domain.
+
+[otp_keyword]
+en = [
+  "code", "codes", "verification code", "security code", "login code", "sign-in code",
+  "access code", "confirmation code", "one-time", "one time", "otp", "passcode", "pin", "verify",
+  "verification", "2fa", "two-factor", "authentication", "authenticate", "one-time code",
+  "one-time password", "authentication code", "two-step verification", "reset code",
+  "password reset code",
+]
+ru = [
+  "код", "кода", "коде", "кодом", "пароль", "одноразовый", "подтверждения", "подтвердите",
+  "проверочный", "верификации", "авторизации", "входа", "код подтверждения", "одноразовый код",
+  "одноразовый пароль", "проверочный код", "код доступа", "код безопасности",
+  "для подтверждения операции", "для подтверждения платежа", "для подтверждения оплаты",
+  "для подтверждения перевода", "для подтверждения покупки",
+]
+de = [
+  "code", "bestätigungscode", "sicherheitscode", "verifizierungscode", "einmalcode",
+  "anmeldecode", "einmalpasswort", "tan", "pin", "bestätigen", "verifizierung",
+]
+fr = [
+  "code", "code de vérification", "code de sécurité", "code de confirmation", "vérification",
+  "usage unique", "authentification",
+]
+es = [
+  "código", "codigo", "código de verificación", "código de seguridad", "verificación",
+  "un solo uso", "clave", "clave de acceso", "autenticación",
+]
+pt = [
+  "código", "codigo", "código de verificação", "código de segurança", "verificação", "senha",
+  "autenticação", "uso único",
+]
+it = [
+  "codice", "codice di verifica", "codice di sicurezza", "verifica", "monouso",
+  "autenticazione",
+]
+pl = [
+  "kod", "kodu", "kod weryfikacyjny", "weryfikacyjny", "jednorazowy", "jednorazowe",
+  "kod bezpieczeństwa", "weryfikacji",
+]
+tr = [
+  "kod", "kodu", "kodunuz", "doğrulama", "doğrulama kodu", "güvenlik kodu", "tek kullanımlık",
+  "şifre", "şifreniz",
+]
+zh = ["验证码", "驗證碼", "校验码", "动态码", "确认码", "安全码", "登录码", "动态密码"]
+ja = [
+  "認証コード", "確認コード", "ワンタイムパスワード", "セキュリティコード", "認証番号",
+  "コード",
+]
+ko = ["인증번호", "인증 코드", "인증코드", "확인 코드", "확인코드", "보안 코드", "일회용 비밀번호", "코드"]
+
+[backup_code]
+en = [
+  "backup codes", "backup code list", "recovery codes", "door code", "entry code", "intercom code",
+  "alarm code",
+]
+ru = [
+  "резервные коды", "резервных кодов", "резервными кодами", "коды восстановления",
+  "кодов восстановления", "код от домофона", "код домофона", "код от двери", "код подъезда",
+  "код от подъезда", "код от калитки",
+]
+de = ["sicherungscodes", "backup-codes", "wiederherstellungscodes"]
+fr = ["codes de secours", "codes de récupération"]
+es = ["códigos de respaldo", "códigos de recuperación"]
+pt = ["códigos de backup", "códigos de recuperação"]
+it = ["codici di backup", "codici di recupero"]
+pl = ["kody zapasowe"]
+tr = ["yedek kodlar"]
+zh = ["备用码", "备用验证码"]
+ja = ["バックアップコード"]
+ko = ["백업 코드"]
+
+[promo]
+en = [
+  "promo", "promo code", "promocode", "promotional", "promotional code", "coupon", "coupon code",
+  "discount", "discount code", "voucher", "voucher code", "gift card", "giftcard", "referral",
+  "referral code",
+]
+ru = [
+  "промокод", "промокода", "промокодом", "промокоду", "промокоды", "промо-код", "купон", "скидка",
+  "скидку", "скидки", "скидочный код", "подарочная", "подарочный сертификат", "реферальный",
+  "реферальный код",
+]
+de = ["gutschein", "gutscheincode", "rabatt", "rabattcode", "aktionscode", "geschenkkarte"]
+fr = ["code promo", "promo", "coupon", "réduction", "bon de réduction", "carte cadeau", "parrainage"]
+es = ["cupón", "descuento", "código promocional", "promocional", "tarjeta regalo", "referido"]
+pt = ["cupom", "cupão", "desconto", "código promocional", "promocional", "vale-presente", "indicação"]
+it = ["sconto", "codice sconto", "promozionale", "codice promozionale", "buono regalo", "carta regalo"]
+pl = ["rabat", "rabatowy", "kod rabatowy", "kupon", "promocja", "promocyjny", "karta podarunkowa"]
+tr = ["indirim", "kupon", "promosyon", "promosyon kodu", "hediye kartı"]
+zh = ["优惠码", "優惠碼", "优惠券", "折扣", "兑换码", "礼品卡", "促销", "推荐码"]
+ja = ["クーポン", "割引", "プロモーションコード", "ギフトカード", "紹介コード"]
+ko = ["쿠폰", "할인", "프로모션", "기프트카드", "추천인"]
+
+[reference]
+any = ["#", "№", "nº", "n°", "no.", "nr.", "nr"]
+en = [
+  "order", "invoice", "ticket", "tracking", "ref", "reference", "booking", "reservation",
+  "customer", "member", "case", "transaction", "receipt", "item", "sku", "isbn", "barcode",
+  "ean", "upc", "serial", "model", "flight", "seat", "gate", "room", "pnr", "id", "ending",
+  "build", "version", "release", "account number", "account no",
+  "order number", "order no", "order #", "order id", "order ref", "order reference", "order nr",
+  "invoice number", "invoice no", "invoice #", "invoice id", "invoice ref", "invoice reference",
+  "booking reference", "booking ref", "booking code", "booking number", "booking id",
+  "reservation number", "reservation code", "reservation id", "reservation reference",
+  "confirmation number", "record locator",
+  "e-ticket number", "eticket number", "ticket number", "ticket no", "e-ticket no", "ticket #",
+  "tracking number", "tracking no", "tracking id", "tracking code", "track your package",
+  "track your parcel", "track your shipment", "track package", "track parcel", "waybill",
+  "air waybill", "consignment number", "parcel number", "shipment number",
+]
+ru = [
+  "заказ", "заказа", "заказу", "счёт", "счета", "квитанция", "билет", "билета", "бронирование",
+  "бронь", "трек", "договор", "договора", "накладная", "рейс", "номер счёта", "лицевой счёт",
+  "обращение", "обращения", "заявка", "заявки",
+  "номер заказа", "заказ №", "заказа №", "заказу №", "заказ номер", "заказ #",
+  "номер вашего заказа", "№ заказа",
+  "счёт №", "счёт-фактура №", "номер счёта-фактуры",
+  "код бронирования", "номер бронирования", "номер брони", "код брони", "бронь №",
+  "бронирование №",
+  "номер билета", "номер электронного билета", "билет №", "электронный билет №",
+  "номер маршрутной квитанции",
+  "трек-номер", "трек номер", "трек-код", "номер отправления", "номер посылки",
+  "номер отслеживания", "отслеживание", "отследить", "почтовый идентификатор",
+]
+de = [
+  "bestellung", "bestellnummer", "rechnung", "rechnungsnummer", "ticket", "sendung",
+  "sendungsnummer", "kundennummer", "auftrag", "buchung", "buchungsnummer", "vorgang",
+  "bestellung nr", "bestell-nr", "auftragsnummer", "bestellung #",
+  "rechnung nr", "rechnungs-nr", "rechnung #",
+  "buchungscode", "buchungsreferenz", "reservierungsnummer", "bestätigungsnummer",
+  "ticketnummer", "e-ticket-nummer", "fahrscheinnummer",
+  "sendungsverfolgung", "paketnummer", "trackingnummer", "sendung verfolgen",
+]
+fr = [
+  "commande", "facture", "billet", "réservation", "suivi", "colis", "référence", "dossier",
+  "client",
+  "numéro de commande", "commande n°", "commande no", "n° de commande", "commande #",
+  "numéro de facture", "facture n°", "facture no", "n° de facture",
+  "référence de réservation", "numéro de réservation", "code de réservation",
+  "numéro de dossier", "référence du dossier",
+  "numéro de billet", "numéro du billet", "numéro de e-billet",
+  "numéro de suivi", "suivi de colis", "suivre mon colis", "numéro de colis",
+]
+es = [
+  "pedido", "factura", "billete", "boleto", "reserva", "seguimiento", "referencia", "envío",
+  "cliente",
+  "número de pedido", "pedido n.º", "pedido nº", "n.º de pedido", "nº de pedido", "pedido #",
+  "número de factura", "factura n.º", "factura nº", "nº de factura",
+  "código de reserva", "número de reserva", "localizador", "referencia de la reserva",
+  "localizador de reserva",
+  "número de billete", "número de boleto", "número del billete",
+  "número de seguimiento", "número de rastreo", "rastreo", "número de envío", "rastrear envío",
+]
+pt = [
+  "pedido", "fatura", "encomenda", "bilhete", "reserva", "rastreamento", "referência", "cliente",
+  "número do pedido", "pedido nº", "nº do pedido", "número da encomenda", "pedido #",
+  "número da fatura", "fatura nº", "nº da fatura",
+  "código da reserva", "número da reserva", "localizador", "código de reserva",
+  "número do bilhete", "número da passagem",
+  "código de rastreio", "código de rastreamento", "número de rastreamento", "rastreio", "rastrear",
+]
+it = [
+  "ordine", "fattura", "biglietto", "prenotazione", "spedizione", "riferimento", "cliente",
+  "numero d'ordine", "numero ordine", "ordine n.", "ordine #", "numero dell'ordine",
+  "numero fattura", "fattura n.", "numero della fattura", "fattura nr",
+  "codice di prenotazione", "numero di prenotazione", "codice prenotazione",
+  "numero prenotazione",
+  "numero del biglietto", "numero biglietto",
+  "codice di tracciamento", "numero di tracciamento", "tracciamento", "numero di spedizione",
+]
+nl = ["bestelnummer", "ordernummer", "factuurnummer", "track & trace", "zendingnummer"]
+pl = [
+  "zamówienie", "zamówienia", "faktura", "faktury", "bilet", "rezerwacja", "przesyłka",
+  "przesyłki", "klienta",
+  "numer zamówienia", "zamówienie nr", "nr zamówienia",
+  "numer faktury", "faktura nr", "nr faktury",
+  "numer przesyłki", "numer śledzenia", "śledzenie przesyłki",
+]
+tr = [
+  "sipariş", "siparişiniz", "fatura", "bilet", "rezervasyon", "takip", "kargo", "müşteri",
+  "sipariş numarası", "sipariş no", "sipariş numaranız",
+  "fatura no", "fatura numarası",
+  "takip numarası", "kargo takip", "gönderi numarası",
+]
+zh = [
+  "订单", "訂單", "单号", "发票", "發票", "运单", "快递", "票号",
+  "订单号", "訂單號", "订单编号", "订单号码",
+  "发票号码", "發票號碼", "发票号",
+  "运单号", "快递单号", "物流单号", "追踪号", "跟踪号",
+]
+ja = [
+  "注文", "請求書", "予約", "追跡", "お問い合わせ番号", "伝票",
+  "注文番号", "ご注文番号", "請求書番号", "追跡番号", "伝票番号",
+]
+ko = ["주문", "송장", "예약", "운송장", "영수증", "주문번호", "주문 번호", "송장번호", "배송조회"]
+
+[month]
+en = [
+  "january", "february", "march", "april", "may", "june", "july", "august", "september",
+  "october", "november", "december", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep",
+  "sept", "oct", "nov", "dec",
+]
+ru = [
+  "январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь",
+  "ноябрь", "декабрь", "января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа",
+  "сентября", "октября", "ноября", "декабря", "янв", "фев", "мар", "апр", "авг", "сен", "окт",
+  "ноя", "дек",
+]
+de = [
+  "januar", "februar", "märz", "april", "mai", "juni", "juli", "august", "september", "oktober",
+  "november", "dezember", "jän", "mär", "okt", "dez",
+]
+fr = [
+  "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre",
+  "octobre", "novembre", "décembre",
+]
+es = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+  "setiembre", "octubre", "noviembre", "diciembre",
+]
+pt = [
+  "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro",
+  "outubro", "novembro", "dezembro",
+]
+it = [
+  "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre",
+  "ottobre", "novembre", "dicembre",
+]
+pl = [
+  "styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", "sierpień", "wrzesień",
+  "październik", "listopad", "grudzień", "stycznia", "lutego", "marca", "kwietnia", "maja",
+  "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia",
+]
+tr = ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"]
+zh = ["年", "月"]
+ja = ["年", "月"]
+ko = ["년", "월"]
+
+[weekday]
+en = [
+  "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tue", "tues",
+  "wed", "thu", "thur", "thurs", "fri", "sat", "sun",
+]
+ru = [
+  "понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье", "среду",
+  "пятницу", "субботу", "понедельника", "вторника", "среды", "четверга", "пятницы", "субботы",
+  "воскресенья", "пн", "вт", "ср", "чт", "пт", "сб", "вс",
+]
+de = ["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonnabend", "sonntag"]
+fr = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+es = ["lunes", "martes", "miércoles", "miercoles", "jueves", "viernes", "sábado", "sabado", "domingo"]
+pt = [
+  "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado",
+  "domingo",
+]
+it = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]
+nl = ["maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag", "zondag"]
+pl = ["poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota", "niedziela"]
+tr = ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi", "pazar"]
+zh = [
+  "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日", "星期天", "周一", "周二",
+  "周三", "周四", "周五", "周六", "周日",
+]
+ja = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"]
+ko = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
+
+[money]
+any = [
+  "$", "€", "£", "¥", "₽", "₹", "₩", "₺", "₴", "₸", "₪", "฿", "₫", "₱", "¢", "円", "元", "원", "zł",
+  "usd", "eur", "gbp", "jpy", "cny", "rmb", "rub", "inr", "krw", "pln", "chf", "cad", "aud",
+  "brl", "mxn", "sek", "nok", "dkk", "czk", "huf", "uah", "kzt", "hkd", "sgd", "nzd", "zar", "tl",
+]
+en = ["dollar", "dollars", "euro", "euros", "yuan", "yen", "zloty"]
+ru = ["руб", "рубль", "рубля", "рублей", "доллар", "доллара", "долларов", "евро", "тенге"]
+de = ["euro", "franken"]
+fr = ["euro", "euros"]
+es = ["euro", "euros", "dólares", "pesos"]
+pt = ["euro", "euros", "reais"]
+it = ["euro"]
+pl = ["złotych", "złote", "złoty"]
+tr = ["lira", "türk lirası"]
+zh = ["人民币", "美元", "欧元"]
+
+[address]
+any = ["〒"]
+en = [
+  "street", "st", "avenue", "ave", "road", "rd", "suite", "ste", "floor", "blvd", "boulevard",
+  "lane", "zip", "zip code", "postcode", "postal code", "p.o. box", "po box", "apt", "building",
+]
+ru = [
+  "ул", "улица", "проспект", "индекс", "почтовый индекс", "дом", "офис", "город", "переулок",
+  "шоссе", "квартира", "корпус", "строение",
+]
+de = ["-straße", "-str", "-platz", "-weg", "-allee", "-gasse", "plz", "postfach"]
+fr = ["rue", "avenue", "boulevard", "bd", "cedex", "code postal", "chemin"]
+es = ["calle", "avenida", "av", "plaza", "piso", "código postal", "cp"]
+pt = ["rua", "avenida", "av", "praça", "cep", "código postal", "andar"]
+it = ["viale", "piazza", "cap"]
+pl = ["ul", "ulica", "aleja", "al", "kod pocztowy", "lok"]
+tr = ["cadde", "caddesi", "sokak", "sok", "mahallesi", "mah", "posta kodu"]
+zh = ["路", "街", "邮编", "邮政编码"]
+ja = ["丁目", "番地", "郵便番号"]
+ko = ["우편번호", "번길"]
+
+[footer]
+any = ["©"]
+en = ["unsubscribe", "opt out", "all rights reserved"]
+ru = ["отписаться", "отписка", "все права защищены"]
+de = ["abmelden", "alle rechte vorbehalten"]
+fr = ["se désabonner", "désinscrire", "tous droits réservés"]
+es = ["darse de baja", "todos los derechos reservados"]
+pt = ["cancelar inscrição", "todos os direitos reservados"]
+it = ["annulla iscrizione", "tutti i diritti riservati"]
+pl = ["wypisz się"]
+tr = ["abonelikten çık"]
+zh = ["退订", "取消订阅"]
+ja = ["配信停止"]
+ko = ["수신거부"]
+
+[not_code]
+any = [
+  "code128", "code39", "code93", "ean13", "ean8", "pdf417", "itf14", "gs1128", "utf8", "utf16",
+  "base64", "sha1", "sha256", "sha512", "md5", "mp3", "mp4", "h264", "h265", "x86", "x64",
+  "ipv4", "ipv6", "aes256", "iso8601",
+]
+
+[card_tail]
+en = ["ending in", "ending with", "ends in", "ends with", "last four digits", "last 4 digits", "last digits"]
+ru = [
+  "оканчивающейся на", "оканчивающаяся на", "оканчивающийся на", "оканчивается на",
+  "заканчивается на", "заканчивающейся на", "заканчивающаяся на", "последние 4 цифры",
+  "последние четыре цифры", "последние цифры",
+]
+de = ["endet auf", "endend auf", "letzte vier ziffern", "letzten vier ziffern", "letzten 4 ziffern"]
+fr = ["se terminant par", "finissant par", "terminant par", "quatre derniers chiffres", "4 derniers chiffres"]
+es = ["terminada en", "terminado en", "que termina en", "últimos cuatro dígitos", "últimos 4 dígitos"]
+pt = ["terminado em", "terminada em", "com final", "últimos 4 dígitos", "últimos quatro dígitos"]
+it = ["che termina con", "terminante con", "ultime quattro cifre", "ultime 4 cifre"]
+
+[phone]
+any = ["tel", "fax"]
+en = ["phone", "telephone", "call", "call us", "phone number", "mobile number", "hotline", "toll-free"]
+ru = [
+  "телефон", "тел", "телефону", "телефона", "номер телефона", "звоните", "позвоните",
+  "горячая линия", "горячей линии", "факс",
+]
+de = ["telefon", "telefonnummer", "anrufen", "rufen sie", "hotline"]
+fr = ["téléphone", "tél", "appelez", "appeler", "numéro de téléphone"]
+es = ["teléfono", "llame", "llámenos", "llámanos", "llamar"]
+pt = ["telefone", "ligue", "ligar"]
+it = ["telefono", "chiama", "chiamaci", "chiamare"]
+nl = ["telefoon", "bel ons"]
+pl = ["telefon", "zadzwoń", "infolinia"]
+tr = ["telefon", "arayın", "çağrı merkezi"]
+zh = ["电话", "電話", "热线"]
+ja = ["電話", "電話番号", "フリーダイヤル"]
+ko = ["전화", "전화번호"]
+
+[validity]
+en = ["valid for", "is valid for", "expires in", "will expire in", "expires after", "expire in", "valid until", "expires at"]
+ru = [
+  "действителен", "действительна", "действительно", "действует", "действует в течение",
+  "истекает через", "истечёт через", "в течение", "активен", "срок действия",
+]
+de = ["gültig", "gültig für", "läuft ab", "verfällt"]
+fr = ["valable", "valable pendant", "valide pendant", "expire dans", "expirera dans"]
+es = ["válido por", "válido durante", "es válido", "caduca en", "vence en", "expira en"]
+pt = ["válido por", "expira em"]
+it = ["valido per", "scade tra"]
+pl = ["ważny przez", "wygaśnie"]
+tr = ["geçerlidir"]
+zh = ["有效期", "内有效"]
+ja = ["有効期限", "分間有効"]
+ko = ["유효시간", "유효 시간"]
+
+[purpose_sign_in]
+en = ["sign in", "sign-in", "signing in", "log in", "log-in", "logging in", "login", "sign-in code", "login code"]
+ru = ["вход", "входа", "входе", "войти", "авторизации", "авторизация", "авторизоваться"]
+de = ["anmelden", "anmeldung", "einloggen", "login", "anmeldecode"]
+fr = ["connexion", "se connecter", "vous connecter"]
+es = ["iniciar sesión", "inicio de sesión", "acceder"]
+
+[purpose_transaction]
+en = [
+  "to confirm the payment", "to confirm the transaction", "to confirm your payment",
+  "to confirm your purchase", "to confirm the transfer", "to authorize the payment",
+  "to authorise the payment", "to approve the payment", "payment", "transaction", "purchase",
+  "transfer",
+]
+ru = [
+  "для подтверждения операции", "для подтверждения платежа", "для подтверждения оплаты",
+  "для подтверждения перевода", "для подтверждения покупки", "операции", "операцию", "платежа",
+  "платёж", "оплаты", "оплату", "перевода", "перевод", "покупки", "покупку", "списания",
+]
+de = ["zur bestätigung der zahlung", "zahlung", "überweisung", "transaktion", "tan"]
+fr = ["pour confirmer le paiement", "pour valider le paiement", "paiement", "transaction", "virement", "achat"]
+es = ["para confirmar el pago", "para confirmar la operación", "pago", "operación", "transacción", "compra", "transferencia"]
+
+[purpose_reset]
+en = [
+  "reset your password", "reset password", "password reset", "reset my password",
+  "forgot your password", "forgot password", "account recovery", "password recovery",
+  "recover your account", "reset code", "password reset code",
+]
+ru = [
+  "сброса пароля", "сброс пароля", "восстановления пароля", "восстановление пароля",
+  "смены пароля", "изменения пароля", "восстановления доступа", "восстановить доступ",
+]
+de = ["passwort zurücksetzen", "zurücksetzen des passworts", "passwort vergessen", "kennwort zurücksetzen", "neues passwort"]
+fr = [
+  "réinitialiser votre mot de passe", "réinitialiser le mot de passe",
+  "réinitialisation du mot de passe", "réinitialisation de votre mot de passe",
+  "mot de passe oublié",
+]
+es = [
+  "restablecer tu contraseña", "restablecer la contraseña", "restablecer su contraseña",
+  "restablecimiento de contraseña", "olvidaste tu contraseña", "recuperar tu contraseña",
+]
+
+[tracking]
+en = [
+  "tracking", "tracking number", "tracking no", "tracking id", "tracking code",
+  "track your package", "track your parcel", "track your shipment", "track package",
+  "track parcel", "waybill", "air waybill", "consignment number", "parcel number",
+  "shipment number",
+]
+ru = [
+  "трек-номер", "трек номер", "трек", "трек-код", "номер отправления", "номер посылки",
+  "номер отслеживания", "отслеживание", "отследить", "почтовый идентификатор",
+]
+de = ["sendungsnummer", "sendungsverfolgung", "paketnummer", "trackingnummer", "sendung verfolgen"]
+fr = ["numéro de suivi", "suivi de colis", "suivre mon colis", "numéro de colis"]
+es = ["número de seguimiento", "seguimiento", "número de rastreo", "rastreo", "número de envío", "rastrear envío"]
+pt = ["código de rastreio", "código de rastreamento", "número de rastreamento", "rastreamento", "rastreio", "rastrear"]
+it = ["codice di tracciamento", "numero di tracciamento", "tracciamento", "numero di spedizione"]
+nl = ["track & trace", "zendingnummer"]
+pl = ["numer przesyłki", "numer śledzenia", "śledzenie przesyłki"]
+tr = ["takip numarası", "kargo takip", "gönderi numarası"]
+zh = ["运单号", "快递单号", "物流单号", "追踪号", "跟踪号"]
+ja = ["追跡番号", "お問い合わせ番号", "伝票番号"]
+ko = ["운송장", "송장번호", "배송조회"]
+
+[parcel_negative]
+any = ["iban", "tel", "fax"]
+en = [
+  "order", "order number", "invoice", "phone", "telephone", "call", "account", "card",
+  "phone number", "call us", "account number", "account no", "gift card",
+  "order no", "order #", "order id", "order ref", "order reference", "order nr",
+  "invoice number", "invoice no", "invoice #", "invoice id", "invoice ref", "invoice reference",
+]
+ru = [
+  "заказ", "номер заказа", "счёт", "телефон", "заказ №", "заказ номер", "заказ #",
+  "номер счёта", "лицевой счёт", "счёт №", "счёт-фактура №", "номер счёта-фактуры",
+]
+de = ["bestellung", "bestellnummer", "rechnung", "telefon", "bestellung nr", "bestellung #", "rechnung nr", "rechnung #"]
+fr = [
+  "commande", "facture", "numéro de commande", "commande n°", "commande no", "n° de commande",
+  "commande #", "numéro de facture", "facture n°", "facture no", "n° de facture",
+]
+es = [
+  "pedido", "factura", "número de pedido", "pedido n.º", "pedido nº", "n.º de pedido",
+  "nº de pedido", "pedido #", "número de factura", "factura n.º", "factura nº", "nº de factura",
+]
+pt = ["pedido", "número do pedido", "pedido nº", "nº do pedido", "pedido #"]
+it = [
+  "ordine", "fattura", "numero d'ordine", "numero ordine", "ordine n.", "ordine #",
+  "numero dell'ordine", "numero fattura", "fattura n.", "numero della fattura", "fattura nr",
+]
+pl = ["zamówienie", "faktura", "zamówienie nr", "faktura nr"]
+tr = ["sipariş", "sipariş numarası", "sipariş no", "sipariş numaranız"]
+zh = ["订单", "订单号", "订单编号", "订单号码"]
+ja = ["注文", "注文番号", "ご注文番号"]
+ko = ["주문", "주문번호", "주문 번호"]
+
+[order_ref]
+en = ["order number", "order no", "order #", "order id", "order ref", "order reference", "order nr"]
+ru = [
+  "номер заказа", "заказ №", "заказа №", "заказу №", "заказ номер", "заказ #",
+  "номер вашего заказа", "№ заказа",
+]
+de = ["bestellnummer", "bestellung nr", "bestell-nr", "auftragsnummer", "bestellung #"]
+fr = ["numéro de commande", "commande n°", "commande no", "n° de commande", "commande #"]
+es = ["número de pedido", "pedido n.º", "pedido nº", "n.º de pedido", "nº de pedido", "pedido #"]
+pt = ["número do pedido", "pedido nº", "nº do pedido", "número da encomenda", "pedido #"]
+it = ["numero d'ordine", "numero ordine", "ordine n.", "ordine #", "numero dell'ordine"]
+nl = ["bestelnummer", "ordernummer"]
+pl = ["numer zamówienia", "zamówienie nr", "nr zamówienia"]
+tr = ["sipariş numarası", "sipariş no", "sipariş numaranız"]
+zh = ["订单号", "訂單號", "订单编号", "订单号码"]
+ja = ["注文番号", "ご注文番号"]
+ko = ["주문번호", "주문 번호"]
+
+[booking_ref]
+en = [
+  "booking reference", "booking ref", "booking code", "booking number", "booking id",
+  "reservation number", "reservation code", "reservation id", "reservation reference",
+  "confirmation number", "pnr", "record locator",
+]
+ru = ["код бронирования", "номер бронирования", "номер брони", "код брони", "бронь №", "бронирование №"]
+de = ["buchungscode", "buchungsnummer", "buchungsreferenz", "reservierungsnummer", "bestätigungsnummer"]
+fr = [
+  "référence de réservation", "numéro de réservation", "code de réservation",
+  "numéro de dossier", "référence du dossier",
+]
+es = ["código de reserva", "número de reserva", "localizador", "referencia de la reserva", "localizador de reserva"]
+pt = ["código da reserva", "número da reserva", "localizador", "código de reserva"]
+it = ["codice di prenotazione", "numero di prenotazione", "codice prenotazione", "numero prenotazione"]
+
+[invoice_ref]
+en = ["invoice number", "invoice no", "invoice #", "invoice id", "invoice ref", "invoice reference"]
+ru = ["счёт №", "счёт-фактура №", "номер счёта-фактуры"]
+de = ["rechnungsnummer", "rechnung nr", "rechnungs-nr", "rechnung #"]
+fr = ["numéro de facture", "facture n°", "facture no", "n° de facture"]
+es = ["número de factura", "factura n.º", "factura nº", "nº de factura"]
+pt = ["número da fatura", "fatura nº", "nº da fatura"]
+it = ["numero fattura", "fattura n.", "numero della fattura", "fattura nr"]
+nl = ["factuurnummer"]
+pl = ["numer faktury", "faktura nr", "nr faktury"]
+tr = ["fatura no", "fatura numarası"]
+zh = ["发票号码", "發票號碼", "发票号"]
+ja = ["請求書番号"]
+
+[ticket_ref]
+en = ["e-ticket number", "eticket number", "ticket number", "ticket no", "e-ticket no", "ticket #"]
+ru = ["номер билета", "номер электронного билета", "билет №", "электронный билет №", "номер маршрутной квитанции"]
+de = ["ticketnummer", "e-ticket-nummer", "fahrscheinnummer"]
+fr = ["numéro de billet", "numéro du billet", "numéro de e-billet"]
+es = ["número de billete", "número de boleto", "número del billete"]
+pt = ["número do bilhete", "número da passagem"]
+it = ["numero del biglietto", "numero biglietto"]
+
+[amount_total]
+en = ["total", "total amount", "grand total", "total price", "total paid", "amount paid", "you paid", "total charged"]
+ru = ["итого", "итог", "всего", "сумма", "общая сумма", "итоговая сумма", "оплачено", "стоимость"]
+de = ["gesamt", "gesamtbetrag", "summe", "gesamtsumme", "endbetrag", "bezahlt"]
+fr = ["total", "montant total", "total ttc", "montant payé"]
+es = ["total", "importe total", "monto total", "total pagado"]
+pt = ["total", "valor total", "montante total"]
+it = ["totale", "importo totale", "totale pagato"]
+
+[amount_due]
+en = ["amount due", "total due", "balance due", "due amount", "amount to pay", "outstanding balance", "please pay", "due now"]
+ru = ["к оплате", "сумма к оплате", "задолженность", "сумма задолженности", "необходимо оплатить", "оплатить до", "долг"]
+de = ["fälliger betrag", "zu zahlen", "offener betrag", "zahlbar bis", "ausstehender betrag"]
+fr = ["montant dû", "à payer", "montant à payer", "solde dû", "reste à payer"]
+es = ["importe a pagar", "monto a pagar", "saldo pendiente", "total a pagar", "importe pendiente"]
+pt = ["valor a pagar", "total a pagar", "saldo devedor", "valor devido"]
+it = ["importo dovuto", "da pagare", "totale da pagare", "importo da pagare"]
+
+[amount_refund]
+en = ["refund", "refunded", "refund amount", "amount refunded", "total refund", "refund of", "credited", "has been refunded"]
+ru = [
+  "возврат", "возврата", "возвращено", "возвращена", "вернули", "сумма возврата",
+  "возврат средств", "будет возвращена", "вернём",
+]
+de = ["erstattung", "rückerstattung", "erstattet", "zurückerstattet", "erstatteter betrag"]
+fr = ["remboursement", "remboursé", "montant remboursé"]
+es = ["reembolso", "reembolsado", "importe reembolsado"]
+pt = ["reembolso", "reembolsado", "estorno"]
+it = ["rimborso", "rimborsato", "importo rimborsato"]

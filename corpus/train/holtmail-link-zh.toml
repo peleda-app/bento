@@ -1,0 +1,83 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-reset-zh"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.link/link-reset-zh.eml"
+subject = "重置您的密码"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "我们收到了重置您 Example 账户密码的请求。" },
+  { text = "重置密码", role = "table_cell", emphasis = true, alone = true },
+  { text = "如果这不是您本人的操作，请忽略此邮件。", alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=f312e2cc24c3a013", host = "accounts.example.com", text = "重置密码", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-zh"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.link/link-signin-zh.eml"
+subject = "登录 Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "请点击下方按钮完成登录。", alone = true },
+  { text = "登录", role = "table_cell", emphasis = true, alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=b34d05282575a88f", host = "app.example.com", text = "登录", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-verify-zh"
+lang = "zh"
+family = "holtmail"
+template = "holtmail.link/link-verify-zh.eml"
+subject = "请验证您的邮箱地址"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "感谢您注册 Example。请点击下方按钮完成邮箱验证。" },
+  { text = "验证邮箱", role = "table_cell", emphasis = true, alone = true },
+  { text = "如果这不是您本人的操作，请忽略此邮件。", alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://id.example.net/verify?token=0c9f25c5681a76e0", host = "id.example.net", text = "验证邮箱", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "verify_email", grade = "plausible" },
+]

@@ -1,0 +1,20 @@
+# Substrings of a link target that mark a footer link as an unsubscribe or subscription-preference
+# link. Matched anywhere in the target, ASCII letter case ignored. Tokens are printable lowercase
+# ASCII (link targets are ASCII), so a non-ASCII word is written percent-encoded.
+#
+# Ported from Holtmail crates/insight-links/data/link-actions.toml, table [skip]. Left out:
+# "privacy" (privacy-policy pages sit in the same footers) and the bare "preferences" (cookie
+# preferences). Added: "email-preferences", "abbestellen" and the percent-encoded "désinscription".
+#
+# CC0 1.0: dedicated to the public domain.
+
+format = "bento-unsubscribe-tokens/1"
+
+[url]
+tokens = [
+  "unsubscribe", "unsub", "opt-out", "optout", "opt_out",
+  "preference-center", "preference_center", "subscription-center", "manage-subscription",
+  "email-settings", "email-preferences",
+  "abmelden", "abbestellen", "desinscription", "d%c3%a9sinscription", "darse-de-baja",
+  "cancelar-inscricao",
+]

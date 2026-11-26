@@ -1,0 +1,280 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-neg-backup-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-backup-de.eml"
+negative = "backup_codes"
+subject = "Ihre Sicherungscodes"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ihre Sicherungscodes:" },
+  { text = "48291736\n59302847\n60413958\n71524069" },
+]
+
+[case.labels]
+primary = "account.security_change"
+
+[[case]]
+id = "holtmail-neg-customer-number"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-customer-number.eml"
+negative = "order_number"
+subject = "Willkommen"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ihre Kundennummer: 5520193\nIhren Anmeldecode erhalten Sie in einer separaten E-Mail." },
+]
+
+[case.labels]
+primary = "account.welcome"
+
+[[case]]
+id = "holtmail-neg-date-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-date-de.eml"
+negative = "date"
+subject = "Änderung der Verifizierung"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Die Verifizierung ändert sich ab 6. November 2026." },
+]
+
+[case.labels]
+primary = "account.notice"
+
+[[case]]
+id = "holtmail-neg-forward-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-forward-de.eml"
+negative = "forwarded"
+subject = "WG: Ihr Bestätigungscode"
+fresh = true
+header = ["forward_marker"]
+sender = { address = "ada@example.org", name = "Ada Example", domain = "example.org", registrable = "example.org" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Zur Info." },
+  { text = "-------- Weitergeleitete Nachricht --------" },
+  { text = "Ihr Bestätigungscode lautet:", below_forward = true },
+  { text = "381920", alone = true, below_forward = true },
+]
+
+[case.labels]
+primary = "person.direct"
+secondary = ["account.otp"]
+
+[[case]]
+id = "holtmail-neg-link-newsletter-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-link-newsletter-de.eml"
+negative = "newsletter_link"
+subject = "Neu bei Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "Im Browser ansehen" },
+  { text = "Neu bei Example", role = "heading", emphasis = true, alone = true },
+  { text = "Die Herbstkollektion ist da." },
+  { text = "Jetzt kaufen", role = "table_cell", emphasis = true },
+  { text = "Mehr erfahren" },
+  { text = "© 2026 Example News Ltd. Preferences | Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/view/w45", host = "news.example.com", text = "Im Browser ansehen", block = 0 },
+  { href = "https://shop.example.com/autumn?utm_source=news", host = "shop.example.com", text = "Jetzt kaufen", block = 3, button = true },
+  { href = "https://news.example.com/blog/autumn-looks", host = "news.example.com", text = "Mehr erfahren", block = 4 },
+  { href = "https://news.example.com/preferences/u-7", host = "news.example.com", text = "Preferences", block = 5, footer = true },
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-neg-order-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-order-de.eml"
+negative = "order_number"
+subject = "Ihre Bestellung"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Vielen Dank! Ihre Bestellnummer: 5528193" },
+  { text = "Den Abholcode senden wir Ihnen separat." },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-parcel-dhl-bad-check"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-parcel-dhl-bad-check.eml"
+negative = "bad_check_digit"
+subject = "Ihre Sendung ist unterwegs"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "Sendungsnummer: 4021963854" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+
+[[case]]
+id = "holtmail-neg-parcel-iban"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-parcel-iban.eml"
+negative = "parcel_iban"
+subject = "Rechnung 2026-11"
+fresh = true
+sender = { address = "rechnung@example.com", name = "Example GmbH", domain = "example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "bitte überweisen Sie den Betrag auf folgendes Konto:" },
+  { text = "IBAN: DE44 5001 0517 5407 3249 31\nBIC: EXAMDEFFXXX" },
+  { text = "Example GmbH" },
+]
+
+[case.labels]
+primary = "finance.bill"
+
+[[case]]
+id = "holtmail-neg-parcel-order-12-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-parcel-order-12-de.eml"
+negative = "parcel_order_number"
+subject = "Ihre Bestellung bei Example"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hallo Ada," },
+  { text = "vielen Dank für Ihre Bestellung." },
+  { text = "Bestellnummer: 204819374652" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-phone-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-phone-de.eml"
+negative = "phone"
+subject = "Fragen zur Verifizierung"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Fragen zur Verifizierung? Telefon: 030 1234 5678" },
+]
+
+[case.labels]
+primary = "service.support"
+
+[[case]]
+id = "holtmail-neg-postcode-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-postcode-de.eml"
+negative = "postcode"
+subject = "Adresse bestätigen"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Bitte bestätigen Sie Ihre Adresse:\nMusterstraße 12, 10115 Berlin" },
+]
+
+[case.labels]
+primary = "account.notice"
+
+[[case]]
+id = "holtmail-neg-price-eur"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-price-eur.eml"
+negative = "price"
+subject = "Zahlungsbestätigung"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Gesamtbetrag: 1299,00 €\nIhr Bestätigungscode folgt per SMS." },
+]
+
+[case.labels]
+primary = "commerce.receipt"
+
+[[case]]
+id = "holtmail-neg-promo-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-promo-de.eml"
+negative = "promo_code"
+subject = "Ihr Gutschein"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ihr Gutscheincode: HERBST25" },
+]
+
+[case.labels]
+primary = "marketing.promotion"
+
+[[case]]
+id = "holtmail-neg-tracking-de"
+lang = "de"
+family = "holtmail"
+template = "holtmail.neg/neg-tracking-de.eml"
+negative = "order_number"
+subject = "Ihre Sendung"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Sendungsnummer 12345678\nDen Abholcode erhalten Sie per SMS." },
+]
+
+[case.labels]
+primary = "delivery.shipment"

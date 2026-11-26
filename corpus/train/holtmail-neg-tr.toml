@@ -1,0 +1,89 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-neg-link-newsletter-tr"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.neg/neg-link-newsletter-tr.eml"
+negative = "newsletter_link"
+subject = "Example'da bu hafta"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "Tarayıcıda görüntüle" },
+  { text = "Example'da bu hafta", role = "heading", emphasis = true, alone = true },
+  { text = "Sonbahar koleksiyonu geldi." },
+  { text = "Hemen al", role = "table_cell", emphasis = true },
+  { text = "Devamını oku" },
+  { text = "© 2026 Example News Ltd. Preferences | Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/view/w45", host = "news.example.com", text = "Tarayıcıda görüntüle", block = 0 },
+  { href = "https://shop.example.com/autumn?utm_source=news", host = "shop.example.com", text = "Hemen al", block = 3, button = true },
+  { href = "https://news.example.com/blog/autumn-looks", host = "news.example.com", text = "Devamını oku", block = 4 },
+  { href = "https://news.example.com/preferences/u-7", host = "news.example.com", text = "Preferences", block = 5, footer = true },
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-neg-order-tr"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.neg/neg-order-tr.eml"
+negative = "order_number"
+subject = "Siparişiniz alındı"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Sipariş numaranız: 4829173\nTeslimat kodu ayrıca gönderilecek." },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-price-try"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.neg/neg-price-try.eml"
+negative = "price"
+subject = "Ödeme özeti"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Toplam: 2499 TL\nDoğrulama kodu SMS ile gönderilecek." },
+]
+
+[case.labels]
+primary = "commerce.receipt"
+
+[[case]]
+id = "holtmail-neg-promo-tr"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.neg/neg-promo-tr.eml"
+negative = "promo_code"
+subject = "İndirim kodu"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Promosyon kodu: YAZ2026" },
+]
+
+[case.labels]
+primary = "marketing.promotion"

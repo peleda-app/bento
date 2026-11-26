@@ -1,0 +1,244 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-neg-backup-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-backup-ru.eml"
+negative = "backup_codes"
+subject = "Резервные коды"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ваши резервные коды:" },
+  { text = "4829 1736\n5930 2847\n6041 3958" },
+]
+
+[case.labels]
+primary = "account.security_change"
+
+[[case]]
+id = "holtmail-neg-date-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-date-ru.eml"
+negative = "date"
+subject = "Изменения в коде поведения"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Новый кодекс вступает в силу 6 ноября 2026 года. Код доступа не меняется." },
+]
+
+[case.labels]
+primary = "account.notice"
+
+[[case]]
+id = "holtmail-neg-forward-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-forward-ru.eml"
+negative = "forwarded"
+subject = "Fwd: Код подтверждения"
+fresh = true
+header = ["forward_marker"]
+sender = { address = "ada@example.org", name = "Ada Example", domain = "example.org", registrable = "example.org" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Посмотри, пожалуйста." },
+  { text = "-------- Пересылаемое сообщение --------" },
+  { text = "Ваш код подтверждения:", below_forward = true },
+  { text = "738204", alone = true, below_forward = true },
+]
+
+[case.labels]
+primary = "person.direct"
+secondary = ["account.otp"]
+
+[[case]]
+id = "holtmail-neg-link-newsletter-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-link-newsletter-ru.eml"
+negative = "newsletter_link"
+subject = "Новинки недели"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "Открыть в браузере" },
+  { text = "Новинки недели", role = "heading", emphasis = true, alone = true },
+  { text = "Осенняя коллекция уже в магазине." },
+  { text = "Купить", role = "table_cell", emphasis = true, alone = true },
+  { text = "Подробнее", alone = true },
+  { text = "© 2026 Example News Ltd. Preferences | Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/view/w45", host = "news.example.com", text = "Открыть в браузере", block = 0 },
+  { href = "https://shop.example.com/autumn?utm_source=news", host = "shop.example.com", text = "Купить", block = 3, button = true },
+  { href = "https://news.example.com/blog/autumn-looks", host = "news.example.com", text = "Подробнее", block = 4 },
+  { href = "https://news.example.com/preferences/u-7", host = "news.example.com", text = "Preferences", block = 5, footer = true },
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-neg-order-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-order-ru.eml"
+negative = "order_number"
+subject = "Заказ оформлен"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Заказ № 482913 оформлен." },
+  { text = "Код получения пришлём, когда заказ прибудет." },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-parcel-order-14-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-parcel-order-14-ru.eml"
+negative = "parcel_order_number"
+subject = "Ваш заказ оформлен"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте!", alone = true },
+  { text = "Спасибо за заказ." },
+  { text = "Номер заказа: 77012345987603" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-parcel-phone-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-parcel-phone-ru.eml"
+negative = "parcel_phone"
+subject = "Запись подтверждена"
+fresh = true
+sender = { address = "desk@clinic.example.com", name = "Example Clinic", domain = "clinic.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте!", alone = true },
+  { text = "Вы записаны на вторник, 14:30." },
+  { text = "Телефон для связи: +7 495 012 34 52" },
+  { text = "Example Clinic" },
+]
+
+[case.labels]
+primary = "health.appointment"
+
+[[case]]
+id = "holtmail-neg-parcel-rp-bad-check"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-parcel-rp-bad-check.eml"
+negative = "bad_check_digit"
+subject = "Посылка отправлена"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте!", alone = true },
+  { text = "Трек-номер: 80102547321901" },
+  { text = "Example Shop" },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+
+[[case]]
+id = "holtmail-neg-phone-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-phone-ru.eml"
+negative = "phone"
+subject = "Код не пришёл?"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Код не пришёл? Позвоните: +7 495 123-45-67" },
+]
+
+[case.labels]
+primary = "service.support"
+
+[[case]]
+id = "holtmail-neg-postcode-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-postcode-ru.eml"
+negative = "postcode"
+subject = "Подтвердите адрес"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Подтвердите адрес доставки: ул. Примерная, д. 1, индекс 123456. Код подтверждения не нужен." },
+]
+
+[case.labels]
+primary = "account.notice"
+
+[[case]]
+id = "holtmail-neg-price-rub"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-price-rub.eml"
+negative = "price"
+subject = "Счёт к оплате"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Сумма к оплате: 4500 ₽\nКод подтверждения придёт в SMS." },
+]
+
+[case.labels]
+primary = "finance.bill"
+
+[[case]]
+id = "holtmail-neg-promo-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.neg/neg-promo-ru.eml"
+negative = "promo_code"
+subject = "Промокод для вас"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ваш промокод: LETO2026\nСкидка 15% до конца месяца." },
+]
+
+[case.labels]
+primary = "marketing.promotion"

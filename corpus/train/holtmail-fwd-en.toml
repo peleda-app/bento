@@ -1,0 +1,26 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-fwd-inline-otp"
+lang = "en"
+family = "holtmail"
+template = "holtmail.fwd/fwd-inline-otp.eml"
+negative = "forwarded"
+subject = "Fwd: Your code"
+fresh = true
+header = ["forward_marker"]
+sender = { address = "ada@example.org", name = "Ada Example", domain = "example.org", registrable = "example.org" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Hi Bob, can you check this?" },
+  { text = "---------- Forwarded message ---------" },
+  { text = "From: Example <no-reply@accounts.example.com>\nSubject: Your code", below_forward = true },
+  { text = "Your verification code is:", below_forward = true },
+  { text = "482913", alone = true, below_forward = true },
+]
+
+[case.labels]
+primary = "person.direct"
+secondary = ["account.otp"]

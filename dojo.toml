@@ -1,0 +1,5 @@
+[repo]
+name = "bento"
+
+[checks]
+fuzz = true

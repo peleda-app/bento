@@ -1,0 +1,108 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-activate-pl"
+lang = "pl"
+family = "holtmail"
+template = "holtmail.link/link-activate-pl.eml"
+subject = "Aktywuj swoje konto"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Dziękujemy za rejestrację w Example. Aktywuj konto, aby zacząć." },
+  { text = "Aktywuj konto", role = "table_cell", emphasis = true },
+  { text = "Jeśli to nie Ty, zignoruj tę wiadomość." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/activate?token=cecdbe904709dc7c", host = "accounts.example.com", text = "Aktywuj konto", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "activate", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-order-pl"
+lang = "pl"
+family = "holtmail"
+template = "holtmail.link/link-order-pl.eml"
+subject = "Dziękujemy za zamówienie"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Otrzymaliśmy Twoje zamówienie i przygotowujemy je do wysyłki." },
+  { text = "Zobacz zamówienie", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/account/orders/view?token=aea8049b09b2f611", host = "shop.example.com", text = "Zobacz zamówienie", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "commerce.order"
+links = [
+  { link = 0, action = "view_order" },
+]
+
+[[case]]
+id = "holtmail-link-reset-pl"
+lang = "pl"
+family = "holtmail"
+template = "holtmail.link/link-reset-pl.eml"
+subject = "Resetowanie hasła"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Otrzymaliśmy prośbę o zresetowanie hasła do Twojego konta Example." },
+  { text = "Zresetuj hasło", role = "table_cell", emphasis = true },
+  { text = "Jeśli to nie Ty, zignoruj tę wiadomość." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=0213f0972bb3f81a", host = "accounts.example.com", text = "Zresetuj hasło", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-pl"
+lang = "pl"
+family = "holtmail"
+template = "holtmail.link/link-signin-pl.eml"
+subject = "Logowanie do Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Użyj przycisku poniżej, aby dokończyć logowanie." },
+  { text = "Zaloguj się", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=efb38c682cf9051f", host = "app.example.com", text = "Zaloguj się", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]

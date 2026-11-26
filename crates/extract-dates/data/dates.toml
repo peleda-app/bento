@@ -1,0 +1,384 @@
+# Tables of the date extractor (bento-extract-dates).
+#
+# Dedicated to the public domain (CC0 1.0). Written for bento; month and weekday names are common
+# words, not copied from CLDR. The BLAKE3 hash of this file is part of the extractor's version, so
+# any edit changes it. Every phrase is written folded (lowercase, NFC); a test checks it.
+#
+# `[months.<lang>]` and `[weekdays.<lang>]` give the number of every phrase of the lexicon's
+# `month` and `weekday` concepts (months 1 to 12, weekdays 1 = Monday to 7 = Sunday). A test
+# checks that every lexicon phrase is numbered here (except the CJK year and month marks `年`,
+# `月`, `년`, `월`, which the CJK grammar reads) and that every phrase here is a lexicon phrase.
+#
+# `[zones]`: time zone abbreviations read in capitals right after a time (`names`); `offsets`,
+# the names that may carry a written offset (`UTC+3`, `GMT-05:00`); `aliases`, folded phrases read
+# right after a time and the ASCII zone they stand for.
+#
+# `[connectors.<lang>]`: grammar words that may stand between a date and its time ("at", "в",
+# "um"), besides spaces and punctuation; year words ("г.", "года") belong here too.
+#
+# `[attribution]`: a block whose folded text ends with one of these is a reply attribution line
+# ("On 5 March 2027, Alex wrote:"), whose date belongs to the quoted message.
+
+format = "bento-dates/2"
+
+[months.en]
+"january" = 1
+"february" = 2
+"march" = 3
+"april" = 4
+"may" = 5
+"june" = 6
+"july" = 7
+"august" = 8
+"september" = 9
+"october" = 10
+"november" = 11
+"december" = 12
+"jan" = 1
+"feb" = 2
+"mar" = 3
+"apr" = 4
+"jun" = 6
+"jul" = 7
+"aug" = 8
+"sep" = 9
+"sept" = 9
+"oct" = 10
+"nov" = 11
+"dec" = 12
+
+[months.ru]
+"январь" = 1
+"февраль" = 2
+"март" = 3
+"апрель" = 4
+"май" = 5
+"июнь" = 6
+"июль" = 7
+"август" = 8
+"сентябрь" = 9
+"октябрь" = 10
+"ноябрь" = 11
+"декабрь" = 12
+"января" = 1
+"февраля" = 2
+"марта" = 3
+"апреля" = 4
+"мая" = 5
+"июня" = 6
+"июля" = 7
+"августа" = 8
+"сентября" = 9
+"октября" = 10
+"ноября" = 11
+"декабря" = 12
+"янв" = 1
+"фев" = 2
+"мар" = 3
+"апр" = 4
+"авг" = 8
+"сен" = 9
+"окт" = 10
+"ноя" = 11
+"дек" = 12
+
+[months.de]
+"januar" = 1
+"februar" = 2
+"märz" = 3
+"april" = 4
+"mai" = 5
+"juni" = 6
+"juli" = 7
+"august" = 8
+"september" = 9
+"oktober" = 10
+"november" = 11
+"dezember" = 12
+"jän" = 1
+"mär" = 3
+"okt" = 10
+"dez" = 12
+
+[months.fr]
+"janvier" = 1
+"février" = 2
+"mars" = 3
+"avril" = 4
+"mai" = 5
+"juin" = 6
+"juillet" = 7
+"août" = 8
+"septembre" = 9
+"octobre" = 10
+"novembre" = 11
+"décembre" = 12
+
+[months.es]
+"enero" = 1
+"febrero" = 2
+"marzo" = 3
+"abril" = 4
+"mayo" = 5
+"junio" = 6
+"julio" = 7
+"agosto" = 8
+"septiembre" = 9
+"setiembre" = 9
+"octubre" = 10
+"noviembre" = 11
+"diciembre" = 12
+
+[months.pt]
+"janeiro" = 1
+"fevereiro" = 2
+"março" = 3
+"abril" = 4
+"maio" = 5
+"junho" = 6
+"julho" = 7
+"agosto" = 8
+"setembro" = 9
+"outubro" = 10
+"novembro" = 11
+"dezembro" = 12
+
+[months.it]
+"gennaio" = 1
+"febbraio" = 2
+"marzo" = 3
+"aprile" = 4
+"maggio" = 5
+"giugno" = 6
+"luglio" = 7
+"agosto" = 8
+"settembre" = 9
+"ottobre" = 10
+"novembre" = 11
+"dicembre" = 12
+
+[months.pl]
+"styczeń" = 1
+"luty" = 2
+"marzec" = 3
+"kwiecień" = 4
+"maj" = 5
+"czerwiec" = 6
+"lipiec" = 7
+"sierpień" = 8
+"wrzesień" = 9
+"październik" = 10
+"listopad" = 11
+"grudzień" = 12
+"stycznia" = 1
+"lutego" = 2
+"marca" = 3
+"kwietnia" = 4
+"maja" = 5
+"czerwca" = 6
+"lipca" = 7
+"sierpnia" = 8
+"września" = 9
+"października" = 10
+"listopada" = 11
+"grudnia" = 12
+
+[months.tr]
+"ocak" = 1
+"şubat" = 2
+"mart" = 3
+"nisan" = 4
+"mayıs" = 5
+"haziran" = 6
+"temmuz" = 7
+"ağustos" = 8
+"eylül" = 9
+"ekim" = 10
+"kasım" = 11
+"aralık" = 12
+
+[weekdays.en]
+"monday" = 1
+"tuesday" = 2
+"wednesday" = 3
+"thursday" = 4
+"friday" = 5
+"saturday" = 6
+"sunday" = 7
+"tue" = 2
+"tues" = 2
+"wed" = 3
+"thu" = 4
+"thur" = 4
+"thurs" = 4
+"fri" = 5
+"sat" = 6
+"sun" = 7
+
+[weekdays.ru]
+"понедельник" = 1
+"вторник" = 2
+"среда" = 3
+"четверг" = 4
+"пятница" = 5
+"суббота" = 6
+"воскресенье" = 7
+"среду" = 3
+"пятницу" = 5
+"субботу" = 6
+"понедельника" = 1
+"вторника" = 2
+"среды" = 3
+"четверга" = 4
+"пятницы" = 5
+"субботы" = 6
+"воскресенья" = 7
+"пн" = 1
+"вт" = 2
+"ср" = 3
+"чт" = 4
+"пт" = 5
+"сб" = 6
+"вс" = 7
+
+[weekdays.de]
+"montag" = 1
+"dienstag" = 2
+"mittwoch" = 3
+"donnerstag" = 4
+"freitag" = 5
+"samstag" = 6
+"sonnabend" = 6
+"sonntag" = 7
+
+[weekdays.fr]
+"lundi" = 1
+"mardi" = 2
+"mercredi" = 3
+"jeudi" = 4
+"vendredi" = 5
+"samedi" = 6
+"dimanche" = 7
+
+[weekdays.es]
+"lunes" = 1
+"martes" = 2
+"miércoles" = 3
+"miercoles" = 3
+"jueves" = 4
+"viernes" = 5
+"sábado" = 6
+"sabado" = 6
+"domingo" = 7
+
+[weekdays.pt]
+"segunda-feira" = 1
+"terça-feira" = 2
+"quarta-feira" = 3
+"quinta-feira" = 4
+"sexta-feira" = 5
+"sábado" = 6
+"domingo" = 7
+
+[weekdays.it]
+"lunedì" = 1
+"martedì" = 2
+"mercoledì" = 3
+"giovedì" = 4
+"venerdì" = 5
+"sabato" = 6
+"domenica" = 7
+
+[weekdays.nl]
+"maandag" = 1
+"dinsdag" = 2
+"woensdag" = 3
+"donderdag" = 4
+"vrijdag" = 5
+"zaterdag" = 6
+"zondag" = 7
+
+[weekdays.pl]
+"poniedziałek" = 1
+"wtorek" = 2
+"środa" = 3
+"czwartek" = 4
+"piątek" = 5
+"sobota" = 6
+"niedziela" = 7
+
+[weekdays.tr]
+"pazartesi" = 1
+"salı" = 2
+"çarşamba" = 3
+"perşembe" = 4
+"cuma" = 5
+"cumartesi" = 6
+"pazar" = 7
+
+[weekdays.zh]
+"星期一" = 1
+"星期二" = 2
+"星期三" = 3
+"星期四" = 4
+"星期五" = 5
+"星期六" = 6
+"星期日" = 7
+"星期天" = 7
+"周一" = 1
+"周二" = 2
+"周三" = 3
+"周四" = 4
+"周五" = 5
+"周六" = 6
+"周日" = 7
+
+[weekdays.ja]
+"月曜日" = 1
+"火曜日" = 2
+"水曜日" = 3
+"木曜日" = 4
+"金曜日" = 5
+"土曜日" = 6
+"日曜日" = 7
+
+[weekdays.ko]
+"월요일" = 1
+"화요일" = 2
+"수요일" = 3
+"목요일" = 4
+"금요일" = 5
+"토요일" = 6
+"일요일" = 7
+
+[zones]
+names = [
+  "UTC", "GMT", "CET", "CEST", "EET", "EEST", "WET", "WEST", "MSK", "BST", "IST", "EST", "EDT",
+  "CST", "CDT", "MST", "MDT", "PST", "PDT", "AKST", "AKDT", "HST", "JST", "KST", "HKT", "SGT",
+  "AEST", "AEDT", "ACST", "ACDT", "AWST", "NZST", "NZDT", "ET", "CT", "MT", "PT",
+]
+offsets = ["UTC", "GMT"]
+
+[zones.aliases]
+"мск" = "MSK"
+"по мск" = "MSK"
+"по московскому времени" = "MSK"
+
+[connectors]
+en = ["at"]
+ru = ["в", "г.", "г", "года"]
+de = ["um"]
+fr = ["à"]
+es = ["a las", "a la"]
+pt = ["às", "as"]
+it = ["alle", "ore"]
+nl = ["om"]
+pl = ["o", "godz."]
+tr = ["saat"]
+
+[attribution]
+markers = [
+  "wrote:", "writes:", "пишет:", "написал:", "написала:", "написал(а):", "schrieb:",
+  "a écrit :", "a écrit:", "escribió:", "escreveu:", "ha scritto:", "napisał:", "napisała:",
+  "yazdı:", "schreef:",
+]

@@ -1,0 +1,71 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-neg-link-newsletter-ko"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.neg/neg-link-newsletter-ko.eml"
+negative = "newsletter_link"
+subject = "이번 주 Example 소식"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "브라우저에서 보기" },
+  { text = "이번 주 Example 소식", role = "heading", emphasis = true, alone = true },
+  { text = "가을 신상품이 도착했습니다." },
+  { text = "지금 쇼핑하기", role = "table_cell", emphasis = true },
+  { text = "자세히 보기" },
+  { text = "© 2026 Example News Ltd. Preferences | Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/view/w45", host = "news.example.com", text = "브라우저에서 보기", block = 0 },
+  { href = "https://shop.example.com/autumn?utm_source=news", host = "shop.example.com", text = "지금 쇼핑하기", block = 3, button = true },
+  { href = "https://news.example.com/blog/autumn-looks", host = "news.example.com", text = "자세히 보기", block = 4 },
+  { href = "https://news.example.com/preferences/u-7", host = "news.example.com", text = "Preferences", block = 5, footer = true },
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-neg-order-ko"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.neg/neg-order-ko.eml"
+negative = "order_number"
+subject = "주문 확인"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "주문번호 48201937 이 접수되었습니다.\n인증코드는 배송 시 발송됩니다." },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-price-krw"
+lang = "ko"
+family = "holtmail"
+template = "holtmail.neg/neg-price-krw.eml"
+negative = "price"
+subject = "결제 안내"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "결제 금액: 15000원\n인증번호는 문자로 발송됩니다." },
+]
+
+[case.labels]
+primary = "commerce.receipt"

@@ -1,0 +1,16 @@
+# Context rules of the amount extractor (bento-extract-money).
+#
+# Dedicated to the public domain (CC0 1.0). The BLAKE3 hash of this file is part of the
+# extractor's version, so any edit changes it.
+#
+# `[roles]`: phrases of the lexicon's `amount_total` concept that say the amount was paid or
+# charged rather than only totalled. Each must be an `amount_total` phrase (a test checks it).
+
+format = "bento-money-context/2"
+
+[roles]
+paid = [
+  "total paid", "amount paid", "you paid", "оплачено", "bezahlt", "montant payé", "total pagado",
+  "totale pagato",
+]
+charge = ["total charged"]

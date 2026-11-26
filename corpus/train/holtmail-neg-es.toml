@@ -1,0 +1,71 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-neg-link-newsletter-es"
+lang = "es"
+family = "holtmail"
+template = "holtmail.neg/neg-link-newsletter-es.eml"
+negative = "newsletter_link"
+subject = "Novedades de Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/u-7" }] }
+blocks = [
+  { text = "Ver en el navegador" },
+  { text = "Novedades de Example", role = "heading", emphasis = true, alone = true },
+  { text = "Ya llegó la colección de otoño." },
+  { text = "Comprar ahora", role = "table_cell", emphasis = true },
+  { text = "Leer más" },
+  { text = "© 2026 Example News Ltd. Preferences | Unsubscribe", footer = true },
+]
+links = [
+  { href = "https://news.example.com/view/w45", host = "news.example.com", text = "Ver en el navegador", block = 0 },
+  { href = "https://shop.example.com/autumn?utm_source=news", host = "shop.example.com", text = "Comprar ahora", block = 3, button = true },
+  { href = "https://news.example.com/blog/autumn-looks", host = "news.example.com", text = "Leer más", block = 4 },
+  { href = "https://news.example.com/preferences/u-7", host = "news.example.com", text = "Preferences", block = 5, footer = true },
+  { href = "https://news.example.com/unsubscribe/u-7", host = "news.example.com", text = "Unsubscribe", block = 5, footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-neg-order-es"
+lang = "es"
+family = "holtmail"
+template = "holtmail.neg/neg-order-es.eml"
+negative = "order_number"
+subject = "Tu pedido"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Pedido 4829173 confirmado.\nTe enviaremos un código de recogida." },
+]
+
+[case.labels]
+primary = "commerce.order"
+
+[[case]]
+id = "holtmail-neg-promo-es"
+lang = "es"
+family = "holtmail"
+template = "holtmail.neg/neg-promo-es.eml"
+negative = "promo_code"
+subject = "Tu cupón"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Tu código promocional: VERANO26" },
+]
+
+[case.labels]
+primary = "marketing.promotion"

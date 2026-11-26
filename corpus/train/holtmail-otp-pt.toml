@@ -1,0 +1,64 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-pt-html"
+lang = "pt"
+family = "holtmail"
+template = "holtmail.otp/otp-pt-html.eml"
+subject = "Código de segurança"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Olá,", alone = true },
+  { text = "O seu código de segurança é" },
+  { text = "402719", role = "heading", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "402719", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-pt-plain"
+lang = "pt"
+family = "holtmail"
+template = "holtmail.otp/otp-pt-plain.eml"
+subject = "Seu código de verificação"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Olá Ada," },
+  { text = "Seu código de verificação:" },
+  { text = "918273", alone = true },
+  { text = "Ele expira em 10 minutos." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "918273", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-pt-senha"
+lang = "pt"
+family = "holtmail"
+template = "holtmail.otp/otp-pt-senha.eml"
+subject = "Senha temporária"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Olá,", alone = true },
+  { text = "Sua senha temporária:" },
+  { text = "739104", alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "739104", grade = "plausible" }

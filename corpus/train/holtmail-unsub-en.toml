@@ -1,0 +1,690 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-unsub-all-three"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-all-three.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/s" }, { mailto = "leave@news.example.com" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-bad-item-stops"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-bad-item-stops.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ mailto = "leave@news.example.com" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-comment-after"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-comment-after.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/c" }, { mailto = "leave@news.example.com" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-empty-item-first"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-empty-item-first.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-esp-one-click"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-esp-one-click.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post", "feedback_id", "esp"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://esp.example.net/u/Xy7" }, { mailto = "u-Xy7@esp.example.net" }], one_click = true, one_click_covered = true }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-file-only"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-file-only.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-file-scheme"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-file-scheme.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ mailto = "leave@news.example.com" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-folded-whitespace"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-folded-whitespace.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/folded-7" }, { mailto = "leave@news.example.com" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-http-only"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-http-only.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-https-mailto"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-https-mailto.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/b2" }, { mailto = "leave@news.example.com" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-https-only"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-https-only.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/a1b2" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-javascript-then-https"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-javascript-then-https.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/js" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-list-id"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-list-id.eml"
+subject = "This week at Example"
+fresh = true
+header = ["list_id", "unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/w" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-list-id-invalid"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-list-id-invalid.eml"
+subject = "This week at Example"
+fresh = true
+header = ["list_id", "unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/w" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-list-id-no-link"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-list-id-no-link.eml"
+subject = "This week at Example"
+fresh = true
+header = ["list_id"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-mailto-encoded"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-mailto-encoded.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ mailto = "leave@news.example.com", subject = "Unsubscribe me" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-mailto-only"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-mailto-only.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ mailto = "leave@lists.example.org", subject = "unsubscribe" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-missing-close"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-missing-close.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-multiple-https"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-multiple-https.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/1" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-newsletter-with-numbers"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-newsletter-with-numbers.eml"
+subject = "Our numbers for 2026"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/n" }] }
+blocks = [
+  { text = "We shipped 1840 releases in 2026 and answered 52019 questions. Thank you!" },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-not-oversigned"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-not-oversigned.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/one/7f3a" }, { mailto = "leave@news.example.com" }], one_click = true, one_click_covered = true }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-one-click-covered"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-one-click-covered.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/one/7f3a" }, { mailto = "leave@news.example.com" }], one_click = true, one_click_covered = true }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-one-click-h-missing-post"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-one-click-h-missing-post.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/one/7f3a" }, { mailto = "leave@news.example.com" }], one_click = true, one_click_covered = true }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-one-click-lowercase-post"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-one-click-lowercase-post.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/oc" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-one-click-other-selector"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-one-click-other-selector.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/one/7f3a" }, { mailto = "leave@news.example.com" }], one_click = true, one_click_covered = true }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-one-click-plain"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-one-click-plain.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/oc" }], one_click = true, one_click_covered = true }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-one-click-unaligned"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-one-click-unaligned.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/unsubscribe/one/7f3a" }, { mailto = "leave@news.example.com" }], one_click = true, one_click_covered = true }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-post-http-only"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-post-http-only.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-post-mailto-only"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-post-mailto-only.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ mailto = "leave@news.example.com" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-post-with-params"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-post-with-params.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/oc" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-post-without-field"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-post-without-field.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-prepended-second-field"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-prepended-second-field.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://attacker.example.net/u/1" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-two-fields"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-two-fields.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/first" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-two-post-fields"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-two-post-fields.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe", "unsubscribe_post"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/oc" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-unbracketed-first"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-unbracketed-first.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+
+[[case]]
+id = "holtmail-unsub-upper-scheme"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-upper-scheme.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/U/9" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true
+
+[[case]]
+id = "holtmail-unsub-userinfo-refused"
+lang = "en"
+family = "holtmail"
+template = "holtmail.unsub/unsub-userinfo-refused.eml"
+subject = "This week at Example"
+fresh = true
+header = ["unsubscribe"]
+sender = { address = "news@news.example.com", name = "Example News", domain = "news.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+list = { unsubscribe = [{ https = "https://news.example.com/u/clean" }] }
+blocks = [
+  { text = "This week at Example: three new features and a short story from the team." },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+unsubscribe = true

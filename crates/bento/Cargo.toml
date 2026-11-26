@@ -1,0 +1,38 @@
+[package]
+name = "bento"
+description = "The reference composition of bento: the standard analyzer and the types a host needs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+bento-brands.workspace = true
+bento-classify.workspace = true
+bento-classify-rules.workspace = true
+bento-extract.workspace = true
+bento-extract-code.workspace = true
+bento-extract-dates.workspace = true
+bento-extract-links.workspace = true
+bento-extract-money.workspace = true
+bento-extract-parcel.workspace = true
+bento-extract-refs.workspace = true
+bento-extract-structured.workspace = true
+bento-extract-unsubscribe.workspace = true
+bento-input.workspace = true
+bento-lexicon.workspace = true
+bento-run.workspace = true
+bento-taxonomy.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+bento-extract = { workspace = true, features = ["testing"] }
+proptest.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.dojo]
+kind = "library"

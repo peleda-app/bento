@@ -1,0 +1,109 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-confirm-pt"
+lang = "pt"
+family = "holtmail"
+template = "holtmail.link/link-confirm-pt.eml"
+subject = "Confirme sua inscrição"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Falta pouco para concluir sua inscrição no workshop da Example." },
+  { text = "Confirmar inscrição", role = "table_cell", emphasis = true },
+  { text = "Se você não fez este cadastro, ignore esta mensagem." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://conta.example.org/confirm?token=1992302669fafe63", host = "conta.example.org", text = "Confirmar inscrição", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "confirm", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-pt"
+lang = "pt"
+family = "holtmail"
+template = "holtmail.link/link-reset-pt.eml"
+subject = "Redefinição de senha"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Recebemos um pedido para redefinir a senha da sua conta Example." },
+  { text = "Redefinir senha", role = "table_cell", emphasis = true },
+  { text = "Se não foi você, ignore este e-mail." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=90f76598dbdde9bf", host = "accounts.example.com", text = "Redefinir senha", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-signin-pt"
+lang = "pt"
+family = "holtmail"
+template = "holtmail.link/link-signin-pt.eml"
+subject = "Entrar na Example"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Use o botão abaixo para concluir o acesso." },
+  { text = "Entrar", role = "table_cell", emphasis = true, alone = true },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://app.example.com/login?token=527b0e14b7e98ac8", host = "app.example.com", text = "Entrar", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 2, footer = true },
+]
+
+[case.labels]
+primary = "account.magic_link"
+links = [
+  { link = 0, action = "sign_in", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-track-pt"
+lang = "pt"
+family = "holtmail"
+template = "holtmail.link/link-track-pt.eml"
+subject = "Seu pedido está a caminho"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Olá Ada," },
+  { text = "Seu pedido saiu para entrega." },
+  { text = "Rastrear pedido", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/track?token=2326170ff3eff4fe", host = "shop.example.com", text = "Rastrear pedido", block = 2, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+links = [
+  { link = 0, action = "track" },
+]

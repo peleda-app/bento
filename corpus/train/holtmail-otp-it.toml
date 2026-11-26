@@ -1,0 +1,62 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-it-html"
+lang = "it"
+family = "holtmail"
+template = "holtmail.otp/otp-it-html.eml"
+subject = "Codice di sicurezza"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ciao,", alone = true },
+  { text = "ecco il tuo codice di sicurezza:" },
+  { text = "720581", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "720581", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-it-inline-html"
+lang = "it"
+family = "holtmail"
+template = "holtmail.otp/otp-it-inline-html.eml"
+subject = "Codice monouso"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Il tuo codice monouso è 582037." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "582037", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-it-plain"
+lang = "it"
+family = "holtmail"
+template = "holtmail.otp/otp-it-plain.eml"
+subject = "Il tuo codice di verifica"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ciao Ada," },
+  { text = "il tuo codice di verifica è:" },
+  { text = "463728", alone = true },
+  { text = "Scade tra 10 minuti." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "463728", grade = "plausible" }

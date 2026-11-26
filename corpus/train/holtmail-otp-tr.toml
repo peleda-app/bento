@@ -1,0 +1,62 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-tr-html"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.otp/otp-tr-html.eml"
+subject = "Güvenlik kodu"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Merhaba,", alone = true },
+  { text = "Güvenlik kodu:" },
+  { text = "390264", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "390264", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-tr-inline"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.otp/otp-tr-inline.eml"
+subject = "Tek kullanımlık şifre"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Tek kullanımlık şifreniz: 607142" },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "607142", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-tr-plain"
+lang = "tr"
+family = "holtmail"
+template = "holtmail.otp/otp-tr-plain.eml"
+subject = "Doğrulama kodunuz"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Merhaba Ada," },
+  { text = "Doğrulama kodunuz:" },
+  { text = "572819", alone = true },
+  { text = "Bu kod 10 dakika geçerlidir." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "572819", grade = "plausible" }

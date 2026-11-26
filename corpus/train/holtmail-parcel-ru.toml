@@ -1,0 +1,75 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-parcel-rp-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.parcel/parcel-rp-ru.eml"
+subject = "Ваша посылка отправлена"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте!", alone = true },
+  { text = "Ваша посылка отправлена Почтой России." },
+  { text = "Трек-номер: 80102547321658" },
+  { text = "Отследить её можно на сайте почты." },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "russian_post", number = "80102547321658" },
+]
+
+[[case]]
+id = "holtmail-parcel-rp-ru-spaced"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.parcel/parcel-rp-ru-spaced.eml"
+subject = "Заказ передан в доставку"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте!", alone = true },
+  { text = "Заказ передан в доставку." },
+  { text = "Почтовый идентификатор (трек-номер): 145007 89 12034 8" },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "russian_post", number = "14500789120348" },
+]
+
+[[case]]
+id = "holtmail-parcel-s10-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.parcel/parcel-s10-ru.eml"
+subject = "Ваш заказ отправлен"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте, Ада!" },
+  { text = "Ваш заказ передан в доставку." },
+  { text = "Трек-номер: RA644105730RU" },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+tracking = [
+  { carrier = "s10", number = "RA644105730RU" },
+]

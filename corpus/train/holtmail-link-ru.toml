@@ -1,0 +1,87 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-link-activate-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.link/link-activate-ru.eml"
+subject = "Активируйте аккаунт"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Спасибо за регистрацию в Example. Осталось активировать аккаунт." },
+  { text = "Активировать аккаунт", role = "table_cell", emphasis = true },
+  { text = "Если вы не регистрировались, просто проигнорируйте письмо." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://id.example.org/activate?token=c470e59fe5e4cd17", host = "id.example.org", text = "Активировать аккаунт", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.verify_email"
+links = [
+  { link = 0, action = "activate", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-reset-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.link/link-reset-ru.eml"
+subject = "Сброс пароля"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Мы получили запрос на сброс пароля для вашего аккаунта Example." },
+  { text = "Сбросить пароль", role = "table_cell", emphasis = true },
+  { text = "Если это были не вы, просто проигнорируйте письмо." },
+  { text = "© 2026 Example Inc., 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://accounts.example.com/reset?token=63557417d0453475", host = "accounts.example.com", text = "Сбросить пароль", block = 1, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 3, footer = true },
+]
+
+[case.labels]
+primary = "account.password_reset"
+links = [
+  { link = 0, action = "password_reset", grade = "plausible" },
+]
+
+[[case]]
+id = "holtmail-link-track-ru"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.link/link-track-ru.eml"
+subject = "Посылка в пути"
+fresh = true
+sender = { address = "orders@shop.example.com", name = "Example Shop", domain = "shop.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте!", alone = true },
+  { text = "Ваш заказ отправлен." },
+  { text = "Трек-номер: 60311573942065" },
+  { text = "Отследить посылку", role = "table_cell", emphasis = true },
+  { text = "© 2026 Example Shop GmbH, 1 Example Street, Springfield. Privacy", footer = true },
+]
+links = [
+  { href = "https://shop.example.com/track?token=cf8ed7e26496a5c9", host = "shop.example.com", text = "Отследить посылку", block = 3, button = true },
+  { href = "https://www.example.com/privacy", host = "www.example.com", text = "Privacy", block = 4, footer = true },
+]
+
+[case.labels]
+primary = "delivery.shipment"
+links = [
+  { link = 0, action = "track" },
+]
+tracking = [
+  { carrier = "russian_post", number = "60311573942065" },
+]

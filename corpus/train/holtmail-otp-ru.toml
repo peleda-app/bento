@@ -1,0 +1,83 @@
+# Imported by `bento-corpus import-holtmail` from Holtmail's invented insight corpus
+# (MIT OR Apache-2.0, the maintainer's earlier project). Do not edit by hand: re-import.
+format = "bento-corpus/1"
+
+[[case]]
+id = "holtmail-otp-ru-html-letter-spacing"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.otp/otp-ru-html-letter-spacing.eml"
+subject = "Одноразовый код"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ваш одноразовый код:" },
+  { text = "615038", alone = true },
+  { text = "Он действует 5 минут." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "615038", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-ru-html-strong"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.otp/otp-ru-html-strong.eml"
+subject = "Код подтверждения"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Здравствуйте!", alone = true },
+  { text = "Ваш код подтверждения:" },
+  { text = "738204", emphasis = true, alone = true },
+  { text = "Код действует 10 минут. Никому его не сообщайте." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "738204", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-ru-html-table"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.otp/otp-ru-html-table.eml"
+subject = "Код авторизации"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Код авторизации", role = "table_cell" },
+  { text = "9031", role = "table_cell", emphasis = true, alone = true },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "9031", grade = "plausible" }
+
+[[case]]
+id = "holtmail-otp-ru-plain-4"
+lang = "ru"
+family = "holtmail"
+template = "holtmail.otp/otp-ru-plain-4.eml"
+subject = "Код для входа"
+fresh = true
+header = ["noreply"]
+sender = { address = "no-reply@accounts.example.com", name = "Example Accounts", domain = "accounts.example.com", registrable = "example.com" }
+auth = { trust = "unknown", spam = "not_checked" }
+blocks = [
+  { text = "Ваш код для входа:" },
+  { text = "4829", alone = true },
+  { text = "Никому не сообщайте этот код." },
+]
+
+[case.labels]
+primary = "account.otp"
+code = { value = "4829", grade = "plausible" }

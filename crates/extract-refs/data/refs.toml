@@ -1,0 +1,63 @@
+# Data of bento-extract-refs: weights, limits and the PNR stop words.
+#
+# The prefixes themselves (order_ref, booking_ref, ticket_ref, invoice_ref) and the negatives
+# (phone, money, tracking, promo, card tail, month, weekday, parcel_negative, otp_keyword) are
+# lexicon concepts; this file holds only what the reference scanner adds.
+#
+# [weights]: the score of a value by where its prefix sits (`same_block` and `subject`: the value
+# follows the prefix in the same block or in the subject; `next_block`: the prefix ends its block
+# and the value opens the next one, as in a two-cell table row), plus adjustments for a prefix
+# found only in a draft language and for a booking reference without a digit. `likely` is the
+# score from which a value is Likely; below it a value is Possible.
+#
+# [limits]: how many tokens after the prefix the value may sit (the value itself included), the
+# length of an order, invoice or generic booking value, and how many distinct values of one kind
+# a message may give.
+#
+# [stop]: common words written in capitals that have the airline record locator shape (6
+# characters of A-Z and 2-9). A value after a booking prefix that equals one of them is no booking
+# reference ("BOOKING REFERENCE: PLEASE SEE BELOW"). Every list applies to every message. Words
+# chosen by hand for bento, not copied from a corpus.
+#
+# CC0 1.0: dedicated to the public domain.
+
+format = "bento-refs/1"
+
+[weights]
+same_block = 750
+subject = 750
+next_block = 450
+draft_language = -50
+letters_only = -100
+likely = 600
+
+[limits]
+window_tokens = 3
+min_chars = 4
+max_chars = 24
+max_per_kind = 4
+
+[stop]
+en = [
+  "ACCEPT", "ACCESS", "ACTION", "ACTIVE", "ADULTS", "AGENCY", "AIRWAY", "AMOUNT", "ARRIVE",
+  "ATTACH", "BEFORE", "BILLED", "BOOKED", "CABINS", "CANCEL", "CHANGE", "CHARGE", "CHOOSE",
+  "CLIENT", "CLOSED", "COUPON", "CREDIT", "DEPART", "DETAIL", "DIRECT", "DOUBLE", "EMAILS",
+  "EXPIRE", "FAMILY", "FLIGHT", "GROUND", "GUESTS", "HOTELS", "INFANT", "ISSUED", "LOCATE",
+  "LOUNGE", "MANAGE", "MEMBER", "MOBILE", "MODIFY", "NOTICE", "NUMBER", "OFFERS", "ONLINE",
+  "ORDERS", "PASSES", "PERSON", "PLEASE", "POINTS", "POLICY", "RECORD", "REFUND", "RETURN",
+  "REVIEW", "SEARCH", "SECURE", "SELECT", "SENIOR", "SINGLE", "STATUS", "SUBMIT", "THANKS",
+  "TICKET", "TRAVEL", "UPDATE", "VERIFY", "WINDOW",
+]
+ru = ["BIZNES", "ECONOM", "MOBILE", "ONLINE", "STATUS", "TICKET"]
+de = [
+  "ABFLUG", "ANZAHL", "BETRAG", "BUCHEN", "KUNDEN", "NUMMER", "REISEN", "STATUS", "STORNO",
+  "TICKET", "ZAHLEN",
+]
+fr = [
+  "ANNULE", "BAGAGE", "BILLET", "CLIENT", "DEPART", "ESCALE", "NUMERO", "REGLER", "RETOUR",
+  "VOYAGE",
+]
+es = [
+  "BOLETO", "CODIGO", "ESTADO", "MALETA", "NUMERO", "PAGADO", "PUERTA", "SALIDA", "TARIFA",
+  "VIAJES", "VUELOS",
+]
