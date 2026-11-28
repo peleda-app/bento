@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc e0bcf34031745af18b76e9e74d0c0829fa107aed70c73c5cd41b8e9b9afa3551 # shrinks to input = MessageInput { subject: "Reset your password", blocks: [], links: [Link { href: Some("https://example.com/reset?token=2"), host: Some("example.com"), text: "Verify your email", text_is_alt: false, aria_label: Some("Reset password"), block: None, button_like: true, in_footer: false, below_forward: false, from_plain_text: true, warnings: LinkWarnings { punycode: false, mixed_script: false, text_href_mismatch: false, ip_host: false, userinfo: false } }], header: HeaderSignals(0), list: ListInfo { unsubscribe: [], one_click: false, one_click_covered: false }, sender: Sender { address: None, display_name: None, domain: None, registrable_domain: None, reply_to_domain: None, return_path_domain: None }, auth: SenderAuth { trust: Unknown, dkim_pass_domains: [], spam: NotChecked }, structured: [], machine_codes: [], findings: ContentFindings { hidden_content: false, hidden_after: [] }, attachments: AttachmentSummary { total: 0, executable: 0, archive: 0, document: 0, calendar: false, pass: false }, locale_hint: None, fresh: false, invitation: None, reservations: [] }, kind = 2

@@ -3,7 +3,7 @@
 use bento_extract::testing::{CANARY, message};
 use bento_extract::{EntityValue, Extractor, Location, Prepared, verify_entities};
 use bento_extract_links::LinksExtractor;
-use bento_input::{BlockRole, Link, LinkWarnings, MessageInput, TextBlock, verify};
+use bento_input::{BlockRole, HeaderSignal, Link, LinkWarnings, MessageInput, TextBlock, verify};
 use bento_lexicon::Lexicon;
 use proptest::prelude::*;
 
@@ -177,10 +177,14 @@ proptest! {
     }
 
     #[test]
-    fn skipped_links_appended_change_nothing(input in input(), kind in 0..3u8) {
+    fn skipped_links_appended_change_nothing_but_the_forward_mark(input in input(), kind in 0..3u8) {
         prop_assume!(verify(&input).is_ok() && input.links.len() < 12);
         let lexicon = Lexicon::embedded().unwrap();
-        let a = LinksExtractor::new().extract(&Prepared::new(&input, lexicon));
+        let mut expected = input.clone();
+        if kind == 2 {
+            expected.header.insert(HeaderSignal::ForwardMarker);
+        }
+        let a = LinksExtractor::new().extract(&Prepared::new(&expected, lexicon));
         let mut more = input.clone();
         let skipped = match kind {
             0 => Link { href: None, text: "Reset password".into(), button_like: true, ..Link::default() },

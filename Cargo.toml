@@ -79,3 +79,6 @@ undocumented_unsafe_blocks = "deny"
 
 [profile.dev]
 debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false

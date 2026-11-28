@@ -1,15 +1,24 @@
 [tools]
 rust = "1.99"
+sccache = "0.19.0"
+"github:nextest-rs/nextest" = { version = "0.9.152", version_prefix = "cargo-nextest-" }
+
+[env]
+RUSTC_WRAPPER = "{% if get_env(name='CI', default='') == '' %}sccache{% endif %}"
+CARGO_INCREMENTAL = "{% if get_env(name='CI', default='') == '' %}0{% endif %}"
+SCCACHE_CACHE_SIZE = "30G"
 
 [tasks.check]
 description = "Everything CI runs on every push: workspace, fuzz workspace, release load tests, platform checks, corpus gate, dojo"
 run = [
   "bash scripts/check-unsafe.sh",
+  "bash scripts/tests/check-fast.sh",
   "cargo fmt --check",
   "cargo fmt --check --manifest-path fuzz/Cargo.toml",
   "cargo check --manifest-path fuzz/Cargo.toml --bins",
   "cargo clippy --workspace --all-targets --all-features -- -D warnings",
-  "cargo test --workspace --all-features",
+  "cargo nextest run --workspace --all-features",
+  "cargo test --workspace --all-features --doc",
   "cargo test --release -p bento-insights --test load",
   "cargo test --release -p bento-notify --test load",
   "cargo check --workspace --target wasm32-unknown-unknown",
@@ -17,6 +26,13 @@ run = [
   "cargo run -q -p bento-corpus -- check",
   "cargo run -q -p bento-eval -- gate",
   "cargo run -q --manifest-path ../dojo/Cargo.toml -p dojo -- check .",
+]
+
+[tasks.check-fast]
+description = "The quick check while iterating: fmt, clippy over the workspace, nextest for the packages changed against HEAD (CHECK_FAST_BASE) and their dependents, all features; `mise run check` once at the end"
+run = [
+  "cargo fmt --check",
+  "bash scripts/check-fast.sh --args --all-features",
 ]
 
 [tasks.load]
