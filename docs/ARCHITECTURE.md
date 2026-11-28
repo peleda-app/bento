@@ -184,7 +184,8 @@ The runner calls every extractor and classifier under `catch_unwind`; a panic dr
 
 | Crate (package) | Kind | Status | Job |
 | --- | --- | --- | --- |
-| `input` (`bento-input`) | library | built | `MessageInput` and its parts, `verify`, caps |
+| `input` (`bento-input`) | library | built | `MessageInput` and its parts (calendar `Invitation` and `ReservationFact` facts since 2026-11-28), `verify`, caps |
+| `events` (`bento-events`) | library | built | event proposals from invitations, reservations and plain-text invites behind an all-or-nothing trust gate; zones kept as written; CALENDARS-CONTACTS |
 | `text` (`bento-text`) | library | built | per-character folding (NFKC, lowercase) with a map back to the source, tokens, the plain-text check, shape skeletons for explain |
 | `lexicon` (`bento-lexicon`) | library | built | concept phrase tables per language (`Values`, `Links`, `Classes` groups), one Aho-Corasick scan, hits per language; the `Markers` group (forward marker lines, reply and forward subject prefixes) with its whole-line and subject-prefix helpers, never scanned; en and ru full, others draft |
 | `taxonomy` (`bento-taxonomy`) | library | built | class registry from `data/taxonomy.toml`: ids, numeric codes, families, sensitivity, successors, version and fingerprint, the `bento-insight` mapping |
@@ -308,6 +309,7 @@ Stage A runs once per message and per extractor version, from the view. Stage B 
 | `category-signals` | impl | kind from header signals, topics implied by items |
 | `category-domains` | impl, later | topics by sender domain from signed tables |
 | `people` (`bento-people`) | library | grouping cards and correspondents into people, stable ids, splits and joins, `is_automated_local` |
+| `contacts` (`bento-contacts`) | library | contact candidates (one person's addresses, with reasons, never across a trust boundary) and signature hints (role, organization), as `bento-people` joins the person accepts; CALENDARS-CONTACTS |
 | `notify` (`bento-notify`) | library | the notification policy (NOTIFY.md) |
 | `summary` (`bento-summary`) | contract | `Summarizer`, `TextModel`, `SummaryRequest`, `Summary`, `ConsentRecord`, `redact`, `verify_summary`, suite with the injection corpus and test doubles |
 | `summary-off` | impl | always `Unavailable`; the default |

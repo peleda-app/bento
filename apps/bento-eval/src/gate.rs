@@ -94,6 +94,12 @@ pub enum Failure {
         /// The target, in percent.
         target: f64,
     },
+    /// Labelled cases under `corpus/events/` gave other proposals, another withheld reason or
+    /// another signature hint.
+    Events {
+        /// Failing events cases.
+        count: usize,
+    },
     /// A tracked rate dropped by more than [`MAX_DROP_POINTS`].
     Drop {
         /// `<split>/<slice>/<metric>`.
@@ -106,12 +112,13 @@ pub enum Failure {
 }
 
 impl Failure {
-    /// The gate part the failure belongs to: `zero_tolerance`, `regression`, `target`,
+    /// The gate part the failure belongs to: `zero_tolerance`, `regression`, `events`, `target`,
     /// `baseline`.
     pub fn part(&self) -> &'static str {
         match self {
             Self::ZeroTolerance { .. } | Self::PromoPossible { .. } => "zero_tolerance",
             Self::Regression { .. } => "regression",
+            Self::Events { .. } => "events",
             Self::Target { .. } => "target",
             Self::Drop { .. } => "baseline",
         }
@@ -132,6 +139,7 @@ impl fmt::Display for Failure {
                 MAX_PROMO_POSSIBLE_SHARE * 100.0
             ),
             Self::Regression { count } => write!(f, "regression {count} cases fail"),
+            Self::Events { count } => write!(f, "events {count} cases fail"),
             Self::Target {
                 slice,
                 metric,

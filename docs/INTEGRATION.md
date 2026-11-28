@@ -34,6 +34,10 @@ Stage A items and signals, stage B derived values (with `extract_fp` / `derive_f
 - A summary received from another node is passed through `verify_summary` again before display.
 - Apple Private Cloud Compute is not used.
 
+### Calendars and contacts
+
+The adapter fills `MessageInput::invitation` and `MessageInput::reservations` from `MessageFacts`; the host then calls `bento_events::Planner::propose`, `bento_contacts::read_signature` and `reply_link` per message and `bento_contacts::candidates` per account. The field mapping, the calls and what to store are in [CALENDARS-CONTACTS.md](CALENDARS-CONTACTS.md) "What `rowboat` (and `app`) call".
+
 ## For Baton (request to the Baton session)
 
 Baton already plans presence as a signal ("open on the desktop, do not push to the phone", `baton-signal`). For the notification policy (`bento-notify`) it needs to carry the following. Text to hand over:
@@ -50,4 +54,4 @@ Baton already plans presence as a signal ("open on the desktop, do not push to t
 
 ## For `rinse-mail`
 
-Nothing new is required for the current phases. Open improvements, recorded in QUESTIONS 78 and 79: `header.b` in `AuthMethodResult`, and a host-side parse of the provider's topmost `Authentication-Results` for standalone devices without DNS.
+Nothing new is required for the current phases. Wanted for calendars: the `TZID` of `DTEND` and a flag for `RRULE` in `InvitationFacts` (QUESTIONS 80). Open improvements, recorded in QUESTIONS 78 and 79: `header.b` in `AuthMethodResult`, and a host-side parse of the provider's topmost `Authentication-Results` for standalone devices without DNS.

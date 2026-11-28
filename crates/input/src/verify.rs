@@ -188,7 +188,82 @@ pub fn verify(input: &MessageInput) -> Result<(), VerifyError> {
             return Err(VerifyError::Format("locale_hint"));
         }
     }
+
+    if let Some(inv) = &input.invitation {
+        invitation(inv)?;
+    }
+    cap(input.reservations.len(), MAX_RESERVATIONS, "reservations")?;
+    for r in &input.reservations {
+        reservation(r)?;
+    }
     Ok(())
+}
+
+fn invitation(inv: &Invitation) -> Result<(), VerifyError> {
+    if let Some(uid) = &inv.uid {
+        let ok = !uid.is_empty()
+            && uid.len() <= MAX_UID_BYTES
+            && uid.bytes().all(|b| (0x21..=0x7e).contains(&b));
+        if !ok {
+            return Err(VerifyError::Format("invitation.uid"));
+        }
+    }
+    if let Some(s) = &inv.summary {
+        line(s, MAX_LABEL_CHARS, "invitation.summary")?;
+    }
+    if let Some(o) = &inv.organizer {
+        address(&o.address, "invitation.organizer.address")?;
+        if let Some(n) = &o.name {
+            line(n, MAX_LABEL_CHARS, "invitation.organizer.name")?;
+        }
+    }
+    when_opt(&inv.start, "invitation.start")?;
+    when_opt(&inv.end, "invitation.end")?;
+    zone_opt(&inv.time_zone, "invitation.time_zone")?;
+    zone_opt(&inv.end_time_zone, "invitation.end_time_zone")?;
+    if let Some(l) = &inv.location {
+        line(l, MAX_LABEL_CHARS, "invitation.location")?;
+    }
+    Ok(())
+}
+
+fn reservation(r: &ReservationFact) -> Result<(), VerifyError> {
+    ident_opt(&r.reference, "reservations.reference")?;
+    name_opt(&r.name, "reservations.name")?;
+    name_opt(&r.provider, "reservations.provider")?;
+    name_opt(&r.from, "reservations.from")?;
+    name_opt(&r.to, "reservations.to")?;
+    when_opt(&r.start, "reservations.start")?;
+    when_opt(&r.end, "reservations.end")?;
+    zone_opt(&r.time_zone, "reservations.time_zone")?;
+    zone_opt(&r.end_time_zone, "reservations.end_time_zone")
+}
+
+fn when_opt(w: &Option<When>, field: &'static str) -> Result<(), VerifyError> {
+    match w {
+        Some(w) if !w.is_valid() => Err(VerifyError::Format(field)),
+        _ => Ok(()),
+    }
+}
+
+/// Whether `zone` has the shape of a time zone identifier: 1 to [`MAX_ZONE_BYTES`] bytes of
+/// ASCII letters, digits, `/`, `_`, `-`, `+`, `.`, `:` and inner single spaces.
+pub fn is_zone_identifier(zone: &str) -> bool {
+    !zone.is_empty()
+        && zone.len() <= MAX_ZONE_BYTES
+        && !zone.starts_with(' ')
+        && !zone.ends_with(' ')
+        && !zone.contains("  ")
+        && zone
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"/_-+.: ".contains(&b))
+}
+
+fn zone_opt(z: &Option<String>, field: &'static str) -> Result<(), VerifyError> {
+    match z {
+        Some(z) if !is_zone_identifier(z) => Err(VerifyError::Format(field)),
+        _ => Ok(()),
+    }
 }
 
 /// A lowercase A-label domain name: at least two labels of `[a-z0-9-]{1,63}` without a leading or
@@ -448,6 +523,147 @@ mod tests {
     fn accepts_a_normal_message() {
         assert_eq!(verify(&sample()), Ok(()));
         assert_eq!(verify(&MessageInput::default()), Ok(()));
+    }
+
+    fn invitation() -> Invitation {
+        Invitation {
+            method: CalendarMethod::Request,
+            uid: Some("evt-1@example.com".into()),
+            sequence: Some(0),
+            summary: Some("Planning".into()),
+            organizer: Some(Organizer {
+                address: "anna@example.com".into(),
+                name: Some("Anna".into()),
+            }),
+            start: Some(When::Local(LocalDateTime {
+                date: CalendarDate {
+                    year: 2027,
+                    month: 3,
+                    day: 14,
+                },
+                hour: 10,
+                minute: 0,
+                second: 0,
+            })),
+            end: Some(When::Instant(1_805_000_000)),
+            time_zone: Some("Europe/Berlin".into()),
+            end_time_zone: None,
+            location: Some("Room 4".into()),
+            status: None,
+            attendees: 3,
+            below_forward: false,
+        }
+    }
+
+    type Mutation = (fn(&mut Invitation), VerifyError);
+
+    #[test]
+    fn calendar_facts_are_checked() {
+        let mut input = sample();
+        input.invitation = Some(invitation());
+        assert_eq!(verify(&input), Ok(()));
+        let bad: [Mutation; 7] = [
+            (
+                |i| i.uid = Some("a b".into()),
+                VerifyError::Format("invitation.uid"),
+            ),
+            (
+                |i| i.uid = Some("x".repeat(256)),
+                VerifyError::Format("invitation.uid"),
+            ),
+            (
+                |i| i.summary = Some("a\u{202E}b".into()),
+                VerifyError::Character("invitation.summary"),
+            ),
+            (
+                |i| i.start = Some(When::Instant(MAX_INSTANT + 1)),
+                VerifyError::Format("invitation.start"),
+            ),
+            (
+                |i| {
+                    i.end = Some(When::Date(CalendarDate {
+                        year: 2027,
+                        month: 2,
+                        day: 30,
+                    }))
+                },
+                VerifyError::Format("invitation.end"),
+            ),
+            (
+                |i| i.time_zone = Some("Europe/Berlin\n".into()),
+                VerifyError::Format("invitation.time_zone"),
+            ),
+            (
+                |i| {
+                    i.organizer = Some(Organizer {
+                        address: "nobody".into(),
+                        name: None,
+                    })
+                },
+                VerifyError::Format("invitation.organizer.address"),
+            ),
+        ];
+        for (mutate, want) in bad {
+            let mut inv = invitation();
+            mutate(&mut inv);
+            let mut input = sample();
+            input.invitation = Some(inv);
+            assert_eq!(verify(&input), Err(want));
+        }
+    }
+
+    #[test]
+    fn reservations_are_capped_and_checked() {
+        let fact = ReservationFact {
+            kind: ReservationKind::Flight,
+            status: Some(ReservationStatus::Confirmed),
+            reference: Some("K7QX2M".into()),
+            name: Some("EA 101".into()),
+            provider: Some("Example Air".into()),
+            start: Some(When::Instant(1_805_000_000)),
+            end: None,
+            time_zone: None,
+            end_time_zone: None,
+            from: Some("AAA".into()),
+            to: Some("BBB".into()),
+            below_forward: false,
+        };
+        let mut input = sample();
+        input.reservations = vec![fact.clone(); MAX_RESERVATIONS];
+        assert_eq!(verify(&input), Ok(()));
+        input.reservations.push(fact.clone());
+        assert_eq!(verify(&input), Err(VerifyError::TooMany("reservations")));
+        let mut input = sample();
+        let mut long = fact;
+        long.reference = Some("X".repeat(MAX_IDENTIFIER_CHARS + 1));
+        input.reservations = vec![long];
+        assert_eq!(
+            verify(&input),
+            Err(VerifyError::TooLong("reservations.reference"))
+        );
+    }
+
+    #[test]
+    fn zone_identifiers() {
+        for ok in [
+            "Europe/Berlin",
+            "UTC",
+            "Etc/GMT+3",
+            "W. Europe Standard Time",
+        ] {
+            assert!(is_zone_identifier(ok), "{ok}");
+        }
+        for bad in [
+            "",
+            " UTC",
+            "UTC ",
+            "a  b",
+            "Europe/Berlin\u{0}",
+            "Зона",
+            &"a".repeat(65),
+        ] {
+            assert!(!is_zone_identifier(bad));
+        }
     }
 
     #[test]

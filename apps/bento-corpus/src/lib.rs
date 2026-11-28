@@ -17,13 +17,15 @@ mod stats;
 mod write;
 
 pub use case::{
-    ADVERSARIAL_TAGS, AMOUNT_ROLES, AmountLabel, CARRIERS, Case, CodeLabel, DATE_ROLES, DateLabel,
-    GRADES, Labels, LinkLabel, PURPOSES, REF_KINDS, RefLabel, TrackingLabel,
+    ADVERSARIAL_TAGS, AMOUNT_ROLES, AmountLabel, CARRIERS, CONFIDENCES, Case, CodeLabel,
+    DATE_ROLES, DateLabel, EVENT_CHANGES, EVENT_KINDS, EVENT_SOURCES, EVENT_WITHHELD, EventLabel,
+    GRADES, Labels, LinkLabel, PURPOSES, REF_KINDS, RefLabel, SignatureLabel, TrackingLabel,
 };
 pub use check::{CheckError, LINK_ACTIONS, check, link_action, reserved_name};
 pub use generator::{DEFAULT_SEED, brands_table, generate};
 pub use load::{
-    CorpusError, Split, corpus_files, load_dir, load_split, parse_file, render_file, write_text,
+    CorpusError, Split, corpus_files, load_dir, load_events, load_split, parse_file, render_file,
+    write_text,
 };
 pub use record::FORMAT;
 pub use rng::SplitMix64;

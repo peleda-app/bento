@@ -54,7 +54,10 @@ pub fn link_action(name: &str) -> Option<LinkAction> {
 /// known carrier and pass its check digit; grades, purposes, roles, currencies and dates are
 /// valid; a `verified` grade needs an aligned, clean or unchecked, fresh sender, no impersonation
 /// and no adversarial tag, and a verified link a clear destination under the aligned domain
-/// outside footer and forwarded text; `unsubscribe` needs a list target or a footer link.
+/// outside footer and forwarded text; `unsubscribe` needs a list target or a footer link; event
+/// labels name known kinds, changes, sources, confidences and withheld reasons, with
+/// `YYYY-MM-DD[THH:MM]` times, and never both events and a withheld reason; a signature label is
+/// not empty; an invitation's organizer is a reserved name.
 pub fn check(case: &Case) -> Result<(), CheckError> {
     check_rules(case).map_err(|rule| CheckError {
         id: case.id.clone(),
@@ -67,6 +70,7 @@ fn shape(s: &str, max: usize, ok: impl Fn(char) -> bool) -> bool {
 }
 
 fn check_rules(case: &Case) -> Result<(), &'static str> {
+    check_events(&case.labels)?;
     let lower = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit();
     if !shape(&case.id, 120, |c| lower(c) || c == '-') {
         return Err("id_shape");
@@ -323,7 +327,76 @@ fn all_reserved(input: &MessageInput) -> bool {
             .iter()
             .filter_map(|m| m.origin.as_deref()),
     );
+    if let Some(o) = input.invitation.as_ref().and_then(|i| i.organizer.as_ref()) {
+        names.push(domain_of(&o.address));
+    }
     names.into_iter().all(reserved_name)
+}
+
+fn label_time(s: &str) -> bool {
+    let (date, time) = match s.split_once('T') {
+        Some((d, t)) => (d, Some(t)),
+        None => (s, None),
+    };
+    let b = date.as_bytes();
+    let date_ok = b.len() == 10
+        && b.get(4) == Some(&b'-')
+        && b.get(7) == Some(&b'-')
+        && b.iter()
+            .enumerate()
+            .all(|(i, c)| i == 4 || i == 7 || c.is_ascii_digit());
+    let time_ok = time.is_none_or(|t| {
+        let tb = t.as_bytes();
+        tb.len() == 5
+            && tb.get(2) == Some(&b':')
+            && tb
+                .iter()
+                .enumerate()
+                .all(|(i, c)| i == 2 || c.is_ascii_digit())
+    });
+    date_ok && time_ok
+}
+
+fn check_events(labels: &crate::Labels) -> Result<(), &'static str> {
+    use crate::case::{CONFIDENCES, EVENT_CHANGES, EVENT_KINDS, EVENT_SOURCES, EVENT_WITHHELD};
+    if let Some(w) = &labels.events_withheld {
+        if !EVENT_WITHHELD.contains(&w.as_str()) {
+            return Err("events_withheld");
+        }
+        if labels.events.as_ref().is_some_and(|e| !e.is_empty()) {
+            return Err("events_withheld_with_events");
+        }
+    }
+    for e in labels.events.iter().flatten() {
+        if !EVENT_KINDS.contains(&e.kind.as_str()) {
+            return Err("event_kind");
+        }
+        if e.change
+            .as_deref()
+            .is_some_and(|c| !EVENT_CHANGES.contains(&c))
+        {
+            return Err("event_change");
+        }
+        if !EVENT_SOURCES.contains(&e.source.as_str()) {
+            return Err("event_source");
+        }
+        if !label_time(&e.start) || e.end.as_deref().is_some_and(|t| !label_time(t)) {
+            return Err("event_time");
+        }
+        if !CONFIDENCES.contains(&e.confidence.as_str()) {
+            return Err("event_confidence");
+        }
+        if e.zone.is_empty() || e.zone.len() > 70 {
+            return Err("event_zone");
+        }
+    }
+    if let Some(sig) = &labels.signature
+        && sig.role.is_none()
+        && sig.organization.is_none()
+    {
+        return Err("signature_empty");
+    }
+    Ok(())
 }
 
 /// `host` is `domain` or a name under it.

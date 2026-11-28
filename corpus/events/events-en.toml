@@ -1,0 +1,234 @@
+# Hand-written event and signature cases, 2026-11-28 (bento-events, bento-contacts). Scored only
+# by the events part of `bento-eval gate`; their class labels are a careful reading and are not
+# scored. Every message, person, brand, domain and code here is invented.
+format = "bento-corpus/1"
+
+[[case]]
+id = "events-en-invite-organizer"
+lang = "en"
+family = "events"
+template = "events/itip_request_from_organizer"
+subject = "Invitation: Quarterly planning @ Sun 14 Mar 2027 10:00 - 11:30 (CET)"
+locale = "en"
+fresh = true
+sender = { address = "anna@example.com", name = "Anna Petrova", domain = "example.com", registrable = "example.com", return_path = "example.com" }
+auth = { trust = "aligned", domain = "example.com", dkim = ["example.com"], spam = "clean" }
+attachments = { total = 1, calendar = true }
+invitation = { method = "request", uid = "plan-2027-q1@example.com", sequence = 0, summary = "Quarterly planning", organizer = "anna@example.com", organizer_name = "Anna Petrova", start = "2027-03-14T10:00:00", end = "2027-03-14T11:30:00", tz = "Europe/Berlin", location = "Room 4, Example Tower", attendees = 5 }
+blocks = [
+  { text = "Anna Petrova has invited you to Quarterly planning." },
+  { text = "Please let me know if the time works for you." },
+]
+
+[case.labels]
+primary = "events.invitation"
+events = [
+  { kind = "meeting", source = "invitation", start = "2027-03-14T10:00", end = "2027-03-14T11:30", zone = "Europe/Berlin", confidence = "certain", place = "Room 4, Example Tower", title = "Quarterly planning" },
+]
+
+[[case]]
+id = "events-en-invite-update"
+lang = "en"
+family = "events"
+template = "events/itip_request_update"
+subject = "Updated invitation: Quarterly planning"
+locale = "en"
+fresh = true
+sender = { address = "anna@example.com", name = "Anna Petrova", domain = "example.com", registrable = "example.com", return_path = "example.com" }
+auth = { trust = "aligned", domain = "example.com", dkim = ["example.com"], spam = "clean" }
+attachments = { total = 1, calendar = true }
+invitation = { method = "request", uid = "plan-2027-q1@example.com", sequence = 2, summary = "Quarterly planning", organizer = "anna@example.com", start = "2027-03-15T09:00:00Z", end = "2027-03-15T10:30:00Z", location = "Room 4, Example Tower", attendees = 5 }
+blocks = [
+  { text = "This event has been changed: the meeting moves to Monday morning." },
+]
+
+[case.labels]
+primary = "events.invitation"
+events = [
+  { kind = "meeting", change = "update", source = "invitation", start = "2027-03-15T09:00", end = "2027-03-15T10:30", zone = "utc", confidence = "certain", place = "Room 4, Example Tower", title = "Quarterly planning" },
+]
+
+[[case]]
+id = "events-en-invite-cancel"
+lang = "en"
+family = "events"
+template = "events/itip_cancel"
+subject = "Canceled: Quarterly planning"
+locale = "en"
+fresh = true
+sender = { address = "anna@example.com", name = "Anna Petrova", domain = "example.com", registrable = "example.com", return_path = "example.com" }
+auth = { trust = "aligned", domain = "example.com", dkim = ["example.com"], spam = "clean" }
+attachments = { total = 1, calendar = true }
+invitation = { method = "cancel", uid = "plan-2027-q1@example.com", sequence = 3, summary = "Quarterly planning", organizer = "anna@example.com", start = "2027-03-15T09:00:00Z", status = "cancelled", attendees = 5 }
+blocks = [
+  { text = "This event has been canceled." },
+]
+
+[case.labels]
+primary = "events.invitation"
+events = [
+  { kind = "meeting", change = "cancel", source = "invitation", start = "2027-03-15T09:00", zone = "utc", confidence = "certain", title = "Quarterly planning" },
+]
+
+[[case]]
+id = "events-en-invite-reply"
+lang = "en"
+family = "events"
+template = "events/itip_reply"
+subject = "Accepted: Quarterly planning"
+locale = "en"
+fresh = true
+sender = { address = "max@example.org", name = "Max Mustermann", domain = "example.org", registrable = "example.org", return_path = "example.org" }
+auth = { trust = "aligned", domain = "example.org", dkim = ["example.org"], spam = "clean" }
+attachments = { total = 1, calendar = true }
+invitation = { method = "reply", uid = "plan-2027-q1@example.com", sequence = 0, summary = "Quarterly planning", organizer = "anna@example.com", start = "2027-03-14T10:00:00", tz = "Europe/Berlin", attendees = 1 }
+blocks = [
+  { text = "Max Mustermann has accepted this invitation." },
+]
+
+[case.labels]
+primary = "events.invitation"
+events = []
+
+[[case]]
+id = "events-en-invite-calendar-service"
+lang = "en"
+family = "events"
+template = "events/itip_request_via_service"
+subject = "Invitation: Design review"
+locale = "en"
+fresh = true
+header = ["noreply"]
+sender = { address = "calendar-notification@calendar.example.net", name = "Boris Ivanov (via Calendar)", domain = "calendar.example.net", registrable = "example.net", return_path = "example.net" }
+auth = { trust = "aligned", domain = "example.net", dkim = ["example.net"], spam = "clean" }
+attachments = { total = 1, calendar = true }
+invitation = { method = "request", uid = "design-review-7@example.org", sequence = 0, summary = "Design review", organizer = "boris@example.org", organizer_name = "Boris Ivanov", start = "2027-05-03T14:00:00", end = "2027-05-03T15:00:00", tz = "America/New_York", location = "Video call", attendees = 3 }
+blocks = [
+  { text = "Boris Ivanov has invited you to the following event." },
+]
+
+[case.labels]
+primary = "events.invitation"
+events = [
+  { kind = "meeting", source = "invitation", start = "2027-05-03T14:00", end = "2027-05-03T15:00", zone = "America/New_York", confidence = "possible", place = "Video call", title = "Design review" },
+]
+
+[[case]]
+id = "events-en-flight"
+lang = "en"
+family = "travel"
+template = "events/flight_reservation"
+subject = "Your Example Air booking K7QX2M"
+locale = "en"
+fresh = true
+header = ["noreply", "structured"]
+sender = { address = "bookings@mail.example-air.example", name = "Example Air", domain = "mail.example-air.example", registrable = "example-air.example", return_path = "example-air.example" }
+auth = { trust = "aligned", domain = "example-air.example", dkim = ["example-air.example"], spam = "clean" }
+reservations = [
+  { kind = "flight", status = "confirmed", reference = "K7QX2M", name = "EA 101", provider = "Example Air", start = "2027-04-02T07:40:00", end = "2027-04-02T09:55:00", tz = "Europe/Berlin", end_tz = "Europe/Lisbon", from = "Berlin (BER)", to = "Lisbon (LIS)" },
+]
+blocks = [
+  { text = "Thank you for flying with Example Air." },
+  { text = "Booking reference: K7QX2M" },
+  { text = "EA 101 Berlin (BER) to Lisbon (LIS), 2 April 2027, departs 07:40, arrives 09:55." },
+]
+
+[case.labels]
+primary = "travel.flight"
+events = [
+  { kind = "flight", source = "reservation", start = "2027-04-02T07:40", end = "2027-04-02T09:55", zone = "Europe/Berlin", confidence = "likely", confirmation = "K7QX2M", place = "Berlin (BER)", title = "EA 101" },
+]
+
+[[case]]
+id = "events-en-hotel"
+lang = "en"
+family = "travel"
+template = "events/lodging_reservation"
+subject = "Your stay at Tailspin Hotels Lisbon is confirmed"
+locale = "en"
+fresh = true
+header = ["noreply", "structured"]
+sender = { address = "stay@tailspin-hotels.example", name = "Tailspin Hotels", domain = "tailspin-hotels.example", registrable = "tailspin-hotels.example", return_path = "tailspin-hotels.example" }
+auth = { trust = "aligned", domain = "tailspin-hotels.example", dkim = ["tailspin-hotels.example"], spam = "clean" }
+reservations = [
+  { kind = "lodging", status = "confirmed", reference = "TH-48213", name = "Tailspin Hotels Lisbon", provider = "Tailspin Hotels", start = "2027-04-02", end = "2027-04-05", from = "Rua Example 1, Lisbon" },
+]
+blocks = [
+  { text = "Your reservation is confirmed." },
+  { text = "Confirmation number: TH-48213" },
+  { text = "Check-in: 2 April 2027. Check-out: 5 April 2027." },
+]
+
+[case.labels]
+primary = "travel.lodging"
+events = [
+  { kind = "lodging", source = "reservation", start = "2027-04-02", end = "2027-04-05", zone = "all_day", confidence = "certain", confirmation = "TH-48213", place = "Rua Example 1, Lisbon", title = "Tailspin Hotels Lisbon" },
+]
+
+[[case]]
+id = "events-en-text-invite"
+lang = "en"
+family = "person"
+template = "events/plain_text_labels"
+subject = "Re: Project review"
+locale = "en"
+fresh = true
+header = ["reply"]
+sender = { address = "anna@example.com", name = "Anna Petrova", domain = "example.com", registrable = "example.com", return_path = "example.com" }
+auth = { trust = "aligned", domain = "example.com", dkim = ["example.com"], spam = "clean" }
+blocks = [
+  { text = "Hi Max," },
+  { text = "Let's go through the project together.\nWhat: Project review\nWhen: 14 March 2027 10:00–11:30 UTC+1\nWhere: Meeting room 4, Example Tower" },
+  { text = "Best regards,\nAnna Petrova\nHead of Finance\nExample Logistics" },
+]
+
+[case.labels]
+primary = "person.direct"
+events = [
+  { kind = "meeting", source = "text", start = "2027-03-14T10:00", end = "2027-03-14T11:30", zone = "+01:00", confidence = "likely", place = "Meeting room 4, Example Tower", title = "Project review" },
+]
+signature = { role = "Head of Finance", organization = "Example Logistics" }
+
+[[case]]
+id = "events-en-text-abbreviation"
+lang = "en"
+family = "person"
+template = "events/plain_text_abbreviation"
+subject = "Call with the Lisbon team"
+locale = "en"
+fresh = true
+sender = { address = "anna@example.com", name = "Anna Petrova", domain = "example.com", registrable = "example.com", return_path = "example.com" }
+auth = { trust = "aligned", domain = "example.com", dkim = ["example.com"], spam = "clean" }
+blocks = [
+  { text = "Hi all, quick call to align on the launch." },
+  { text = "When: 2027-06-01 16:00 IST\nWhere: Video call" },
+  { text = "Thanks\n--\nAnna Petrova\nSenior Engineer | Example Logistics" },
+]
+
+[case.labels]
+primary = "person.direct"
+events = [
+  { kind = "meeting", source = "text", start = "2027-06-01T16:00", zone = "abbr:IST", confidence = "possible", place = "Video call", title = "Call with the Lisbon team" },
+]
+signature = { role = "Senior Engineer", organization = "Example Logistics" }
+
+[[case]]
+id = "events-en-newsletter-mention"
+lang = "en"
+family = "marketing"
+template = "events/newsletter_no_event"
+subject = "This week at Fourth Coffee"
+locale = "en"
+fresh = true
+header = ["list_id", "unsubscribe", "esp", "feedback_id", "precedence_bulk"]
+sender = { address = "news@mail.fourth-coffee.example", name = "Fourth Coffee", domain = "mail.fourth-coffee.example", registrable = "fourth-coffee.example", return_path = "fourth-coffee.example" }
+auth = { trust = "aligned", domain = "fourth-coffee.example", dkim = ["fourth-coffee.example"], spam = "clean" }
+blocks = [
+  { text = "New autumn blends are here." },
+  { text = "Our tasting day is on 14 March 2027 at 10:00 in every shop." },
+  { text = "Unsubscribe from these emails", footer = true },
+]
+
+[case.labels]
+primary = "marketing.newsletter"
+events = []

@@ -122,3 +122,17 @@ Questions of `peleda-insight` before the merge, numbered on from 54 (they were 1
 
 78. **`header.b` in `Authentication-Results` facts.** `AuthMethodResult` carries no `header.b`, so a DKIM pass cannot be bound to one `DKIM-Signature`; trust and one-click therefore refuse whenever any signature of the passing domain has `l=` or does not cover the needed fields, or any signature is unreadable (DECISIONS 12 and 19). *Recommended: add `header.b` (its first `B_PREFIX_LEN` base64 characters) to `AuthMethodResult` in `rinse-mail`, then align and sign one-click only through the signature whose `b_prefix` matches.*
 79. **Provider `Authentication-Results` without Pellet's DKIM.** Since decision 46, a trusted `Authentication-Results` aligns only together with Pellet's own DKIM pass, because the fields reach insight as facts from the content worker. A device in standalone mode without DNS therefore gets at most `Unverified` from its provider's verdict. *Recommended: have the host parse the topmost `TrustPolicy::top_fields()` `Authentication-Results` fields itself with a small bounded parser outside the worker, pass them in `TrustEvidence`, and accept those instead of the worker's.*
+
+## Calendars and contacts (2026-11-28)
+
+Open points of DECISIONS 65 to 74. Each says what the code does now; the default holds until the maintainer decides.
+
+80. **The end's zone of an invitation.** `rinse-mail`'s `InvitationFacts` carries only the `TZID` of `DTSTART`; bento's `Invitation::end_time_zone` exists but the adapter can only leave it `None` (same zone as the start). *Default: same zone; ask `rinse-mail` for `end_time_zone` and the first `RRULE` as a flag.*
+81. **Zones of schema.org reservations.** `rinse-mail` gives `When::Local` for times without an offset and no zone; flights then become floating times with `floating_time`. *Default: keep floating; a later airport-to-zone table (open data) could fill `time_zone` in the adapter.*
+82. **`Relayed` and `Unknown` senders.** Both withhold events today, so a device without trusted authentication results proposes nothing. *Default: strict; alternative: allow `Relayed` with confidence capped at `Possible`.*
+83. **Text proposals in more languages.** Labels and cues cover en, ru, de, fr, es; other languages give text proposals only in travel, event and appointment classes. *Default: grow the table with the language waves of PLAN.*
+84. **Move the event phrases into the lexicon** as concepts (`event_when`, `event_where`, `invite_cue`), together with the date roles of QUESTIONS 47. *Default: keep them in `bento-events` until the next lexicon version bump, then move them in the same change.*
+85. **`extract-dates` reads `GMT-25` as `GMT`.** An invalid offset after a zone name is dropped and the zone kept; `bento-events` refuses such text, but other consumers of `DateTime` entities do not. *Default: fix in `extract-dates` with a regression case in its own change (it moves the golden snapshot).*
+86. **Generated event cases.** `corpus/events/` holds 21 hand-written cases; event templates in the generator (with holdout) would measure recall. *Default: add templates for invitations, bookings and plain-text invites in en and ru in a corpus change of its own.*
+87. **Where proposals and candidates run.** Both are pure and cheap; they can run on the node (once per message, replicated) or on each device. *Default: on the node beside `Analyzer::analyze`, results replicated with the analysis; devices re-run only after a version change.*
+

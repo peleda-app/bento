@@ -5,8 +5,8 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use bento_corpus::{
-    Case, DEFAULT_SEED, check, generated_files, holdout_ids, holtmail, layout_files, load_split,
-    stats, write_files,
+    Case, DEFAULT_SEED, check, generated_files, holdout_ids, holtmail, layout_files, load_events,
+    load_split, stats, write_files,
 };
 
 const USAGE: &str = "usage:
@@ -96,11 +96,19 @@ fn run_check(args: &Args) -> Result<(), String> {
         );
     }
     let owned: Vec<Case> = all.into_iter().cloned().collect();
+    let events = load_events(&dir, &split).map_err(|e| e.to_string())?;
+    for case in &events {
+        if let Err(e) = check(case) {
+            failures += 1;
+            eprintln!("{e}");
+        }
+    }
     println!(
-        "train {}, holdout {}, regressions {}",
+        "train {}, holdout {}, regressions {}, events {}",
         split.train.len(),
         split.holdout.len(),
-        split.regressions.len()
+        split.regressions.len(),
+        events.len()
     );
     print!("{}", stats(&owned));
     if failures > 0 {

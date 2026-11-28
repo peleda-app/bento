@@ -93,10 +93,14 @@ Everything above per split (train, holdout, regressions), and within each split 
 
    A target whose metric is undefined on the slice (no labels; for a precision, nothing found) does not apply.
 3. **Baseline**: no tracked rate drops by more than 0.5 percentage points against `baseline.json`.
+4. **Events** (`run_events`, `events_failures`): `bento-events` and `bento-contacts::read_signature` run over every case of the split and of `corpus/events/`. Zero tolerance, over all of them: `events_untrusted` (a proposal for a case with a sender that is not aligned, a `Suspicious` verdict, a labelled impersonation, `negative = "unaligned"`, or the tags K1, K5, K6, K7) and `signature_untrusted` are 0. Every labelled case under `corpus/events/` gives exactly its `events` (kind, change, source, start, end, zone, confidence, and confirmation, place and title when labelled), its `events_withheld` and its `signature`; otherwise `Failure::Events`. `bento-eval events` prints the counts per source and withheld reason, and the failing ids with the first differing field name.
 
 The golden snapshot is the fourth check of EVALUATION; it is a cargo test (`tests/snapshot.rs`), not part of the `gate` command.
 
 ## Files
+
+`corpus/events/` holds the hand-written event and signature cases; only the events part reads them.
+
 
 | File | What |
 | --- | --- |

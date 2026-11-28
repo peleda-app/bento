@@ -7,12 +7,13 @@ use std::process::ExitCode;
 
 use bento_eval::{
     Baseline, SplitName, analyzer, default_baseline_path, default_corpus_dir, default_golden_path,
-    gate, render_failures, render_report, run, snapshot,
+    events_failures, gate, render_failures, render_report, run, run_events, snapshot,
 };
 
 const USAGE: &str = "usage:
   bento-eval report [--json PATH] [--reveal] [--corpus DIR]
   bento-eval gate [--baseline PATH] [--corpus DIR]
+  bento-eval events [--corpus DIR]
   bento-eval baseline [--baseline PATH] [--corpus DIR]
   bento-eval failures --split train|holdout|regressions [--kind KIND] [--reveal] [--corpus DIR]
   bento-eval snapshot [--golden PATH] [--corpus DIR]
@@ -81,10 +82,34 @@ fn command(args: &Args) -> Result<ExitCode, String> {
     let corpus = args.corpus.clone().unwrap_or_else(default_corpus_dir);
     let baseline_path = args.baseline.clone().unwrap_or_else(default_baseline_path);
     let known = [
-        "report", "gate", "baseline", "failures", "snapshot", "explain",
+        "report", "gate", "baseline", "failures", "snapshot", "explain", "events",
     ];
     if !known.contains(&args.command.as_str()) {
         return Err(format!("unknown command {}\n{USAGE}", args.command));
+    }
+    if args.command == "events" {
+        let r = run_events(&corpus).map_err(|e| e.to_string())?;
+        println!("cases {}, labelled events cases {}", r.cases, r.labelled);
+        for (source, n) in &r.proposals {
+            println!("proposals from {source}: {n}");
+        }
+        for (reason, n) in &r.withheld {
+            println!("withheld {reason}: {n}");
+        }
+        for id in &r.untrusted {
+            println!("untrusted proposal: {id}");
+        }
+        for id in &r.signature_untrusted {
+            println!("untrusted signature: {id}");
+        }
+        for (id, field) in &r.failed {
+            println!("FAIL {id}: {field}");
+        }
+        return Ok(if events_failures(&r).is_empty() {
+            ExitCode::SUCCESS
+        } else {
+            ExitCode::from(1)
+        });
     }
     if args.command == "explain" {
         return explain(&corpus, args.id.as_deref().ok_or("explain needs --id ID")?);
@@ -110,7 +135,9 @@ fn command(args: &Args) -> Result<ExitCode, String> {
                 .map_err(|e| format!("{}: {e}", baseline_path.display()))?;
             let baseline = Baseline::from_json(&text)
                 .ok_or_else(|| format!("{}: not a baseline", baseline_path.display()))?;
-            let (failures, missing) = gate(&evaluation.report, &baseline);
+            let (mut failures, missing) = gate(&evaluation.report, &baseline);
+            let events = run_events(&corpus).map_err(|e| e.to_string())?;
+            failures.extend(events_failures(&events));
             for key in &missing {
                 println!("note: baseline {key} is no longer defined");
             }

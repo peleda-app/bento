@@ -90,7 +90,7 @@ Status lines are as of 2026-11-25, after implementation waves 1 and 2, two adver
 8. **Optional model scorer.** `classify-model` behind the `bento-classify` contract with bounded influence; a spike comparing a linear model over hashed features with a small quantized encoder, on-device only, judged against the rules baseline on the corpus. Only if it beats the baseline on non-security classes without moving any security metric.
    *Status:* not started; the classify contract already bounds model votes.
 9. **Later.** Calendar invitations and event entities (from `rinse-mail`'s invitation facts), bills and due dates, subscription renewals and trials ending, government and tax notices, more carriers, more languages.
-   *Status:* not started.
+   *Status:* calendar invitations and events started 2026-11-28 for v1: `bento-input` carries `Invitation` and `ReservationFact`, `bento-events` gives event proposals behind a trust gate, `bento-contacts` (insight layer) gives contact candidates and signature hints, with `corpus/events/` in the gate and three fuzz targets ([CALENDARS-CONTACTS.md](CALENDARS-CONTACTS.md), DECISIONS 65 to 74, QUESTIONS 80 to 87). Not wired into `rowboat` or `app` yet. The rest is not started.
 
 ### Insight
 

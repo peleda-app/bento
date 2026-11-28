@@ -18,6 +18,9 @@ path = "src/main.rs"
 [dependencies]
 bento.workspace = true
 bento-corpus.workspace = true
+bento-contacts.workspace = true
+bento-events.workspace = true
+bento-input.workspace = true
 bento-classify-rules.workspace = true
 bento-extract.workspace = true
 serde.workspace = true

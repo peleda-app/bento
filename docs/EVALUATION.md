@@ -97,6 +97,10 @@ The golden snapshot `apps/bento-eval/golden/analysis.jsonl` holds one JSON line 
 
 When the gate fails, change rules or tables, never labels, unless the label itself is wrong; a label change is its own reviewed change.
 
+### Events
+
+`corpus/events/` holds hand-written cases in the same format with calendar facts (`invitation`, `reservations`) and labels `events`, `events_withheld` and `signature` (format in `apps/bento-corpus/docs/README.md`). They are loaded by `load_events` beside the split, checked by `bento-corpus check`, never part of train, holdout or regressions, and scored only by the events part of `bento-eval gate` (`apps/bento-eval/docs/README.md` "The gate", item 4), which also runs two zero-tolerance metrics over the whole corpus: no event proposal and no signature hint for any attacker-controlled case. On 2026-11-28: 21 cases (17 en, 4 ru), 0 failures; over all 2,927 cases 6 invitation, 38 reservation and 64 text proposals, 709 messages withheld (539 untrusted, 149 impersonation, 21 spam), 0 untrusted proposals or hints.
+
 ### Commands
 
 `mise exec -- cargo run -p bento-eval -- <command>`:
@@ -170,6 +174,8 @@ Planned cargo-fuzz targets, run for a short time in CI on every change and for h
 - `verify_analysis`: arbitrary `Analysis` against arbitrary input (the lying-peer path).
 
 Crashes become regression tests. Corpus seeds come from the invented corpus.
+
+Built so far for layer 2 (2026-11-28): `events_text` (clock, zone and labelled-line scanners and the event planner over arbitrary text), `events_facts` (postcard-decoded `Invitation` and `ReservationFact` values through `verify` and the planner) and `contacts` (signature reader, reply links and contact candidates over arbitrary text).
 
 ## Load and resource tests
 

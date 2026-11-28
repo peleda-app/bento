@@ -4,7 +4,7 @@ Read [docs/RULES.md](docs/RULES.md) first: the rules of every repository of the 
 
 bento is the one repository for understanding mail. Given a message `rinse-mail` has turned into the safe document model and checked facts, and Pellet's verdict, it says what the message is, extracts what the person needs from it with security grades, and decides what to do about it: trust, notifications, categories, people, summaries. It never parses raw message bytes, never runs a language model of its own and has no I/O of its own. Its users are `app` and `rowboat`, which compose it, store its outputs and deliver notifications.
 
-Status: classification and extraction (two contracts, `input`, `text`, `lexicon`, `taxonomy`, `brands`, `run`, eight extractors, the rules classifier, the `bento` facade, the corpus apps) pass the corpus gate; the insight layer (insight phases 0 to 8 of PLAN, as libraries) is built; the `domains` crate, the signed tables, `apps/bento-builder`, layer 2's fuzz targets and the replacement of insight's extractors by layer 2 (PLAN "Replacing insight's extractors") are not; nothing is published. Run `mise run check` before considering a change done. License: MIT OR Apache-2.0; contributions are signed off with the DCO.
+Status: classification and extraction (two contracts, `input`, `text`, `lexicon`, `taxonomy`, `brands`, `run`, eight extractors, the rules classifier, the `bento` facade, the corpus apps) pass the corpus gate; the insight layer (insight phases 0 to 8 of PLAN, as libraries) is built; calendars and contacts from mail (`events`, `contacts`, calendar facts in `input`, `corpus/events/`, three fuzz targets; [docs/CALENDARS-CONTACTS.md](docs/CALENDARS-CONTACTS.md)) are built and not wired into any host yet; the `domains` crate, the signed tables, `apps/bento-builder`, fuzz targets for layer 2's analyzer and extractors and the replacement of insight's extractors by layer 2 (PLAN "Replacing insight's extractors") are not; nothing is published. Run `mise run check` before considering a change done. License: MIT OR Apache-2.0; contributions are signed off with the DCO.
 
 ## Layers
 
@@ -23,8 +23,8 @@ rinse-mail ──► Rendered + MessageFacts ──► 1. input boundary ──�
 
 - `crates/*`: contracts, implementations and libraries of all three layers
 - `apps/bento-corpus`, `apps/bento-eval`: the corpus tools, the only binaries
-- `corpus/`: the invented evaluation corpus (train, holdout, regressions)
-- `fuzz/`: fuzz targets (insight's four so far), own workspace and nightly
+- `corpus/`: the invented evaluation corpus (train, holdout, regressions, events)
+- `fuzz/`: fuzz targets (insight's four, `events_text`, `events_facts`, `contacts`), own workspace and nightly
 - `docs/`: project-wide docs; every crate and app also has its own `docs/README.md`
 
 Crate directories drop the prefix, package names keep it: `crates/extract-code` is `bento-extract-code`, `crates/insight-view` is `bento-insight-view`, the facade `crates/bento` is `bento`.

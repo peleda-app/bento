@@ -21,6 +21,9 @@ Dependencies: `serde` (the types serialize, for fixtures, the corpus and hints b
 | `MachineCode`, `MachineField` | A code from `One-Time-Code` (draft-wells) or `OTP-Token` (draft-goto): the code, its bound origin and whether the field is covered by an aligned DKIM signature. |
 | `ContentFindings` | Whether hidden content was removed, and after which blocks (ascending). |
 | `AttachmentSummary` | Counts by class (total, executable, archive, document), calendar and pass presence. |
+| `Invitation`, `Organizer`, `CalendarMethod`, `EventStatus` | The first event of the first calendar part as `rinse-mail`'s `InvitationFacts` carries it: method, `UID`, `SEQUENCE`, summary, organizer (address and `CN`, never evidence), start and end, the start's zone (`time_zone`) and the end's when it differs (`end_time_zone`), location, status, attendee count, `below_forward`. Serde-defaulted and skipped when absent (`MessageInput::invitation`). |
+| `ReservationFact`, `ReservationStatus` | A schema.org reservation with kind, status, reference, name, provider, start, end, their zones, from, to and `below_forward`, at most `MAX_RESERVATIONS` (`MessageInput::reservations`, skipped when empty). `StructuredItem::Reservation` stays as it was. |
+| `When`, `CalendarDate`, `LocalDateTime` | `Instant(unix seconds)`, `Local(wall clock)`, `Date(day)` within the years `MIN_YEAR` (1970) to `MAX_YEAR` (2200), as in `rinse-mail`; `is_valid`, `unix_days`, `from_unix_days`, `naive_seconds`, `from_instant`, `days_in_month`. |
 | `HeaderSignal`, `HeaderSignals` | A bit set of header signals (`list_id`, `list_post`, `list_post_no`, `unsubscribe`, `unsubscribe_post`, `precedence_bulk`, `auto_submitted`, `auto_replied`, `feedback_id`, `esp`, `noreply`, `forward_marker`, `structured`, `reply`). Bit positions are stored by hosts, append-only, never reused, and match Holtmail's and the insight layer's. Unknown bits survive a serde round trip, so a newer build's value keeps its meaning through an older one. |
 
 ### `verify(&MessageInput) -> Result<(), VerifyError>`
@@ -35,7 +38,8 @@ Passing means:
 - a link's `host`, when set, is the host of its `href` as `href_host` reads it (scheme `http` or `https`, user information, port, one trailing dot and letter case ignored, percent escapes not decoded); an adapter whose URL parser finds another host sets `host` to `None`, which makes the link inert for security purposes;
 - `Sender::domain`, when set with an address, is the address's domain;
 - every index (`links.block`, `structured.action.link`, `findings.hidden_after`) points into its list, and `hidden_after` is strictly ascending;
-- machine codes are 1 to 64 ASCII letters, digits, `-` or `_`; currencies are three uppercase letters; the locale hint is lowercase letters, digits and `-`.
+- machine codes are 1 to 64 ASCII letters, digits, `-` or `_`; currencies are three uppercase letters; the locale hint is lowercase letters, digits and `-`;
+- an invitation's `UID` is 1 to 255 bytes of printable ASCII, its summary, location and organizer name are one line of at most 800 characters, its organizer address is an address; every `When` is valid; every zone passes `is_zone_identifier` (1 to 64 bytes of ASCII letters, digits, `/`, `_`, `-`, `+`, `.`, `:` and inner single spaces, so Windows zone names pass); at most 8 reservations, whose reference is an identifier and whose names and places are names.
 
 `verify` is pure and linear in the input size, and never panics. `VerifyError` names the field and the rule (`TooMany`, `TooLong`, `Character`, `NotNfc`, `Url`, `Domain`, `Index`, `Format`), never content.
 
@@ -58,6 +62,9 @@ Passing means:
 | `MAX_UNSUBSCRIBE_TARGETS` | 4 |
 | `MAX_STRUCTURED` | 16 |
 | `MAX_MACHINE_CODES` | 2 |
+| `MAX_RESERVATIONS` | 8 |
+| `MAX_ZONE_BYTES` | 64 |
+| `MAX_UID_BYTES` | 255 |
 | `MAX_IDENTIFIER_CHARS` | 64 |
 | `MAX_NAME_CHARS` | 200 |
 | `MAX_HIDDEN_MARKS` | 64 |

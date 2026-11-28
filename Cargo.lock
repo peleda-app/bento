@@ -125,6 +125,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "bento-contacts"
+version = "0.0.0"
+dependencies = [
+ "bento-brands",
+ "bento-extract",
+ "bento-input",
+ "bento-insight-view",
+ "bento-people",
+ "bento-text",
+ "blake3",
+ "proptest",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "bento-corpus"
 version = "0.0.0"
 dependencies = [
@@ -145,13 +161,36 @@ version = "0.0.0"
 dependencies = [
  "bento",
  "bento-classify-rules",
+ "bento-contacts",
  "bento-corpus",
+ "bento-events",
  "bento-extract",
+ "bento-input",
  "bento-text",
  "proptest",
  "serde",
  "serde_json",
  "thiserror",
+]
+
+[[package]]
+name = "bento-events"
+version = "0.0.0"
+dependencies = [
+ "bento",
+ "bento-brands",
+ "bento-extract",
+ "bento-input",
+ "bento-lexicon",
+ "bento-run",
+ "bento-taxonomy",
+ "bento-text",
+ "blake3",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "toml",
 ]
 
 [[package]]

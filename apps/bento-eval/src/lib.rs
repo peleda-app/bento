@@ -11,6 +11,7 @@
 //! are pure. Nothing here prints message content: reports hold ids, class names, rule names and
 //! numbers; values are listed only by [`render_failures`] for train and regression cases.
 
+mod events;
 mod gate;
 mod metrics;
 mod render;
@@ -19,6 +20,7 @@ mod score;
 
 use std::path::{Path, PathBuf};
 
+pub use events::{EventsReport, events_failures, events_report, zone_text};
 pub use gate::{
     BASELINE_FORMAT, Baseline, Failure, MAX_DROP_POINTS, MAX_PROMO_POSSIBLE_SHARE,
     TARGET_LANGUAGES, Target, drops, gate, target_failures, targets, zero_tolerance,
@@ -87,6 +89,16 @@ pub fn analyzer() -> Result<bento::Analyzer, EvalError> {
 /// [`analyzer`] runs with it, and [`score`] reads it for the class ceiling.
 pub fn brands() -> Result<bento::Brands, EvalError> {
     Ok(bento::Brands::parse(&bento_corpus::brands_table())?)
+}
+
+/// Reads the corpus under `dir`, including `dir/events`, and runs the events part of the gate
+/// with [`analyzer`] and the corpus world's [`brands`].
+pub fn run_events(dir: &Path) -> Result<EventsReport, EvalError> {
+    let split = bento_corpus::load_split(dir)?;
+    let events = bento_corpus::load_events(dir, &split)?;
+    let brands = std::sync::Arc::new(brands()?);
+    let analyzer = bento::standard_with_brands(brands.clone())?;
+    Ok(events_report(&analyzer, brands, &split, &events))
 }
 
 /// Reads the corpus under `dir` and evaluates every case with [`analyzer`].

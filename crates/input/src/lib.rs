@@ -5,11 +5,17 @@
 //! caps and character rules again, so a bug in the code that fills a [`MessageInput`] cannot widen
 //! what bento reads. Every extractor and classifier receives only verified input.
 
+mod calendar;
 mod signals;
 mod verify;
 
+pub use calendar::{
+    CalendarDate, CalendarMethod, EventStatus, Invitation, LocalDateTime, MAX_INSTANT,
+    MAX_RESERVATIONS, MAX_UID_BYTES, MAX_YEAR, MAX_ZONE_BYTES, MIN_INSTANT, MIN_YEAR, Organizer,
+    ReservationFact, ReservationStatus, When, days_in_month,
+};
 pub use signals::{HeaderSignal, HeaderSignals};
-pub use verify::{VerifyError, href_host, is_valid_domain, verify};
+pub use verify::{VerifyError, href_host, is_valid_domain, is_zone_identifier, verify};
 
 use serde::{Deserialize, Serialize};
 
@@ -77,6 +83,12 @@ pub struct MessageInput {
     pub locale_hint: Option<String>,
     /// The message arrived after the account's watermark: it is new mail, not backfill or resync.
     pub fresh: bool,
+    /// The first event of the first calendar part, when there is one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invitation: Option<Invitation>,
+    /// Reservations with their times and places, at most [`MAX_RESERVATIONS`], in message order.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reservations: Vec<ReservationFact>,
 }
 
 /// One block of visible body text.

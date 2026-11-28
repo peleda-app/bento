@@ -53,7 +53,89 @@ pub struct Labels {
     pub unsubscribe: bool,
     /// The message claims a brand its aligned domain does not belong to.
     pub impersonation: bool,
+    /// The event proposals `bento-events` should give, in its order; `None` when the case does not
+    /// label events, `Some` of an empty list when it should give none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub events: Option<Vec<EventLabel>>,
+    /// The `Withheld` name the planner should give (`untrusted`, `spam`, `impersonation`, ...).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub events_withheld: Option<String>,
+    /// What `bento-contacts::read_signature` should give; `None` when not labelled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub signature: Option<SignatureLabel>,
 }
+
+/// One expected event proposal.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EventLabel {
+    /// `EventKind` serde name (`meeting`, `flight`, ...).
+    pub kind: String,
+    /// `Change` serde name; `None` means `add`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub change: Option<String>,
+    /// `Source` serde name (`invitation`, `reservation`, `text`).
+    pub source: String,
+    /// The local start: `YYYY-MM-DDTHH:MM` or `YYYY-MM-DD`.
+    pub start: String,
+    /// The local end in the same form, when one is expected.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub end: Option<String>,
+    /// `utc`, `floating`, `all_day`, an offset `+01:00`, `abbr:<ABBR>` or a zone identifier.
+    pub zone: String,
+    /// `possible`, `likely` or `certain`.
+    pub confidence: String,
+    /// The expected confirmation code.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub confirmation: Option<String>,
+    /// The expected place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub place: Option<String>,
+    /// The expected title.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+}
+
+/// The expected signature hint.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SignatureLabel {
+    /// The expected role.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub role: Option<String>,
+    /// The expected organization.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub organization: Option<String>,
+}
+
+/// `EventKind` serde names.
+pub const EVENT_KINDS: &[&str] = &[
+    "meeting",
+    "flight",
+    "lodging",
+    "train",
+    "bus",
+    "rental_car",
+    "taxi",
+    "event",
+    "restaurant",
+    "appointment",
+];
+/// `Change` serde names.
+pub const EVENT_CHANGES: &[&str] = &["add", "update", "cancel"];
+/// `Source` serde names.
+pub const EVENT_SOURCES: &[&str] = &["invitation", "reservation", "text"];
+/// `Withheld` serde names.
+pub const EVENT_WITHHELD: &[&str] = &[
+    "context",
+    "input",
+    "analysis",
+    "untrusted",
+    "spam",
+    "impersonation",
+];
+/// Confidence serde names.
+pub const CONFIDENCES: &[&str] = &["possible", "likely", "certain"];
 
 /// An expected one-time code.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

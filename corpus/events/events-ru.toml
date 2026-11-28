@@ -1,0 +1,97 @@
+# Hand-written event and signature cases in Russian, 2026-11-28 (bento-events, bento-contacts).
+# Scored only by the events part of `bento-eval gate`. Every message, person, brand, domain and
+# code here is invented.
+format = "bento-corpus/1"
+
+[[case]]
+id = "events-ru-invite-organizer"
+lang = "ru"
+family = "events"
+template = "events/itip_request_from_organizer"
+subject = "Приглашение: Планёрка отдела"
+locale = "ru"
+fresh = true
+sender = { address = "anna@example.ru.example", name = "Анна Петрова", domain = "example.ru.example", registrable = "ru.example", return_path = "ru.example" }
+auth = { trust = "aligned", domain = "ru.example", dkim = ["ru.example"], spam = "clean" }
+attachments = { total = 1, calendar = true }
+invitation = { method = "request", uid = "planerka-17@ru.example", sequence = 0, summary = "Планёрка отдела", organizer = "anna@example.ru.example", organizer_name = "Анна Петрова", start = "2027-03-16T11:00:00", end = "2027-03-16T11:30:00", tz = "Europe/Moscow", location = "Переговорная «Волга»", attendees = 8 }
+blocks = [
+  { text = "Анна Петрова приглашает вас на встречу «Планёрка отдела»." },
+]
+
+[case.labels]
+primary = "events.invitation"
+events = [
+  { kind = "meeting", source = "invitation", start = "2027-03-16T11:00", end = "2027-03-16T11:30", zone = "Europe/Moscow", confidence = "certain", place = "Переговорная «Волга»", title = "Планёрка отдела" },
+]
+
+[[case]]
+id = "events-ru-train"
+lang = "ru"
+family = "travel"
+template = "events/train_reservation"
+subject = "Ваш билет на поезд 752А"
+locale = "ru"
+fresh = true
+header = ["noreply", "structured"]
+sender = { address = "tickets@rail.example", name = "Пример Ж/Д", domain = "rail.example", registrable = "rail.example", return_path = "rail.example" }
+auth = { trust = "aligned", domain = "rail.example", dkim = ["rail.example"], spam = "clean" }
+reservations = [
+  { kind = "train", status = "confirmed", reference = "70412385", name = "Поезд 752А", provider = "Пример Ж/Д", start = "2027-04-10T06:50:00", end = "2027-04-10T10:45:00", tz = "Europe/Moscow", from = "Москва Ленинградская", to = "Санкт-Петербург Московский" },
+]
+blocks = [
+  { text = "Спасибо за покупку!" },
+  { text = "Номер заказа: 70412385" },
+  { text = "Поезд 752А, отправление 10 апреля 2027 в 06:50." },
+]
+
+[case.labels]
+primary = "travel.rail"
+events = [
+  { kind = "train", source = "reservation", start = "2027-04-10T06:50", end = "2027-04-10T10:45", zone = "Europe/Moscow", confidence = "certain", confirmation = "70412385", place = "Москва Ленинградская", title = "Поезд 752А" },
+]
+
+[[case]]
+id = "events-ru-text-invite"
+lang = "ru"
+family = "person"
+template = "events/plain_text_labels"
+subject = "Встреча по бюджету"
+locale = "ru"
+fresh = true
+sender = { address = "anna@ru.example", name = "Анна Петрова", domain = "ru.example", registrable = "ru.example", return_path = "ru.example" }
+auth = { trust = "aligned", domain = "ru.example", dkim = ["ru.example"], spam = "clean" }
+blocks = [
+  { text = "Коллеги, добрый день!" },
+  { text = "Что: Бюджет на второй квартал\nКогда: 18 марта 2027 15:00–16:00 UTC+3\nГде: Переговорная 4" },
+  { text = "С уважением,\nАнна Петрова\nВедущий инженер\nООО «Пример Логистика»\nтел. +7 900 000-00-00" },
+]
+
+[case.labels]
+primary = "person.direct"
+events = [
+  { kind = "meeting", source = "text", start = "2027-03-18T15:00", end = "2027-03-18T16:00", zone = "+03:00", confidence = "likely", place = "Переговорная 4", title = "Бюджет на второй квартал" },
+]
+signature = { role = "Ведущий инженер", organization = "ООО «Пример Логистика»" }
+
+[[case]]
+id = "events-ru-text-cue"
+lang = "ru"
+family = "person"
+template = "events/plain_text_cue"
+subject = "Встреча по проекту"
+locale = "ru"
+fresh = true
+sender = { address = "anna@ru.example", name = "Анна Петрова", domain = "ru.example", registrable = "ru.example", return_path = "ru.example" }
+auth = { trust = "aligned", domain = "ru.example", dkim = ["ru.example"], spam = "clean" }
+blocks = [
+  { text = "Добрый день!" },
+  { text = "Предлагаю встречу 14 марта 2027 в 15:00, обсудим планы." },
+  { text = "Анна" },
+]
+
+[case.labels]
+primary = "person.direct"
+events = [
+  { kind = "meeting", source = "text", start = "2027-03-14T15:00", zone = "floating", confidence = "possible", title = "Встреча по проекту" },
+]

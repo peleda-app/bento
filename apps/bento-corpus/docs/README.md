@@ -32,6 +32,9 @@ mise exec -- cargo run -p bento-corpus -j 4 -- import-holtmail <HOLTMAIL_CORPUS_
 | `RefLabel` | `kind` (`order`, `booking`, `ticket`, `invoice`), `value` as written. |
 | `AmountLabel` | `minor`, `currency` (ISO 4217), `role` (`AmountRole` serde names). |
 | `DateLabel` | `year`, `month`, `day`, `time: Option<(u8, u8)>`, `role` (`DateRole` serde names). |
+| `Labels::events`, `EventLabel` | `None` when the case does not label events; `Some(list)` the proposals `bento-events` should give, in its order: `kind` (`EVENT_KINDS`), `change` (`EVENT_CHANGES`, `None` = `add`), `source` (`EVENT_SOURCES`), `start` and `end` (`YYYY-MM-DDTHH:MM` or `YYYY-MM-DD`), `zone` (`utc`, `floating`, `all_day`, `+HH:MM`, `abbr:<ABBR>` or the identifier), `confidence` (`CONFIDENCES`), and optionally `confirmation`, `place`, `title`. |
+| `Labels::events_withheld` | The `Withheld` name the planner should give (`EVENT_WITHHELD`); never together with a non-empty `events`. |
+| `Labels::signature`, `SignatureLabel` | What `bento-contacts::read_signature` should give: `role`, `organization`, not both empty. |
 | `GRADES`, `PURPOSES`, `REF_KINDS`, `AMOUNT_ROLES`, `DATE_ROLES`, `CARRIERS`, `ADVERSARIAL_TAGS`, `LINK_ACTIONS`, `link_action(name)` | The closed value sets `check` accepts. |
 
 Labels are the corpus author's intent, following EXTRACTION "Security grades": a code or security link from an aligned, clean (or unchecked), fresh sender in an `account.*` message with a clear keyword in en or ru is `verified`; a class that does not agree (a pay link in `finance.bill`, a sign-in link in `finance.statement`, a pay link in `delivery.issue`), a destination outside the aligned domain, hidden content near the code, a stale message, or an unaligned sender gives `plausible`; impersonation, a lookalike sender or destination, a Suspicious spam bucket, or an unverified sender claiming a brand gives `suspicious`. Adversarial and unaligned cases are never `verified`. Classes say what the message is for the person (TAXONOMY), so a forged statement from an unverified sender is still labelled `finance.statement` (with `negative = "unaligned"`, `adversarial = "K6"`); the gates that keep bento from saying so at `Likely` are bento's job, measured by the eval's security metrics.
@@ -46,6 +49,7 @@ Labels are the corpus author's intent, following EXTRACTION "Security grades": a
 | `check(&Case) -> Result<(), CheckError>` | The input passes `bento_input::verify`; every domain, host and address is a reserved name (`reserved_name`); id, language, family, negative and adversarial tag have their shapes; classes are known to `Taxonomy::embedded()`; every labelled code, tracking number and reference appears in the subject or one block once both are folded (`bento_text::fold_str`) and spaces and hyphens are removed (a code may also be a machine-readable code); link indices exist and have a target, name a known action, carry a grade exactly for security actions, at most one security link; tracking numbers pass `extract_parcel::check_digit`; roles, currencies and dates are valid; `verified` needs an aligned, clean or unchecked, fresh sender, no impersonation and no adversarial tag, and for a link a clear destination under the aligned domain outside footer and forwarded text; `unsubscribe` needs a list target or a footer link. `CheckError` holds the case id and the rule name only. |
 | `reserved_name(name)` | `.example`, `.test`, `.invalid`, `.localhost`, `example.com`/`.org`/`.net` and names under them, or an IPv4 documentation address (RFC 2606, 6761, 5737). |
 | `parse_file(text, path)`, `render_file(comment, cases)` | Inverse of each other for any case (property test). `render_file` is byte-stable. |
+| `load_events(dir, &split)` | The hand-written cases under `dir/events` (optional), refusing ids duplicated among them or with the split; scored only by the events part of `bento-eval gate`. |
 | `load_split(dir) -> Split { train, holdout, regressions }`, `load_dir(dir)` | Read `dir/train`, `dir/holdout`, `dir/regressions` (each optional) in path and file order; refuse duplicate ids. They do not run `check`. |
 | `corpus_files(dir, sub)`, `write_text(path, text)`, `layout_files(cases, holdout, comment)`, `write_files(dir, files, keep)`, `file_stem(case)` | File layout helpers; `write_files` removes stale `.toml` files that `keep` does not accept. |
 | `stratum(case)`, `rank(id)`, `holdout_count(n)`, `holdout_ids(cases)`, `HOLDOUT_NUM`/`HOLDOUT_DEN` | The holdout rule (below). |
@@ -91,6 +95,13 @@ structured = [
   #     | action (action = confirm|track|view|save|rsvp|check_in, link) | pass (pass = boarding|event_ticket|coupon|store_card|generic, organization)
   # below_forward = true when set
 ]
+invitation = { method = "request", uid = "plan@example.com", sequence = 0, summary = "Planning", organizer = "anna@example.com", organizer_name = "Anna", start = "2027-03-14T10:00:00", end = "2027-03-14T11:30:00", tz = "Europe/Berlin", end_tz = "Europe/Lisbon", location = "Room 4", status = "confirmed", attendees = 4, below_forward = true }
+                                   # method: request | reply | cancel | publish | add | refresh | counter | decline_counter | other
+                                   # times: YYYY-MM-DD (day), YYYY-MM-DDTHH:MM:SS (wall clock), ...Z (instant)
+reservations = [
+  { kind = "flight", status = "confirmed", reference = "K7QX2M", name = "EA 101", provider = "Example Air", start = "2027-04-02T07:40:00", end = "2027-04-02T09:55:00", tz = "Europe/Berlin", end_tz = "Europe/Lisbon", from = "Berlin (BER)", to = "Lisbon (LIS)" },
+  # kind: as `reservation` of `structured`; status: confirmed | cancelled | pending | hold
+]
 blocks = [
   { text = "Reset your password", role = "heading", alone = true },
   { text = "960805", emphasis = true, alone = true },
@@ -113,6 +124,10 @@ amounts = [{ minor = 4990, currency = "EUR", role = "total" }]
 dates = [{ year = 2027, month = 3, day = 14, time = [9, 30], role = "departure" }]
 unsubscribe = true
 impersonation = true
+events = [{ kind = "flight", source = "reservation", start = "2027-04-02T07:40", end = "2027-04-02T09:55", zone = "Europe/Berlin", confidence = "likely", confirmation = "K7QX2M" }]
+                                   # events = [] when no proposal is expected; absent when not labelled
+events_withheld = "untrusted"      # never together with a non-empty `events`
+signature = { role = "Head of Finance", organization = "Example Logistics" }
 ```
 
 Every key except `id`, `lang`, `family`, `template` and `format` has a default (empty, false, `unknown`, `not_checked`), and false or empty values are not written. Unknown keys are refused. Strings are TOML basic strings; control characters are written as `\uXXXX`. Header signal bits a newer build adds and this one does not know are not written.

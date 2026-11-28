@@ -168,6 +168,29 @@ pub fn load_split(dir: &Path) -> Result<Split, CorpusError> {
     Ok(split)
 }
 
+/// Reads the hand-written event and signature cases under `dir/events` (optional), in path and
+/// file order. Refuses ids duplicated among them or with `split`. They are scored only by the
+/// events part of the gate, never by the class and entity metrics. Does not run
+/// [`crate::check`].
+pub fn load_events(dir: &Path, split: &Split) -> Result<Vec<Case>, CorpusError> {
+    let cases = load_sub(dir, "events")?;
+    let mut seen: BTreeSet<&str> = split
+        .train
+        .iter()
+        .chain(&split.holdout)
+        .chain(&split.regressions)
+        .map(|c| c.id.as_str())
+        .collect();
+    for case in &cases {
+        if !seen.insert(case.id.as_str()) {
+            return Err(CorpusError::Duplicate {
+                id: case.id.clone(),
+            });
+        }
+    }
+    Ok(cases)
+}
+
 /// Every case of [`load_split`]: train, then holdout, then regressions.
 pub fn load_dir(dir: &Path) -> Result<Vec<Case>, CorpusError> {
     let split = load_split(dir)?;

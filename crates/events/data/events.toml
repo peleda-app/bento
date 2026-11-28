@@ -1,0 +1,57 @@
+# The phrase table of bento-events. Its BLAKE3 hash is part of `Planner::version`.
+#
+# Every phrase is compared after `bento_text::fold_str` and split into words of letters and
+# digits, so case, width and compatibility forms do not matter.
+#
+# `[labels]`: the word or words before a colon at the start of a line of a plain-text invite.
+# `[cues]`: words that make a dated line of personal mail read as an invitation.
+# `[prefixes]`: subject prefixes removed before the subject becomes a title.
+
+format = "bento-events/1"
+
+[labels]
+title = [
+  "what", "title", "event", "meeting", "topic", "subject",
+  "что", "тема", "событие", "встреча", "название",
+  "was", "thema", "betreff", "termin",
+  "quoi", "objet", "sujet", "réunion",
+  "qué", "asunto", "tema", "evento", "reunión",
+]
+when = [
+  "when", "date", "time", "date and time", "start", "starts", "start time", "departure",
+  "departs", "check in", "pickup", "pick up",
+  "когда", "дата", "время", "дата и время", "начало", "время начала", "вылет", "отправление",
+  "заезд", "дата заезда",
+  "wann", "datum", "zeit", "beginn", "abflug", "abfahrt",
+  "quand", "heure", "date et heure", "début", "départ",
+  "cuándo", "fecha", "hora", "fecha y hora", "inicio", "salida",
+]
+where = [
+  "where", "location", "venue", "place", "address", "room", "meeting room",
+  "где", "место", "адрес", "место проведения", "переговорная", "кабинет",
+  "wo", "ort", "adresse", "raum", "treffpunkt",
+  "où", "lieu", "salle",
+  "dónde", "lugar", "dirección", "sala",
+]
+
+[cues]
+invite = [
+  "meeting", "meet", "call", "appointment", "interview", "invitation", "invite", "lunch",
+  "dinner", "visit",
+  "meetings", "calls",
+  "встреча", "встречу", "встречи", "встрече", "встретимся", "встретиться", "созвон", "созвона",
+  "созвонимся", "созвониться", "звонок", "приём", "прием",
+  "собеседование", "приглашение", "приглашаю", "обед", "ужин", "визит",
+  "termin", "treffen", "besprechung", "einladung",
+  "réunion", "rendez vous", "invitation", "entretien",
+  "reunión", "cita", "invitación", "entrevista",
+]
+
+[prefixes]
+subject = [
+  "re", "fw", "fwd", "aw", "wg", "tr", "rv", "отв", "пересл",
+  "invitation", "updated invitation", "new event", "event invitation",
+  "приглашение", "обновлённое приглашение", "обновленное приглашение", "новое событие",
+  "einladung", "aktualisierte einladung",
+  "invitación", "invitación actualizada",
+]

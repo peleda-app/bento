@@ -33,6 +33,7 @@ bento-classify-rules = { path = "crates/classify-rules" }
 bento-run = { path = "crates/run" }
 bento = { path = "crates/bento" }
 bento-corpus = { path = "apps/bento-corpus" }
+bento-events = { path = "crates/events" }
 
 bento-insight-view = { path = "crates/insight-view" }
 bento-trust = { path = "crates/trust" }
@@ -46,6 +47,7 @@ bento-insights = { path = "crates/insights" }
 bento-category = { path = "crates/category" }
 bento-category-signals = { path = "crates/category-signals" }
 bento-people = { path = "crates/people" }
+bento-contacts = { path = "crates/contacts" }
 bento-notify = { path = "crates/notify" }
 bento-summary = { path = "crates/summary" }
 bento-summary-off = { path = "crates/summary-off" }

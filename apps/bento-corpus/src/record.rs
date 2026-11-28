@@ -4,10 +4,11 @@
 use std::fmt::Write as _;
 
 use bento_input::{
-    AttachmentSummary, BlockRole, ContentFindings, HeaderSignal, HeaderSignals, Link, LinkWarnings,
-    ListInfo, MachineCode, MachineField, MessageInput, Money, PassKind, ReservationKind, Sender,
-    SenderAuth, SpamBucket, StructuredAction, StructuredHint, StructuredItem, TextBlock, Trust,
-    UnsubscribeTarget,
+    AttachmentSummary, BlockRole, CalendarDate, CalendarMethod, ContentFindings, EventStatus,
+    HeaderSignal, HeaderSignals, Invitation, Link, LinkWarnings, ListInfo, LocalDateTime,
+    MachineCode, MachineField, MessageInput, Money, Organizer, PassKind, ReservationFact,
+    ReservationKind, ReservationStatus, Sender, SenderAuth, SpamBucket, StructuredAction,
+    StructuredHint, StructuredItem, TextBlock, Trust, UnsubscribeTarget, When,
 };
 use serde::Deserialize;
 
@@ -59,6 +60,10 @@ pub(crate) struct CaseRecord {
     machine_codes: Vec<MachineRecord>,
     #[serde(default)]
     structured: Vec<StructuredRecord>,
+    #[serde(default)]
+    invitation: Option<InvitationRecord>,
+    #[serde(default)]
+    reservations: Vec<ReservationRecord>,
     #[serde(default)]
     blocks: Vec<BlockRecord>,
     #[serde(default)]
@@ -176,6 +181,45 @@ struct StructuredRecord {
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+struct InvitationRecord {
+    method: String,
+    uid: Option<String>,
+    sequence: Option<u32>,
+    summary: Option<String>,
+    organizer: Option<String>,
+    organizer_name: Option<String>,
+    start: Option<String>,
+    end: Option<String>,
+    tz: Option<String>,
+    end_tz: Option<String>,
+    location: Option<String>,
+    status: Option<String>,
+    #[serde(default)]
+    attendees: u16,
+    #[serde(default)]
+    below_forward: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ReservationRecord {
+    kind: String,
+    status: Option<String>,
+    reference: Option<String>,
+    name: Option<String>,
+    provider: Option<String>,
+    start: Option<String>,
+    end: Option<String>,
+    tz: Option<String>,
+    end_tz: Option<String>,
+    from: Option<String>,
+    to: Option<String>,
+    #[serde(default)]
+    below_forward: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct BlockRecord {
     text: String,
     role: Option<String>,
@@ -255,6 +299,200 @@ const PASSES: &[(PassKind, &str)] = &[
     (PassKind::StoreCard, "store_card"),
     (PassKind::Generic, "generic"),
 ];
+
+const METHODS: &[(CalendarMethod, &str)] = &[
+    (CalendarMethod::Request, "request"),
+    (CalendarMethod::Reply, "reply"),
+    (CalendarMethod::Cancel, "cancel"),
+    (CalendarMethod::Publish, "publish"),
+    (CalendarMethod::Add, "add"),
+    (CalendarMethod::Refresh, "refresh"),
+    (CalendarMethod::Counter, "counter"),
+    (CalendarMethod::DeclineCounter, "decline_counter"),
+    (CalendarMethod::Other, "other"),
+];
+
+const EVENT_STATUSES: &[(EventStatus, &str)] = &[
+    (EventStatus::Tentative, "tentative"),
+    (EventStatus::Confirmed, "confirmed"),
+    (EventStatus::Cancelled, "cancelled"),
+];
+
+const RESERVATION_STATUSES: &[(ReservationStatus, &str)] = &[
+    (ReservationStatus::Confirmed, "confirmed"),
+    (ReservationStatus::Cancelled, "cancelled"),
+    (ReservationStatus::Pending, "pending"),
+    (ReservationStatus::Hold, "hold"),
+];
+
+fn digits(s: &str) -> Option<u16> {
+    (!s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()))
+        .then(|| s.parse().ok())
+        .flatten()
+}
+
+/// Reads `YYYY-MM-DD` (a day), `YYYY-MM-DDTHH:MM:SS` (a wall-clock time) or the same with `Z`
+/// (an instant). Values are not range-checked here; `bento_input::verify` does that.
+pub(crate) fn parse_when(s: &str) -> Option<When> {
+    let (date, time) = match s.split_once('T') {
+        Some((d, t)) => (d, Some(t)),
+        None => (s, None),
+    };
+    let mut parts = date.split('-');
+    let year = digits(parts.next()?)?;
+    let month = u8::try_from(digits(parts.next()?)?).ok()?;
+    let day = u8::try_from(digits(parts.next()?)?).ok()?;
+    if parts.next().is_some() {
+        return None;
+    }
+    let date = CalendarDate { year, month, day };
+    let Some(time) = time else {
+        return Some(When::Date(date));
+    };
+    let (time, instant) = match time.strip_suffix('Z') {
+        Some(t) => (t, true),
+        None => (time, false),
+    };
+    let mut t = time.split(':');
+    let hour = u8::try_from(digits(t.next()?)?).ok()?;
+    let minute = u8::try_from(digits(t.next()?)?).ok()?;
+    let second = u8::try_from(digits(t.next()?)?).ok()?;
+    if t.next().is_some() {
+        return None;
+    }
+    let local = LocalDateTime {
+        date,
+        hour,
+        minute,
+        second,
+    };
+    Some(if instant {
+        When::Instant(local.naive_seconds())
+    } else {
+        When::Local(local)
+    })
+}
+
+/// The inverse of [`parse_when`]; instants outside the years 1970 to 2200 are written as
+/// `@<seconds>`, which [`parse_when`] refuses.
+pub(crate) fn when_text(w: &When) -> String {
+    let date = |d: &CalendarDate| format!("{:04}-{:02}-{:02}", d.year, d.month, d.day);
+    match w {
+        When::Date(d) => date(d),
+        When::Local(l) => format!(
+            "{}T{:02}:{:02}:{:02}",
+            date(&l.date),
+            l.hour,
+            l.minute,
+            l.second
+        ),
+        When::Instant(t) => match LocalDateTime::from_instant(*t) {
+            Some(l) => format!(
+                "{}T{:02}:{:02}:{:02}Z",
+                date(&l.date),
+                l.hour,
+                l.minute,
+                l.second
+            ),
+            None => format!("@{t}"),
+        },
+    }
+}
+
+fn when_opt(s: Option<String>, rule: &'static str) -> Result<Option<When>, &'static str> {
+    s.map(|s| parse_when(&s).ok_or(rule)).transpose()
+}
+
+impl InvitationRecord {
+    fn into_invitation(self) -> Result<Invitation, &'static str> {
+        let organizer = match (self.organizer, self.organizer_name) {
+            (Some(address), name) => Some(Organizer { address, name }),
+            (None, None) => None,
+            (None, Some(_)) => return Err("invitation_organizer"),
+        };
+        Ok(Invitation {
+            method: lookup(METHODS, &self.method).ok_or("invitation_method")?,
+            uid: self.uid,
+            sequence: self.sequence,
+            summary: self.summary,
+            organizer,
+            start: when_opt(self.start, "invitation_start")?,
+            end: when_opt(self.end, "invitation_end")?,
+            time_zone: self.tz,
+            end_time_zone: self.end_tz,
+            location: self.location,
+            status: self
+                .status
+                .map(|s| lookup(EVENT_STATUSES, &s).ok_or("invitation_status"))
+                .transpose()?,
+            attendees: self.attendees,
+            below_forward: self.below_forward,
+        })
+    }
+}
+
+impl ReservationRecord {
+    fn into_fact(self) -> Result<ReservationFact, &'static str> {
+        Ok(ReservationFact {
+            kind: lookup(RESERVATIONS, &self.kind).ok_or("reservation_kind")?,
+            status: self
+                .status
+                .map(|s| lookup(RESERVATION_STATUSES, &s).ok_or("reservation_status"))
+                .transpose()?,
+            reference: self.reference,
+            name: self.name,
+            provider: self.provider,
+            start: when_opt(self.start, "reservation_start")?,
+            end: when_opt(self.end, "reservation_end")?,
+            time_zone: self.tz,
+            end_time_zone: self.end_tz,
+            from: self.from,
+            to: self.to,
+            below_forward: self.below_forward,
+        })
+    }
+}
+
+fn invitation_row(i: &Invitation) -> String {
+    let mut r = Inline::new();
+    r.str("method", name_of(METHODS, i.method))
+        .opt("uid", i.uid.as_deref());
+    if let Some(s) = i.sequence {
+        r.int("sequence", i64::from(s));
+    }
+    r.opt("summary", i.summary.as_deref());
+    if let Some(o) = &i.organizer {
+        r.str("organizer", &o.address)
+            .opt("organizer_name", o.name.as_deref());
+    }
+    r.opt("start", i.start.as_ref().map(when_text).as_deref())
+        .opt("end", i.end.as_ref().map(when_text).as_deref())
+        .opt("tz", i.time_zone.as_deref())
+        .opt("end_tz", i.end_time_zone.as_deref())
+        .opt("location", i.location.as_deref())
+        .opt("status", i.status.map(|s| name_of(EVENT_STATUSES, s)));
+    if i.attendees > 0 {
+        r.int("attendees", i64::from(i.attendees));
+    }
+    r.flag("below_forward", i.below_forward).finish()
+}
+
+fn reservation_row(f: &ReservationFact) -> String {
+    Inline::new()
+        .str("kind", name_of(RESERVATIONS, f.kind))
+        .opt("status", f.status.map(|s| name_of(RESERVATION_STATUSES, s)))
+        .opt("reference", f.reference.as_deref())
+        .opt("name", f.name.as_deref())
+        .opt("provider", f.provider.as_deref())
+        .opt("start", f.start.as_ref().map(when_text).as_deref())
+        .opt("end", f.end.as_ref().map(when_text).as_deref())
+        .opt("tz", f.time_zone.as_deref())
+        .opt("end_tz", f.end_time_zone.as_deref())
+        .opt("from", f.from.as_deref())
+        .opt("to", f.to.as_deref())
+        .flag("below_forward", f.below_forward)
+        .finish()
+}
 
 const WARNINGS: &[&str] = &[
     "punycode",
@@ -403,6 +641,15 @@ impl CaseRecord {
             },
             locale_hint: self.locale,
             fresh: self.fresh,
+            invitation: self
+                .invitation
+                .map(InvitationRecord::into_invitation)
+                .transpose()?,
+            reservations: self
+                .reservations
+                .into_iter()
+                .map(ReservationRecord::into_fact)
+                .collect::<Result<Vec<_>, _>>()?,
         };
         Ok(Case {
             id: self.id,
@@ -718,6 +965,11 @@ pub(crate) fn write_case(out: &mut String, case: &Case) {
     rows(out, "machine_codes", &machine);
     let structured: Vec<String> = input.structured.iter().map(structured_row).collect();
     rows(out, "structured", &structured);
+    if let Some(i) = &input.invitation {
+        line(out, "invitation", &invitation_row(i));
+    }
+    let reservations: Vec<String> = input.reservations.iter().map(reservation_row).collect();
+    rows(out, "reservations", &reservations);
     let blocks: Vec<String> = input
         .blocks
         .iter()
@@ -932,5 +1184,41 @@ fn write_labels(out: &mut String, labels: &Labels) {
     }
     if labels.impersonation {
         line(out, "impersonation", "true");
+    }
+    if let Some(events) = &labels.events {
+        if events.is_empty() {
+            line(out, "events", "[]");
+        }
+        let rows_: Vec<String> = events
+            .iter()
+            .map(|e| {
+                Inline::new()
+                    .str("kind", &e.kind)
+                    .opt("change", e.change.as_deref())
+                    .str("source", &e.source)
+                    .str("start", &e.start)
+                    .opt("end", e.end.as_deref())
+                    .str("zone", &e.zone)
+                    .str("confidence", &e.confidence)
+                    .opt("confirmation", e.confirmation.as_deref())
+                    .opt("place", e.place.as_deref())
+                    .opt("title", e.title.as_deref())
+                    .finish()
+            })
+            .collect();
+        rows(out, "events", &rows_);
+    }
+    if let Some(w) = &labels.events_withheld {
+        line_str(out, "events_withheld", w);
+    }
+    if let Some(sig) = &labels.signature {
+        line(
+            out,
+            "signature",
+            &Inline::new()
+                .opt("role", sig.role.as_deref())
+                .opt("organization", sig.organization.as_deref())
+                .finish(),
+        );
     }
 }
